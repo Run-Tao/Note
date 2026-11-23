@@ -1,0 +1,183 @@
+% !TeX program = xelatex
+% ============================================================
+%  线性代数启动诊断卷 · 2026-11-17（仿高数/C++「先诊断再出题」）
+%  12 题 / 六模块各 2 题 / 20 分钟掐表
+%  只覆盖课堂已讲 + 有讲义的 6 个考点，未学章节不进卷
+%  答案经 sympy 精确复核 32/32 PASS（线代诊断卷_数值复核_2026-11-17.py）
+%  模板：tlnote v1.0；编译 xelatex 两遍；固定日期
+% ============================================================
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{线性代数启动诊断卷（12 题）}
+\author{陶理}
+\noteheader{线性代数 · 先诊断再出题 · 只测已讲章节}
+\docdate{2026-11-17}
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+\begin{notebox}[怎么用]
+\kw{20 分钟掐表，先做再对答案}。六模块各 2 题，只填诊断卡（\texttt{薄弱点诊断\_2026-11-17.md} §2）的六行：对/2、错的第一步。
+卡住满 5 min 看一句提示，合上重写。本卷\kw{不是模拟卷}——课程未闭合、考期未公布，它只用来把"合成排序"升级为"实测排序"。
+\end{notebox}
+
+\begin{notebox}[范围说明]
+本卷只测\kw{课堂已讲 + 有讲义}的六个考点。特征值、二次型、过渡矩阵等高频但\kw{未学}的章节不进卷——没学过不算薄弱。
+这 12 题同时充当\texttt{章节进度双轨表}里门禁 ②「必会手算」的验收：不看笔记做对某模块，即可勾该章手算列。
+\end{notebox}
+
+% ============ 模块 A：行列式与代数余子式 ============
+\section{模块 A · 行列式与代数余子式（对标 LA-01，全量第 1 · 175 分）}
+
+\begin{problem}
+计算三阶行列式
+\[
+D=\begin{vmatrix}
+2 & 1 & 3\\
+1 & 3 & 2\\
+3 & 2 & 1
+\end{vmatrix}.
+\]
+（卡点提示：按第一行展开或作行变换；别漏符号。）
+\end{problem}
+
+\begin{problem}
+设 $A=\begin{pmatrix}1&2&3\\0&1&4\\2&3&1\end{pmatrix}$，求 $|A|$ 及元素 $a_{12}=2$ 的代数余子式 $A_{12}$。
+（卡点提示：$A_{12}=(-1)^{1+2}M_{12}$，划去第 1 行第 2 列。注意 $|A|$ 与余子式不是一回事。）
+\end{problem}
+
+% ============ 模块 B：线性方程组解的判别 ============
+\section{模块 B · 线性方程组解的判别（对标 LA-09，全量第 2 · 157 分）}
+
+\begin{problem}
+讨论参数 $\lambda$ 为何值时，方程组
+\[
+\begin{cases}
+x+y+\lambda z=1,\\
+x+\lambda y+z=1,\\
+\lambda x+y+z=1
+\end{cases}
+\]
+有唯一解、无解、无穷多解。（卡点提示：系数行列式因式分解后，逐值回看增广矩阵秩；$\det=0$ 不等于无解。）
+\end{problem}
+
+\begin{problem}
+判断齐次方程组
+\[
+\begin{cases}
+x+y+z=0,\\
+x-y+2z=0,\\
+2x+y+3z=0
+\end{cases}
+\]
+只有零解还是有非零解。（卡点提示：看系数矩阵的秩是否等于未知数个数。）
+\end{problem}
+
+% ============ 模块 C：矩阵运算与矩阵方程 ============
+\section{模块 C · 矩阵运算与矩阵方程（对标 LA-03，全量第 3 · 144 分）}
+
+\begin{problem}
+设 $A=\begin{pmatrix}1&2\\1&3\end{pmatrix}$，$B=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，解矩阵方程 $AX=B$。
+（卡点提示：$X=A^{-1}B$，左乘 $A^{-1}$；注意是左乘不是右乘。）
+\end{problem}
+
+\begin{problem}
+设 $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，求 $A^{n}$（$n$ 为正整数）。
+（卡点提示：先算 $A^2,A^3$ 找规律，再归纳；这是一个 Jordan 块。）
+\end{problem}
+
+% ============ 模块 D：初等变换与矩阵的秩 ============
+\section{模块 D · 初等变换与矩阵的秩（对标 LA-05，全量第 7 · 83 分）}
+
+\begin{problem}
+用初等行变换化阶梯形，求矩阵
+\[
+M=\begin{pmatrix}
+1&2&3\\
+2&4&6\\
+1&1&1
+\end{pmatrix}
+\]
+的秩。（卡点提示：注意第 2 行与第 1 行的关系。）
+\end{problem}
+
+\begin{problem}
+设 $A=\begin{pmatrix}1&2&3\\2&t&4\\3&6&t\end{pmatrix}$，求 $t$ 为何值时 $r(A)=2$。
+（卡点提示：$r(A)=2$ 要求 $|A|=0$ 且至少有一个 2 阶子式非零——两个条件都要验，别只解 $|A|=0$。）
+\end{problem}
+
+% ============ 模块 E：伴随矩阵 ============
+\section{模块 E · 伴随矩阵（对标 LA-02，全量第 13 · 45 分）}
+
+\begin{problem}
+设 $A$ 是 3 阶矩阵且 $|A|=2$，求 $|A^{*}|$（$A^{*}$ 为伴随矩阵）。
+（卡点提示：$|A^{*}|=|A|^{\,n-1}$，$n=3$；别写成 $|A|^{n}$。）
+\end{problem}
+
+\begin{problem}
+设 $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$，求 $A^{*}$（伴随）与 $A^{-1}$，并验证 $(A^{*})^{-1}=A/|A|$。
+（卡点提示：二阶伴随"主对调、副变号"；先算 $|A|$。）
+\end{problem}
+
+% ============ 模块 F：线性相关性与线性表示 ============
+\section{模块 F · 线性相关性与线性表示（对标 LA-06，全量第 8 · 73 分，在学 §3.2）}
+
+\begin{problem}
+判断向量组 $\alpha_1=(1,1,0)^{T},\ \alpha_2=(0,1,1)^{T},\ \alpha_3=(1,0,1)^{T}$ 是否线性相关。
+（卡点提示：三个三维向量，拼成矩阵看行列式或秩。）
+\end{problem}
+
+\begin{problem}
+设 $\alpha_1=(1,0,1)^{T},\ \alpha_2=(0,1,1)^{T},\ \alpha_3=(1,1,2)^{T},\ \beta=(1,2,3)^{T}$。
+判断 $\beta$ 能否由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示；若能，写出一组系数，并说明表示是否唯一。
+（卡点提示：先看向量组自身是否线性相关；若相关，表示往往不唯一。）
+\end{problem}
+
+% ============ 答案 ============
+\section{答案速查（先做再翻）}
+\begin{notebox}[只给结果与一句卡点]
+A1：$D=-18$。（按第一行展开：$2(3-4)-1(1-6)+3(2-9)=-2+5-21$。）
+
+A2：$|A|=-1$，$A_{12}=8$。$M_{12}=\begin{vmatrix}0&4\\2&1\end{vmatrix}=-8$，$A_{12}=(-1)^3(-8)=8$。$|A|$ 另算，别与余子式混。
+
+B1：$\lambda\neq1$ 且 $\lambda\neq-2$ 唯一解；$\lambda=1$ 无穷多解（增广秩=系数秩=1<3）；$\lambda=-2$ 无解（系数秩 2<增广秩 3）。系数行列式 $=-(\lambda-1)^2(\lambda+2)$。
+
+B2：只有零解。系数行列式 $=-1\neq0$，秩 $=3=$ 未知数个数。
+
+C1：$X=\begin{pmatrix}3&1\\-1&0\end{pmatrix}$。验 $AX=B$。
+
+C2：$A^{n}=\begin{pmatrix}1&n\\0&1\end{pmatrix}$。归纳：$(I+N)^n=I+nN$（$N^2=0$）。
+
+D1：$r(M)=2$。第 2 行 $=2\times$第 1 行，行向量只剩 2 个独立。
+
+D2：$t=4$ 或 $t=9$。$|A|=(t-4)(t-9)=0$；两个值下都存在 2 阶非零子式，秩恰为 2（不是 1）。
+
+E1：$|A^{*}|=2^{3-1}=4$。常见错：写成 $2^3=8$。
+
+E2：$|A|=-2$，$A^{*}=\begin{pmatrix}4&-2\\-3&1\end{pmatrix}$，$A^{-1}=\begin{pmatrix}-2&1\\ \frac32&-\frac12\end{pmatrix}$；$(A^{*})^{-1}=A/|A|$ 成立。
+
+F1：线性无关。行列式 $=2\neq0$（秩 3）。
+
+F2：可表示，且不唯一。一组：$\beta=\alpha_1+2\alpha_2$；另一组：$\beta=\alpha_2+\alpha_3$。因为 $\alpha_3=\alpha_1+\alpha_2$（向量组秩 2，线性相关），所以表示不唯一。
+\end{notebox}
+
+\begin{ver}
+xelatex 两遍；题面全新、只借往届卡点形态；12 题 / 六模块各 2 题；只覆盖课堂已讲考点，未学章节不进卷。
+答案由 sympy 精确复核（32/32 PASS，见 \texttt{线代诊断卷\_数值复核\_2026-11-17.py}）；不含模拟卷、不排倒计时。
+\end{ver}
+
+\end{document}

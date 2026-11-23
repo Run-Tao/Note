@@ -423,8 +423,97 @@ graph TD
 > [!note] Level 0–8 收官
 > 从 Level 0 的数学语言，到 Level 1 的"数据即向量、变换即矩阵"，再到 Level 8 的 Transformer、CNN、LoRA——这条主线已经闭环：**线代不是深度学习的"前置课程"，而是它自身的语法**。之后的学习（论文、源码、新架构）本质上是"用这套语法读新的句子"。回顾 [[Learning_Roadmap]] 的进度表，更新 Level 8 状态，并把任何遗留疑问按 config.md 规范沉淀回笔记。
 
-> [!question] 未解决
-> 问题：注意力缩放因子为什么取精确的 $1/\sqrt{d_k}$，而不是根据训练后 $q,k$ 的实际分布（范数、方差）做更精细的估计？涉及概念：注意力缩放、softmax 饱和、谱性质。我的尝试：方差分析给出 $\sqrt{d_k}$，但该推导假设分量独立同分布且方差为 1，训练后的 Q/K 投影不满足此假设。状态：待解决。
+> [!info] Agent 补充：原「为什么取精确的 $1/\sqrt{d_k}$」疑问已于 2026-11-11 查证并解决
+> 一句话结论：$1/\sqrt{d_k}$ 的作用是**在「分量独立、均值 0、方差 1」的假设下，把 $\operatorname{Var}(q\cdot k)$ 从 $d_k$ 归一到 1**；原论文写的是 “We suspect … to counteract this effect”，是**抵消**而不是最优；训练后分布一旦偏移，这个归一化就失效。完整推导、四条不利结果与一手来源见下文「附：为什么缩放因子是 $1/\sqrt{d_k}$」。
+> 原 `[!question] 未解决` 标记按 `Knowledge_Workflow.md` §3「解决后沉淀回 Notes，标记移除」移除；原问题原文保留在本条引用块中，便于回溯。
+
+## 附：为什么缩放因子是 $1/\sqrt{d_k}$（原疑问已解决，2026-11-11）
+
+> [!info] Agent 补充：查一手资料 + 数值验证
+> 本节所有引用均来自论文原文或官方文档（2026-11-11 核实），数值结论由 `D:/Run_Tao/线代P2注意力缩放_数值验证.py` 实测（**24/24 PASS**，含 4 条不利结果）。凡属推断处标【我的判断】。
+
+### 1. 论文原话：是“counteract”，不是“最优”
+
+Vaswani et al.（2017）§3.2.1 的原文：
+
+> “We suspect that for large values of $d_k$, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients. To counteract this effect, we scale the dot products by $1/\sqrt{d_k}$.”
+
+脚注 4 给出唯一依据：
+
+> “To illustrate why the dot products get large, assume that the components of $q$ and $k$ are independent random variables with mean 0 and variance 1. Then their dot product, $q\cdot k=\sum_{i=1}^{d_k} q_i k_i$, has mean 0 and variance $d_k$.”
+
+三点必须看清：
+
+1. 动词是 **suspect**（推测），不是 prove；
+2. 目标是 **counteract**（抵消），不是 optimal；
+3. 论证只覆盖**方差**，没有覆盖梯度、收敛速度或泛化。
+
+所以「$1/\sqrt{d_k}$ 是理论上最优的缩放」这一说法，**没有一手依据**。
+
+### 2. 数学：真正被归一化的是 $\operatorname{tr}(\Sigma_q\Sigma_k)$
+
+设 $q,k$ 独立、零均值，协方差分别为 $\Sigma_q,\Sigma_k$。则
+
+$$
+\operatorname{Var}(q\cdot k)=\sum_{i,j}\Sigma_q^{ij}\Sigma_k^{ij}=\langle \Sigma_q,\Sigma_k\rangle_F=\operatorname{tr}(\Sigma_q\Sigma_k)
+$$
+
+即方差就是两个协方差矩阵的 Frobenius 内积。各向同性 $\Sigma_q=\Sigma_k=I$ 时它等于 $\operatorname{tr}(I)=d_k$，标准差 $\sqrt{d_k}$ —— 除以 $\sqrt{d_k}$ 后方差恰为 1。**这就是论文脚注的全部内容**，不多也不少。
+
+若投影把分量整体放大 $c$ 倍（$\Sigma=c^2I$），则 $\operatorname{Var}=c^4d_k$，除以 $\sqrt{d_k}$ 后仍是 $c^4$：**一点也没归一化**（数值：$c=3$ 时缩放后方差 80.8，目标应为 1）。
+
+### 3. 数值：饱和确实让梯度消失，但随机初始化并不饱和
+
+softmax 雅可比 $J=\operatorname{diag}(p)-pp^\top$；对 one-hot 的 $p$ 有 $J\to 0$，交叉熵梯度 $\partial L/\partial z=p-t$ 同样趋于 0。取 $n=512$ 个 key、受控 logits $[s,0,\dots,0]$：
+
+| top1 与其余之差 $s$ | max $p$ | $\Vert p-t\Vert_2$ | $\Vert J\Vert_2$ |
+| --- | --- | --- | --- |
+| 1 | 0.0053 | 1.00 | $5.3\times10^{-3}$ |
+| 5 | 0.225 | 0.78 | $1.7\times10^{-1}$ |
+| 10 | 0.977 | $2.3\times10^{-2}$ | $2.2\times10^{-2}$ |
+| 20 | 0.999999 | $1.1\times10^{-6}$ | $1.1\times10^{-6}$ |
+| 40 | 1.000000 | $2.0\times10^{-15}$ | $2.0\times10^{-15}$ |
+
+**反例（不利结果 ②）**：$d_k=512$、512 个 key、$q,k\sim\mathcal N(0,I)$ 随机初始化，logit 标准差 23.0，但 top1 与 top2 只差 0.12，实测 max $p=\mathbf{0.530}$ —— **不饱和**。所以「$d_k$ 一大 softmax 必然 one-hot」不准确；决定饱和的是 **logits 幅度与 key 间差距之比**。训练中 logits 会大幅增长（ViT-22B 附录 B 记录超过 50000），这才是饱和与训练发散的来源。
+
+### 4. 为什么不做“按实际分布精细估计”
+
+| 方案 | 代价 / 问题 |
+| --- | --- |
+| 每步估计 $\Sigma_q,\Sigma_k$ 再算 $\operatorname{tr}(\Sigma_q\Sigma_k)$ | 每层每头都要估计 $d^2$ 个协方差元素，成本与 $d^2$ 同阶；分布随训练漂移，估计本身不稳 |
+| 用 batch 统计量归一化 logits | 引入跨样本耦合，训练与推理行为不一致 |
+| 固定 $1/\sqrt{d_k}$ | 零成本、可复现，只依赖结构超参 $d_k$，不依赖运行时统计 |
+
+【我的判断】论文选它的真实理由是**工程上的“够用且免费”**，而不是数学最优。这也解释了它为什么是超参而非定律。
+
+### 5. 后来怎么做：把常数换成可学习量
+
+- **QKNorm**（Henry et al., Findings of EMNLP 2020, arXiv:2010.04245）：对每个 query/key 沿 head 维做 $\ell_2$ 归一化，再用**可学习标量**替代除以 $\sqrt d$；低资源翻译 5 个语对平均 **+0.928 BLEU**。摘要明写目的是 “make the softmax function less prone to arbitrary saturation without sacrificing expressivity”。
+- **ViT-22B**（Dehghani et al., 2023, arXiv:2302.05442）§2：8B 模型训练数千步后 loss 发散，原因是 “extremely large values in attention logits, which lead to (almost one-hot) attention weights with near-zero entropy”；解法是对 $Q,K$ 先做 LayerNorm 再点积：$\operatorname{softmax}\left[\tfrac{1}{\sqrt d}\operatorname{LN}(XW^Q)\operatorname{LN}(XW^K)^\top\right]$。附录 B 记录不归一化时 logits 涨到 50000 以上，归一化后可用 $10^{-3}$ 学习率而不随规模下调。
+
+两者都说明：$1/\sqrt{d_k}$ 治的是“维度的方差”，治不了“训练中 logits 的无界增长”；后者必须把 logits 本身**约束住**（单位球 + 有界增益 $g$，$|\text{logit}|\le g$）。
+
+### 6. 边界（不利结果，全部实测）
+
+1. **不 bound logits**：$q=k=c\,e_1$ 时 $q\cdot k/\sqrt{d_k}=c^2/\sqrt{d_k}$；$c=100,d_k=512$ 已达 441.9，$c$ 翻倍变 4 倍，无上界。
+2. **假设不成立时失效**：$q,k$ 分量标准差都放大 3 倍，缩放后方差仍为 80.8，而不是 1。
+3. **$q,k$ 实际相关**：$q=k$ 时 $\operatorname{Var}(q\cdot k)=2d_k$（$\chi^2_{d_k}$ 的方差），不是 $d_k$；而 $q,k$ 来自同一 $x$ 的不同投影，独立假设只是近似。
+4. **它同时是一个温度超参**：$1/\sqrt{d_k}$ 等价于固定温度 $T=\sqrt{d_k}$；温度影响尖锐度与梯度，强行固定就少了一个可调自由度（QK 归一化正是把它学回来）。
+
+### 7. 结论
+
+- $1/\sqrt{d_k}$ 的作用：在“分量独立、均值 0、方差 1”的假设下，把 $q\cdot k$ 的方差从 $d_k$ 归一到 1，使 softmax 不因维度增大而进入梯度极小的饱和区。
+- 它是 **counteract** 而非 **optimal**；原论文自己写的是 “We suspect”。
+- 按训练后实际分布精细估计理论上更贴近，但每层每头估计协方差的成本与不稳定性使其不实用；工程上要么用固定缩放，要么用 QK 归一化把标量变成可学习参数。
+
+**来源（均 2026-11-11 核实）**
+
+- Vaswani et al., *Attention Is All You Need*, arXiv:1706.03762，§3.2.1 与脚注 4 — https://arxiv.org/abs/1706.03762
+- Henry et al., *Query-Key Normalization for Transformers*, arXiv:2010.04245（Findings of EMNLP 2020）— https://arxiv.org/abs/2010.04245
+- Dehghani et al., *Scaling Vision Transformers to 22 Billion Parameters*, arXiv:2302.05442，§2 与附录 B — https://arxiv.org/abs/2302.05442
+- PyTorch `torch.nn.functional.scaled_dot_product_attention`：`scale` 默认取 $1/\sqrt{E}$（$E$ 为每个头的维度），可显式覆盖 — https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html
+- 数值复核：`D:/Run_Tao/线代P2注意力缩放_数值验证.py`（24/24 PASS）
+- 相关：[[Level6_Matrix_Decomposition|Level 6]]（SVD 与谱）、[[补课讲义3_线性相关|第 3 讲]]（基与维数）、[[Level8_Linear_Algebra_in_DL|Level 8]] 第 10 节
 
 ## 推荐资料
 

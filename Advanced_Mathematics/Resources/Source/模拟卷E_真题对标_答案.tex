@@ -1,0 +1,212 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\title{模拟卷 E · 参考答案与评分要点}
+\author{陶理}
+\noteheader{模拟卷 E · 答案 / 2024--25 骨架}
+\docdate{2026-11-11}
+\fancyfoot[C]{\small\color{gray}模拟 E 卷 · 答案\quad 第 \thepage{} 页}
+
+\begin{document}
+\noindent{\Large\bfseries 模拟 E 卷 · 参考答案与评分要点}\hfill{\small\color{tlblue}2026-11-11}
+\par\noindent\rule{\linewidth}{0.6pt}\par\smallskip
+\noindent{\footnotesize
+\textbf{答案速查}\quad 1--5.\ B\ B\ C\ A\ B\\
+6.\ $-1$\quad 7.\ $\dfrac{4(\ln2-1)}{2\ln2-1}\,\mathrm{d}x$\quad 8.\ $y=-\dfrac4\pi x+\dfrac{\pi^2}4$\quad
+9.\ $-420$\quad 10.\ $\left(0,\dfrac1\ee\right)$\\
+11--18 见下。\quad\textbf{满分 100：}一 15 ＋ 二 15 ＋ 三 8 ＋ 四 16 ＋ 五 20 ＋ 六 18 ＋ 七 8。}
+
+\vspace{2pt}
+\begin{warnbox}[本卷为什么比 D 卷难，以及和真题的差距]
+\footnotesize
+\textbf{加难四处}：① 第 17 题\textbf{不附} $y',y''$（2023--24、2024--25 两套真题都附了提示），需自行求二阶导并因式分解；② 第 18 题改为\textbf{抽象函数方程 + 迭代连续性}，对齐 2024--25 压轴 $L(f)=af(bx)$ 的题型，D 卷仍是中值定理；③ 第 15 题参数方程里\textbf{内嵌隐函数} $y=1+t\ee^{2y}$（对标 2024--25 第 15 题 $y=1+t\ee^y$），且问的是 $\frac{\D^2y}{\D t^2}$；④ 第 13 题须\textbf{先提主阶、再控误差}，属真题第 13 题 $\sum k(n^k-1)^{-2/k}$ 的思维层级。第 11 题轮换到 $M$ 型（D 卷为 $\varepsilon$-$X$ 型），三种定义形式至此全覆盖。\\
+\textbf{仍低于真题之处}：真题 2024--25 压轴是三问迭代算子、需自己构造 $G_n$ 并证 $h$ 连续，本卷第 18 题的迭代已给定，陌生度略低。
+\end{warnbox}
+
+\section*{一、单项选择题（每小题 3 分）}
+
+\q{1. B}{两处都是跳跃间断点，必须\textbf{分左右}逐个算。}
+\noindent{\small
+$\dfrac{x^2-1}{|x-1|}=(x+1)\operatorname{sgn}(x-1)$。
+$x=1$：右 $2\arctan1=\dfrac\pi2$，左 $-\dfrac\pi2$；
+$x=0$：$\arctan\frac1x$ 右 $\dfrac\pi2$、左 $-\dfrac\pi2$，而 $(x+1)\operatorname{sgn}(x-1)\to-1$，故右 $-\dfrac\pi2$、左 $\dfrac\pi2$。
+两处左右极限都存在且不等 $\Rightarrow$ 均为\textbf{第一类}。\\
+{\color{gray}易错：$x\to1$ 时 $\arctan\frac1x\to\frac\pi4$ 而不是 $1$；$\arctan\frac1x$ 在 $x=0$ 是跳跃，不是无穷间断。}}
+
+\q{2. B}{只给了一点可导，不能对 $f$ 求导，只能用微分定义。}
+\noindent{\small
+由 $f(0)=0$、$f'(0)=\frac12$ 得 $f(u)=\frac u2+o(u)$。
+$f(\sin2h)=\dfrac{2h+O(h^3)}2+o(h)=h+o(h)$，
+$f(\ln(1-h))=\dfrac{-h-\frac{h^2}2+O(h^3)}2+o(h)=-\dfrac h2+o(h)$，
+差 $=\dfrac{3h}{2}+o(h)$，极限 $\dfrac32$。}
+
+\q{3. C}{$x\to+\infty$ 与 $x\to-\infty$ 是\textbf{两条不同}的斜渐近线。}
+\noindent{\small
+$\arctan x=\pm\dfrac\pi2-\dfrac1x+O(x^{-3})$，$\dfrac{x^2}{x-1}=x+1+O(x^{-1})$。
+$x\to+\infty$：$y=\dfrac\pi2x+\left(\dfrac\pi2-1\right)+o(1)$；
+$x\to-\infty$：$y=-\dfrac\pi2x-\left(\dfrac\pi2+1\right)+o(1)$；
+另有 $x=1$ 为垂直渐近线。共 \textbf{3} 条。\\
+{\color{gray}常数项要把 $\arctan x$ 展到 $-\frac1x$ 这一阶，只写 $\pm\frac\pi2$ 会把截距算错。}}
+
+\q{4. A}{辅助函数 $g(x)=f(x+\frac12)-f(x)$。}
+\noindent{\small
+$g$ 在 $[0,\frac12]$ 连续，且 $g(0)+g(\frac12)=\left[f(\frac12)-f(0)\right]+\left[f(1)-f(\frac12)\right]=f(1)-f(0)=0$，
+故 $g(0)$ 与 $g(\frac12)$ 异号或同为 $0$，由介值定理存在零点。\\
+{\color{gray}C 不能选：题目只假设连续，未给可导；B、D 显然不必成立（取 $f(x)=x$ 在闭区间端点取最值、或 $f(x)=\sin2\pi x$）。}}
+
+\q{5. B}{迭代 + 导数定义，两步。}
+\noindent{\small
+令 $x=0$ 得 $f(0)=af(0)\Rightarrow f(0)=0$；迭代 $f(a^nx)=a^nf(x)$，故 $\dfrac{f(a^nx)}{a^nx}=\dfrac{f(x)}x$。
+$0<a<1$ 时 $a^nx\to0$，由 $f$ 在 $0$ 可导，左边 $\to f'(0)$，故 $f(x)=f'(0)x$。\\
+{\color{gray}A 是不必要的强结论：$f(x)=cx$（$c\ne0$）完全满足条件；少了「在 0 可导」则 D 才对。}}
+
+\section*{二、填空题（每小题 3 分）}
+
+\q{6. $-1$}{立方根在 $x<0$ 时\textbf{不用} $|x|$ 变号——这正是与平方根相反的地方。}
+\noindent{\small
+$\sqrt[3]{x^3-3x^2+1}=x\left(1-\dfrac3x+\dfrac1{x^3}\right)^{1/3}$（$\sqrt[3]{x^3}=x$ 对负数也成立）。
+用 $(1+u)^{1/3}=1+\dfrac u3-\dfrac{u^2}{9}+O(u^3)$，$u=-\dfrac3x+\dfrac1{x^3}$：
+$=x\left(1-\dfrac1x-\dfrac1{x^2}+O(x^{-3})\right)=x-1-\dfrac1x+O(x^{-2})$，
+故原式 $\to-1$。数值 $x=-10^7$ 得 $-0.9999999$。}
+
+\q{7. $\dfrac{4(\ln2-1)}{2\ln2-1}\,\mathrm{d}x\ (\approx-3.1774\,\mathrm{d}x)$}{幂指方程取对数后隐求导。}
+\noindent{\small
+$2^4=4^2=16$，点 $(2,4)$ 在曲线上；$y\ln x=x\ln y$，两边对 $x$ 求导：
+$y'\ln x+\dfrac yx=\ln y+\dfrac{x\,y'}{y}$。
+代入 $(2,4)$：$y'\ln2+2=2\ln2+\dfrac{y'}2$，
+故 $y'\left(\ln2-\dfrac12\right)=2\ln2-2$，即 $y'=\dfrac{4(\ln2-1)}{2\ln2-1}$。\\
+{\color{gray}$F_y=\ln x-\frac xy=\ln2-\frac12\ne0$，隐函数存在，这一步可以只写不算。}}
+
+\q{8. $y=-\dfrac4\pi x+\dfrac{\pi^2}4$}{问的是方程，不是斜率。}
+\noindent{\small
+$r=\theta^2$，$r'=2\theta$。$\theta=\dfrac\pi2$：$r=\dfrac{\pi^2}4$，$r'=\pi$，切点 $\left(0,\dfrac{\pi^2}4\right)$。
+$\dfrac{\D x}{\D\theta}=r'\cos\theta-r\sin\theta=-\dfrac{\pi^2}4$，$\dfrac{\D y}{\D\theta}=r'\sin\theta+r\cos\theta=\pi$，
+$k=-\dfrac4\pi$，故 $y-\dfrac{\pi^2}4=-\dfrac4\pi x$。}
+
+\q{9. $-420$}{Leibniz「代点消项」：$x^2$ 只有 $k=2$ 那一项在 $0$ 存活。}
+\noindent{\small
+$y^{(21)}=\sum\limits_{k=0}^{3}\binom{21}{k}(x^2)^{(k)}(\sin x)^{(21-k)}$。
+在 $x=0$，$k=0,1$ 项含 $x$ 因子为 $0$；$k=3$ 起 $(x^2)^{(k)}=0$。
+只剩 $k=2$：$\binom{21}{2}\cdot2!\cdot(\sin x)^{(19)}\big|_0=210\cdot2\cdot(-1)=-420$（$(\sin x)^{(19)}=-\cos x$）。}
+
+\q{10. $\left(0,\dfrac1\ee\right)$}{把方程改成「水平线与曲线交点」。}
+\noindent{\small
+$\ln x=ax\iff \dfrac{\ln x}{x}=a$（$x>0$）。记 $\varphi(x)=\dfrac{\ln x}{x}$，$\varphi'=\dfrac{1-\ln x}{x^2}$，
+在 $x=\ee$ 取最大值 $\dfrac1\ee$；$x\to0^+$ 时 $\varphi\to-\infty$，$x\to+\infty$ 时 $\varphi\to0^+$。
+故水平线 $y=a$ 与曲线恰有两个交点 $\iff 0<a<\dfrac1\ee$。\\
+{\color{gray}$a\le0$ 时只有一个交点（负半轴一侧），$a=\frac1\ee$ 时相切只有一个。}}
+
+\section*{三、极限证明题（8 分）}
+
+\q{11.（8 分）}{$M$ 型定义：只出现 $M$ 与 $\delta$，不出现 $\varepsilon$。}
+\noindent{\small
+任给 $M>0$，取 $\delta=\min\left\{\dfrac12,\ \dfrac{1}{\sqrt{2M}}\right\}$。当 $0<|x-1|<\delta$ 时：
+$|x-1|<\frac12\Rightarrow x>\frac12\Rightarrow x+1>\frac32$；
+$(x-1)^2<\delta^2\le\dfrac1{2M}\Rightarrow \dfrac1{(x-1)^2}>2M$。
+于是 $\dfrac{x+1}{(x-1)^2}>\dfrac32\cdot2M=3M>M$，即 $\lim\limits_{x\to1}\dfrac{x+1}{(x-1)^2}=+\infty$。\\
+{\color{gray}给分点：写出 $M$ 型定义 2 分；$\delta$ 的构造 3 分；两处放缩各 1 分；结论 1 分。}}
+
+\section*{四、极限计算题（每小题 8 分）}
+
+\q{12.（8 分）$\dfrac{11\ee}{24}$}{幂指函数要先取对数展开，不能直接用 $(1+x)^\alpha$ 的公式。}
+\noindent{\small
+$\dfrac{\ln(1+x)}x=1-\dfrac x2+\dfrac{x^2}3-\dfrac{x^3}4+\cdots$，记 $u=-\dfrac x2+\dfrac{x^2}3+O(x^3)$，
+则 $(1+x)^{1/x}=\ee\cdot\ee^{u}=\ee\left(1+u+\dfrac{u^2}2+\dfrac{u^3}6+\cdots\right)$。
+$u^2=\dfrac{x^2}4+O(x^3)$，故 $\ee^u=1-\dfrac x2+\left(\dfrac13+\dfrac18\right)x^2+O(x^3)=1-\dfrac x2+\dfrac{11}{24}x^2+O(x^3)$。
+所以 $(1+x)^{1/x}=\ee-\dfrac{\ee x}2+\dfrac{11\ee}{24}x^2+O(x^3)$，极限 $\dfrac{11\ee}{24}$。}
+
+\q{13.（8 分）$\ee^{-1/4}$}{先提主阶 $\frac1n$，再控误差；不能逐项取极限。}
+\noindent{\small
+$\dfrac{1}{\sqrt{n^2+k}}=\dfrac1n\left(1+\dfrac{k}{n^2}\right)^{-1/2}=\dfrac1n\left(1-\dfrac{k}{2n^2}+O\!\left(\dfrac{k^2}{n^4}\right)\right)$（$1\le k\le n$，余项一致）。
+记 $S_n=\sum\limits_{k=1}^n\dfrac1{\sqrt{n^2+k}}$，则
+$S_n=1-\dfrac{1}{2n^3}\sum\limits_{k=1}^n k+O\!\left(\dfrac{1}{n^5}\sum k^2\right)
+=1-\dfrac{n(n+1)}{4n^3}+O(n^{-2})=1-\dfrac1{4n}+O(n^{-2})$。
+$n\ln S_n=n\left(-\dfrac1{4n}+O(n^{-2})\right)\to-\dfrac14$，故 $S_n^n\to\ee^{-1/4}\approx0.778801$。\\
+{\color{gray}数值：$n=2000$ 时 $S_n^n\approx0.778740$。给分点：展开 3 分、求和 2 分、余项 1 分、取对数求极限 2 分。}}
+
+\section*{五、导数计算题（每小题 10 分）}
+
+\q{14.（10 分）$f(0)=2$，$f''(0)=\dfrac94$}{$f^2(x)$ 要展开到二阶，别只写 $f(x)$。}
+\noindent{\small
+$\dfrac{\sin3x-3x}{x^3}\to-\dfrac92$。设 $f(x)=c_0+c_1x+c_2x^2+o(x^2)$（$f$ 二阶可导保证此展开），
+则 $f^2(x)-4=(c_0^2-4)+2c_0c_1x+(2c_0c_2+c_1^2)x^2+o(x^2)$。
+极限存在 $\Rightarrow c_0^2-4=0$ 且 $2c_0c_1=0$；由 $f(0)>0$ 得 $c_0=2$，故 $c_1=0$。
+再由极限值为 $0$：$-\dfrac92+2\cdot2\,c_2+0=0\Rightarrow c_2=\dfrac98$，
+故 $f(0)=2$，$f'(0)=0$，$f''(0)=2c_2=\dfrac94$。}
+
+\q{15.（10 分）$\left.\dfrac{\D y}{\D x}\right|_{t=0}=\dfrac{\ee^2}{2}$，$\left.\dfrac{\D^2y}{\D t^2}\right|_{t=0}=4\ee^4$}{$y$ 藏在隐方程里；且问的是对 $t$ 的二阶导。}
+\noindent{\small
+$t=0$ 时 $y=1$、$x=0$，$x'(t)=1+\ee^t$，$x'(0)=2$。
+对 $y=1+t\ee^{2y}$ 求导：$y'=\ee^{2y}+2t\ee^{2y}y'$，故 $y'(0)=\ee^{2}$，$\dfrac{\D y}{\D x}\big|_0=\dfrac{y'(0)}{x'(0)}=\dfrac{\ee^2}{2}$。
+再求导：$y''=4\ee^{2y}y'+2t\ee^{2y}\left(2(y')^2+y''\right)$，含 $t$ 的项在 $t=0$ 全消失，
+故 $y''(0)=4\ee^{2}\cdot\ee^{2}=4\ee^{4}$。\\
+{\color{gray}本题问 $\frac{\D^2y}{\D t^2}$，若误算成 $\frac{\D^2y}{\D x^2}$ 还需再除以 $(x')^2=4$，得 $\ee^4$，答案就错了。}}
+
+\section*{六、函数性态题（第 16 题 8 分，第 17 题 10 分）}
+
+\q{16.（8 分）最小值 $-\dfrac1{2\ee}$，最大值 $0$；无极大值}{端点 $x=0$ 必须单独查。}
+\noindent{\small
+$\lim\limits_{x\to0^+}x^2\ln x=0=f(0)$，$f$ 在 $[0,1]$ 连续。
+$x>0$ 时 $f'=x(2\ln x+1)=0\Rightarrow x=\ee^{-1/2}$，$f\left(\ee^{-1/2}\right)=\ee^{-1}\cdot\left(-\dfrac12\right)=-\dfrac1{2\ee}$。
+$f'$ 在 $(0,\ee^{-1/2})$ 为负、在 $(\ee^{-1/2},1)$ 为正，故该点是极小值点，也是最小值点。
+端点：$f(0)=0$，$f(1)=0$，故\textbf{最大值 } $0$（在 $x=0$ 与 $x=1$ 两处取得），无极大值。\\
+{\color{gray}「极值」是局部概念、不含端点；「最值」必须比较驻点与两个端点。}}
+
+\newpage
+
+\q{17.（10 分）见下表}{本卷不给提示，$y',y''$ 自己算：先各给 2 分。}
+\noindent{\small
+$y=\dfrac{x^3}{(x-1)^2}$，定义域 $x\ne1$。
+$y'=\dfrac{x^2(x-3)}{(x-1)^3}$，$y''=\dfrac{6x}{(x-1)^4}$。
+渐近线：$x=1$（两侧 $y\to+\infty$）；$y=x+2$（因 $\dfrac{x^3}{(x-1)^2}=x+2+\dfrac{3x-2}{(x-1)^2}$）。
+拐点 $(0,0)$（此处 $y'=0$，是\textbf{水平拐点}，不是极值点）；极小值 $y(3)=\dfrac{27}{4}$。}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}c|c|c|c|c|c|c|c@{}}
+\toprule
+$x$ & $(-\infty,0)$ & $0$ & $(0,1)$ & $1$ & $(1,3)$ & $3$ & $(3,+\infty)$ \\
+\midrule
+$y'$ & $+$ & $0$ & $+$ & \text{无定义} & $-$ & $0$ & $+$ \\
+$y''$ & $-$ & $0$ & $+$ & \text{无定义} & $+$ & $+$ & $+$ \\
+$y$ & $\nearrow$ 凸 & 拐点 $(0,0)$ & $\nearrow$ 凹 & $+\infty$ & $\searrow$ 凹 & 极小 $\frac{27}{4}$ & $\nearrow$ 凹 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.2cm, height=5.8cm,
+  axis lines=middle, axis line style={-},
+  xmin=-3.6, xmax=5.6, ymin=-3.2, ymax=9.2,
+  xtick={-3,-2,-1,1,2,3,4,5}, ytick={-2,2,4,6,8},
+  tick label style={font=\scriptsize}, xlabel={$x$}, ylabel={$y$},
+  label style={font=\scriptsize}, samples=300, restrict y to domain=-6:11,
+]
+\addplot[dashed, gray] coordinates {(1,-3.2) (1,9.2)};
+\addplot[dashed, gray, domain=-3.6:5.6] {x+2};
+\addplot[thick, tlblue, domain=-3.6:0.82] {x^3/(x-1)^2};
+\addplot[thick, tlblue, domain=1.22:5.6] {x^3/(x-1)^2};
+\addplot[only marks, mark=*, mark size=1.4pt, black] coordinates {(0,0) (3,6.75)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\section*{七、证明题（8 分）}
+
+\q{18.（8 分）}{(1) 常数；(2) $[0,1)$ 上收敛到 $0$，$x=1$ 未必；(3) 极限为 $c$}
+\noindent{\small
+\textbf{(1)} 对 $x\in[0,1)$ 有 $x^{2^n}\to0$。由条件反复迭代 $f(x)=f(x^2)=f(x^4)=\cdots=f\left(x^{2^n}\right)$，
+令 $n\to\infty$，由 $f$ 连续得 $f(x)=\lim f\left(x^{2^n}\right)=f(0)$。
+再由连续性 $f(1)=\lim\limits_{x\to1^-}f(x)=f(0)$，故 $f$ 在 $[0,1]$ 上恒为 $f(0)$。\\
+\textbf{(2)} 归纳得 $g_n(x)=g\left(x^{2^n}\right)$。$x\in[0,1)$ 时 $x^{2^n}\to0$，由 $g$ 连续及 $g(0)=0$ 得 $\lim g_n(x)=0$。
+但 $x=1$ 时 $g_n(1)=g(1)$ 对一切 $n$ 成立，若 $g(1)\ne0$ 则结论不成立（例：$g(x)=x$）。\\
+\textbf{(3)} 对 $0<x<1$，令 $u_n=x^{2^n}\to0^+$，则 $\dfrac{g_n(x)}{x^{2^n}}=\dfrac{g(u_n)-g(0)}{u_n}\to g'(0)=c$。\\
+{\color{gray}给分点：(1) 迭代 2 分、用连续取极限 1 分、补 $x=1$ 1 分；(2) 归纳 1 分、反例 1 分；(3) 1 分；表述 1 分。}}
+
+\vspace{4pt}
+\noindent{\footnotesize\color{gray}
+全部数值与符号答案经 \texttt{Source/\_verify\_paper\_EF.py} 复核（75/75 PASS，含 $n=2000$ 的 $S_n^n$ 与 $x=-10^7$ 的立方根数值检验）；纯逻辑证明题按上列给分点人工核对。}
+
+\end{document}

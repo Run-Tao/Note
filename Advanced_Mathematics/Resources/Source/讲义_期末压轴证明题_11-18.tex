@@ -1,0 +1,166 @@
+% !TeX program = xelatex
+% ============================================================
+%  高等数学 I 期末复习讲义 · 压轴证明题（第 18 题，8 分）
+%  入口：ctexart + tlnote（A 方案）；xelatex 两遍；固定日期
+%  依据：2023-24 第18题（黎曼和分段函数）、2024-25 第18题（积分不等式）
+%        25-26 第18题（绝对值积分最小值）——三年三种形态
+%  复核脚本：Source/_verify_proof_integral.py（32/32 PASS）
+% ============================================================
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{压轴证明题}
+\author{陶理}
+\noteheader{高等数学 I · 期末复习 · 真题证据驱动}
+\docdate{2026-11-18}
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+\begin{notebox}[三年三种形态，不押题]
+第 18 题固定 8 分，但内容每年换：2023–24 考\textbf{黎曼和定义的分段函数}（连续、可导、最值三问）；2024–25 考\textbf{积分不等式}；25–26 考\textbf{带绝对值积分的最小值点}。共同点是都要\textbf{现场造方法}，没有可套的模板。本讲义按三年原题各讲一套，不声称能押中下一年。
+\src{Downloads 目录下的期末真题考点索引}
+\end{notebox}
+
+\section{题型一：黎曼和定义的分段函数（2023–24）}
+
+\qi{真题}{2023–24 期末 · 第 18 题（8 分）}{设
+\[
+  f(x)=\begin{cases}
+  \lim\limits_{n\to\infty}\dfrac1n\left(1+\cos\dfrac xn+\cos\dfrac{2x}n+\cdots+\cos\dfrac{(n-1)x}n\right),&x>0,\\[6pt]
+  \lim\limits_{n\to\infty}\left[A+\dfrac1{n!}\left(\displaystyle\int_0^\pi\dfrac{\D x}{1+x^3}\right)^n\right],&x=0,\\[6pt]
+  f(-x),&x<0.
+  \end{cases}
+\]
+(1) 求 $A$ 使 $f$ 在 $x=0$ 连续；(2) 讨论可导性；(3) 求 $f$ 在 $[-\pi,\pi]$ 上的最值。}
+\begin{solution}
+\textbf{第一步：把 $x>0$ 的极限认成黎曼和。}
+\[
+  \frac1n\sum_{k=0}^{n-1}\cos\frac{kx}{n}
+  =\sum_{k=0}^{n-1}\cos\left(x\cdot\frac kn\right)\frac1n
+  \longrightarrow\int_0^1\cos(xt)\D t=\frac{\sin x}{x}.
+\]
+（用求和闭合公式 $\sum_{k=0}^{n-1}\cos k\theta=\dfrac{\sin(n\theta/2)\cos((n-1)\theta/2)}{\sin(\theta/2)}$ 也能取极限，脚本两法都验过。）
+
+\textbf{(1) 定 $A$。} 记 $I=\int_0^\pi\frac{\D x}{1+x^3}$。由 $1+x^3\ge1$ 且分段估计可得 $I<3$，而 $\dfrac{3^n}{n!}\to0$，故第二项极限为 0，$f(0)=A$。连续性要求
+\[
+  A=\lim_{x\to0^+}\frac{\sin x}{x}=1\ \Longrightarrow\ \boxed{A=1} .
+\]
+
+\textbf{(2) 可导性。} 右导
+\[
+  f'_+(0)=\lim_{x\to0^+}\frac{\frac{\sin x}{x}-1}{x}
+  =\lim_{x\to0^+}\frac{\sin x-x}{x^2}=0 .
+\]
+又 $f$ 是偶函数（$x<0$ 时定义为 $f(-x)$），偶函数在 0 处左导 $=-\,$右导 $=0$，两侧相等，故 $f'(0)=0$，\textbf{可导}。
+
+\textbf{(3) 最值。} $f$ 为偶函数，只需看 $[0,\pi]$。当 $0<x<\pi$：
+\[
+  f'(x)=\frac{x\cos x-\sin x}{x^2},\qquad g(x)=x\cos x-\sin x,\quad g'(x)=-x\sin x<0 .
+\]
+故 $g$ 严格减，$g(0)=0$，从而 $g(x)<0$、$f'(x)<0$，$f$ 在 $[0,\pi]$ 单调减。
+\[
+  f_{\max}=f(0)=1,\qquad f_{\min}=f(\pi)=f(-\pi)=0 .
+\]
+\par\noindent{\color{tlblue}\textbf{答案：} $A=1$；$f'(0)=0$ 可导；最大值 $1$（$x=0$），最小值 $0$（$x=\pm\pi$）}
+\end{solution}
+
+\section{题型二：积分不等式（2024–25）}
+
+\qi{真题}{2024–25 期末 · 第 18 题（8 分）}{设 $f(x)$ 在 $[0,+\infty)$ 上连续，且当 $x\ge0$ 时
+$0\le\displaystyle\int_0^x f(t)\D t\le f^2(x)$。
+(1) 若存在 $0\le a<b$ 使 $f(a)=f(b)=0$，证明对任意 $x\in[a,b]$ 有 $f(x)\equiv0$；
+(2) 若存在 $c>0$ 使 $f(c)\ne0$，证明当 $x>c$ 时 $f(x)>\dfrac{x-c}{2}$。}
+\begin{solution}
+记 $F(x)=\displaystyle\int_0^x f(t)\D t$，则 $F'=f$，条件变为 $0\le F\le (F')^2$。
+
+\textbf{(1)} 在 $[a,b]$ 上，$F(a)=F(b)=0$ 且 $F\ge0$，故 $F$ 在区间内部某点 $x_0$ 取最大值。由费马定理 $F'(x_0)=0$。代入条件：
+\[
+  0\le F(x_0)\le \big(F'(x_0)\big)^2=0\ \Longrightarrow\ F(x_0)=0 .
+\]
+最大值是 0 而 $F\ge0$，故 $F\equiv0$，从而 $f=F'\equiv0$ 于 $[a,b]$。
+
+\textbf{(2)} 先证 $f(c)>0$：若 $f(c)<0$，由 $F\ge0$ 与 $F'=f<0$ 在 $c$ 附近矛盾（$F$ 会从非负下降），故 $f(c)>0$，进而 $F(c)>0$。
+
+对 $x>c$，由 $F\le f^2$ 且 $f>0$ 得 $f(x)\ge\sqrt{F(x)}$。又 $F'=f\ge\sqrt F$，于是
+\[
+  \big(\sqrt{F}\big)'=\frac{F'}{2\sqrt F}\ge\frac12 .
+\]
+从 $c$ 积到 $x$：
+\[
+  \sqrt{F(x)}-\sqrt{F(c)}\ge\frac{x-c}{2}
+  \ \Longrightarrow\ f(x)\ge\sqrt{F(x)}\ge\frac{x-c}{2} .
+\]
+严格性：若某点取等，则上述两处不等式全取等，推出 $f\equiv\frac{x-c}2$，此时 $f(c)=0$，与 $f(c)\ne0$ 矛盾。故严格大于。
+\end{solution}
+
+\begin{warnbox}[这题的得分结构]
+(1) 的关键是\textbf{在最大值点用费马定理把右边压成 0}；(2) 的关键是\textbf{把 $F\le f^2$ 读成 $F'\ge\sqrt F$}，然后两边除以 $2\sqrt F$ 凑出 $(\sqrt F)'$。两问都不是「算」出来的，是「构造」出来的——这正是压轴的特征。
+\end{warnbox}
+
+\section{题型三：绝对值积分的最小值（25–26）}
+
+\qi{真题}{25–26 期末 · 第 18 题（8 分）}{设 $f(x)=\displaystyle\int_0^\pi\left|\frac{\sin t}{t}-x\right|\D t$，证明 $f(x)$ 的最小值在 $x=\dfrac2\pi$ 处取得。}
+\begin{solution}
+记 $g(t)=\dfrac{\sin t}{t}$（$t\in(0,\pi]$，补定义 $g(0)=1$）。$g$ 在 $[0,\pi]$ 上从 1 \textbf{单调减}到 0（因 $g'(t)=\dfrac{t\cos t-\sin t}{t^2}<0$）。
+
+\textbf{核心事实}：对单调函数 $g$，$\displaystyle\int_a^b|g(t)-x|\D t$ 在 $x$ 等于 $g$ 的\textbf{中位数}时最小——即让「$g>x$ 的区间长度」与「$g<x$ 的区间长度」相等。
+
+严格地，在 $g$ 连续可导且 $g'$ 不变号处，可对 $f$ 求导：
+\[
+  f'(x)=\int_0^\pi \operatorname{sign}\!\left(x-g(t)\right)\D t
+  =\big|\{g<x\}\big|-\big|\{g>x\}\big| .
+\]
+设分界点 $t_0$ 满足 $g(t_0)=x$，则 $g<x\iff t>t_0$（$g$ 递减），于是
+\[
+  f'(x)=(\pi-t_0)-t_0=\pi-2t_0 .
+\]
+令 $f'(x)=0$ 得 $t_0=\dfrac\pi2$。此时
+\[
+  x=g\!\left(\frac\pi2\right)=\frac{\sin(\pi/2)}{\pi/2}=\frac2\pi .
+\]
+当 $x<\frac2\pi$ 时 $t_0>\frac\pi2$，$f'<0$；当 $x>\frac2\pi$ 时 $f'>0$。故 $x=\frac2\pi$ 是极小值点，也是全局最小值点。
+\par\noindent{\color{tlblue}\textbf{结论：} 最小值在 $x=\dfrac2\pi$ 处取得}\par
+{\color{gray}\textbf{数值核对}：$f(2/\pi)\approx0.889562<f(0.5)\approx0.934399<f(0.8)\approx0.959030$，脚本已验证。注意 $\operatorname{Si}(\pi)\approx1.85194$，平均值 $\approx0.5895\ne2/\pi$——这里取的是\textbf{中位数}不是平均值，这是本题最大的陷阱。}
+\end{solution}
+
+\section{自测两题（先做，再看提示）}
+
+\begin{enumerate}
+  \item 设 $g(x)=\displaystyle\int_0^1|t-x|\D t$，求 $g$ 的最小值点。
+  \item 设 $f$ 连续且 $\displaystyle\int_0^x f\le f^2(x)$，若 $f(0)=0$，能否断言 $f\equiv0$？
+\end{enumerate}
+
+\vspace{6pt}
+\begin{notebox}[提示与答案]
+(1) $t$ 在 $[0,1]$ 上均匀分布，中位数 $x=\dfrac12$（最小值 $\dfrac14$）。\quad
+(2) \textbf{不能}：条件只给出 $F\ge0$，若没有第二个零点，$F$ 可以恒正；例如 $f(x)=\frac x2$ 在 $x\ge0$ 时 $\int_0^x\frac t2\D t=\frac{x^2}{4}\le\frac{x^2}{4}$ 取等，满足条件但不恒零。必须另外有 $f(a)=f(b)=0$ 才能用最大值点压成 0。
+\end{notebox}
+
+\section{边界与下一步}
+
+\begin{notebox}[这份讲义的位置]
+\begin{itemize}
+  \item \textbf{已覆盖}：近三年第 18 题全部三种形态，含 2023–24 扫描字形损坏页从答案册重抄题面。
+  \item \textbf{不押题}：三年三种形态互不相同，不能用某一年的模板套下一年。真正可迁移的只有三条动作——认黎曼和、在极值点用费马定理、把不等式改写成导数不等式。
+  \item \textbf{限制}：15 套旧卷未逐题编码；官方大纲仍无。
+\end{itemize}
+\end{notebox}
+
+\ver{xelatex 两遍；三年压轴与反常积分 32/32 PASS；未提交 git。}
+\tagline{压轴的操作顺序：先认「这是哪一类」→ 构造辅助函数 → 在极值点用费马定理或单调性 → 写清严格性。}
+
+\end{document}

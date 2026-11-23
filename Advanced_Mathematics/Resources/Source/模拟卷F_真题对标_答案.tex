@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\title{模拟卷 F · 参考答案与评分要点}
+\author{陶理}
+\noteheader{模拟卷 F · 答案 / 2023--24 骨架}
+\docdate{2026-11-11}
+\fancyfoot[C]{\small\color{gray}模拟 F 卷 · 答案\quad 第 \thepage{} 页}
+
+\begin{document}
+\noindent{\Large\bfseries 模拟 F 卷 · 参考答案与评分要点}\hfill{\small\color{tlblue}2026-11-11}
+\par\noindent\rule{\linewidth}{0.6pt}\par\smallskip
+\noindent{\footnotesize
+\textbf{答案速查}\quad 1--5.\ A\ B\ B\ B\ C\\
+6.\ $-\dfrac32$\quad 7.\ $\dfrac\pi2\,\mathrm{d}x$\quad 8.\ $y=\dfrac{\sqrt3}3x+\dfrac{4\sqrt3}3$\quad
+9.\ $\dfrac{(-1)^{n-1}n!}{n-2}$\quad 10.\ $\ee^2$\\
+11--18 见下。\quad\textbf{满分 100：}一 15 ＋ 二 15 ＋ 三 8 ＋ 四 18 ＋ 五 16 ＋ 六 20 ＋ 七 8。}
+
+\vspace{2pt}
+\begin{warnbox}[本卷为什么比 D 卷难，以及和真题的差距]
+\footnotesize
+\textbf{加难四处}：① 第 17 题不附 $y',y''$，且函数含\textbf{水平拐点} $(-1,0)$ 与两侧同向 $+\infty$ 的垂直渐近线，列表比 D 卷第 17 题多两列；② 第 13 题连乘积极限、第 12 题\textbf{复合泰勒}（$\tan(\tan x)$ 与 $\sin(\sin x)$）、第 14 题 $f''$ 存在性讨论，都是「现场造方法」；③ 压轴第 18 题把 D 卷的两次拉格朗日\textbf{推广到 $n$ 等分}并加一问倒数恒等式；④ 第 11 题轮换到 $\varepsilon$-$\delta$ 型（E 卷为 $M$ 型、D 卷为 $\varepsilon$-$X$ 型），三种定义形式三卷齐备。\\
+\textbf{仍低于真题之处}：真题 2024--25 压轴是三问迭代算子、需自己构造 $G_n$ 并证 $h$ 连续；本卷压轴仍属中值定理家族（对应 2023--24 的旧题型）。两卷合起来才覆盖「旧压轴 + 新压轴」两条线。
+\end{warnbox}
+
+\section*{一、单项选择题（每小题 3 分）}
+
+\q{1. A}{补充定义点的高阶导，只能靠泰勒展开，不能对分段式求导后代值。}
+\noindent{\small
+$1-\cos x=\dfrac{x^2}{2}-\dfrac{x^4}{24}+\dfrac{x^6}{720}-\cdots$，故 $f(x)=\dfrac12-\dfrac{x^2}{24}+\dfrac{x^4}{720}-\cdots$（$x\ne0$，且 $f(0)=\frac12$ 与之吻合）。
+由泰勒系数 $f''(0)=2!\cdot\left(-\dfrac1{24}\right)=-\dfrac1{12}$。}
+
+\q{2. B}{极坐标要求 $r$ 有意义，即对数真数为正。}
+\noindent{\small
+$\sin\theta-\dfrac12>0\iff \sin\theta>\dfrac12\iff \theta\in\left(\dfrac\pi6,\dfrac{5\pi}6\right)\pmod{2\pi}$。\\
+{\color{gray}易错：别把「$\sin\theta$ 有定义」当成「$\ln$ 有定义」；$\theta$ 的区间长度必须小于 $\pi$。}}
+
+\q{3. B}{Stolz：$\frac1{x_{n+1}}-\frac1{x_n}\to\frac12$，故 $nx_n\to2$。}
+\noindent{\small
+$x_n\to0^+$（$0<\ln(1+x)<x$）。$\lim\limits_{u\to0}\left(\dfrac{1}{\ln(1+u)}-\dfrac1u\right)=\dfrac12$
+（因 $\ln(1+u)=u-\frac{u^2}{2}+O(u^3)$）。由 Stolz 定理 $\dfrac1{x_n}\sim\dfrac n2$，故 $nx_n\to2$。
+数值 $n=2\times10^5$ 时 $nx_n\approx2.00002$（收敛速度 $O(\ln n/n)$）。\\
+{\color{gray}与 D 卷第 4 题 $x_{n+1}=x_n-x_n^2$ 同族但递推不同；不能靠记「$nx_n\to1$」套答案。}}
+
+\q{4. B}{仅 II 正确；I 的反例是本题真正考点。}
+\noindent{\small
+I \textbf{假}：$f'(x_0)>0$ 只保证局部「$f(x)>f(x_0)$ 在右侧」，不保证单调。反例
+$f(x)=\dfrac x2+2x^2\sin\frac1x$（$x\ne0$）、$f(0)=0$，有 $f'(0)=\frac12>0$，但 $f'$ 在 0 的任意邻域内取负值，故不单调。
+II \textbf{真}：Fermat 定理。III \textbf{假}：$y=x^4$ 在 $x=0$ 处 $f''=0$ 但非拐点。\\
+{\color{gray}若额外假设 $f'$ 在 $x_0$ 连续，I 才成立——差别就在这一点。}}
+
+\q{5. C}{「可导」自带「连续」：先定 $a$，再定 $b$。}
+\noindent{\small
+连续：$\lim\limits_{x\to0^+}\dfrac{\ln(1+ax)}x=a=f(0)=2\Rightarrow a=2$。
+左导 $=b$；右导 $=\lim\limits_{h\to0^+}\dfrac{\frac{\ln(1+2h)}h-2}{h}=\lim\dfrac{\ln(1+2h)-2h}{h^2}=\lim\dfrac{-2h^2+O(h^3)}{h^2}=-2$。
+可导 $\Rightarrow b=-2$，故 $a-b=2-(-2)=4$。}
+
+\section*{二、填空题（每小题 3 分）}
+
+\q{6. $-\dfrac32$}{四次根号要展开到 $x^{-1}$ 阶，否则 $-1$ 那一层抵不干净。}
+\noindent{\small
+$\sqrt[4]{x^4+4x^3}=x\left(1+\dfrac4x\right)^{1/4}$，而
+$\left(1+\dfrac4x\right)^{1/4}=1+\dfrac1x-\dfrac{3}{2x^2}+\dfrac{7}{2x^3}+O(x^{-4})$，\\
+故 $\sqrt[4]{x^4+4x^3}=x+1-\dfrac{3}{2x}+O(x^{-2})$，
+故 $x\left(\sqrt[4]{x^4+4x^3}-x-1\right)\to-\dfrac32$。数值 $x=10^8$ 得 $-1.49999997$。}
+
+\q{7. $\dfrac\pi2\,\mathrm{d}x$}{底数与指数都含 $x$，用对数求导。}
+\noindent{\small
+$\ln y=x\ln\tan x$，$\dfrac{y'}y=\ln\tan x+x\cdot\dfrac{\sec^2x}{\tan x}$。
+$x=\dfrac\pi4$：$y=1^1=1$，$\ln\tan\frac\pi4=0$，$\sec^2\frac\pi4=2$，$\tan\frac\pi4=1$，
+故 $y'=1\cdot\left(0+\dfrac\pi4\cdot2\right)=\dfrac\pi2$。}
+
+\q{8. $y=\dfrac{\sqrt3}3x+\dfrac{4\sqrt3}3$}{先算切点与两个参数导，再写方程。}
+\noindent{\small
+$r=\dfrac2{1-\cos\theta}$，$r'=-\dfrac{2\sin\theta}{(1-\cos\theta)^2}$。$\theta=\dfrac\pi3$：$r=4$，$r'=-4\sqrt3$，
+切点 $(2,2\sqrt3)$。
+$\dfrac{\D x}{\D\theta}=r'\cos\theta-r\sin\theta=-4\sqrt3$，$\dfrac{\D y}{\D\theta}=r'\sin\theta+r\cos\theta=-4$，
+$k=\dfrac{\sqrt3}3$，截距 $2\sqrt3-\dfrac{\sqrt3}3\cdot2=\dfrac{4\sqrt3}3$。}
+
+\q{9. $\dfrac{(-1)^{n-1}n!}{n-2}$（$n\ge3$）}{用 $\ln(1+x)$ 的展开式，比 Leibniz 更快。}
+\noindent{\small
+$x^2\ln(1+x)=\sum\limits_{k=1}^{\infty}\dfrac{(-1)^{k+1}}{k}x^{k+2}$。
+$x^n$ 项对应 $k=n-2$，系数 $\dfrac{(-1)^{n-3}}{n-2}=\dfrac{(-1)^{n-1}}{n-2}$，
+故 $y^{(n)}(0)=n!\cdot\dfrac{(-1)^{n-1}}{n-2}$。
+（$n=3$ 得 $6$，$n=4$ 得 $-12$，与直接求导一致。）\\
+{\color{gray}若用 Leibniz，只有 $k=2$ 项在 $0$ 存活，结果相同。}}
+
+\q{10. $\ee^2$}{拆成两个 $1^\infty$ 型的乘积。}
+\noindent{\small
+$\left(\dfrac{1+x}{1-x}\right)^{1/x}=(1+x)^{1/x}\cdot(1-x)^{-1/x}\to\ee\cdot\ee=\ee^2$。\\
+{\color{gray}也可取对数：$\frac1x[\ln(1+x)-\ln(1-x)]\to2$。}}
+
+\section*{三、极限证明题（8 分）}
+
+\q{11.（8 分）}{$\varepsilon$-$\delta$ 型（E 卷是 $M$ 型、D 卷是 $\varepsilon$-$X$ 型）。}
+\noindent{\small
+$\dfrac{\sqrt{1+x}-1}{x}=\dfrac{1}{\sqrt{1+x}+1}$，故
+$\left|\dfrac{1}{\sqrt{1+x}+1}-\dfrac12\right|=\dfrac{|1-\sqrt{1+x}|}{2(\sqrt{1+x}+1)}=\dfrac{|x|}{2(\sqrt{1+x}+1)^2}$。
+任给 $\varepsilon>0$，取 $\delta=\min\left\{\dfrac12,\ 2\varepsilon\right\}$。当 $0<|x|<\delta$ 时 $\sqrt{1+x}>0$，
+$(\sqrt{1+x}+1)^2>1$，故上式 $<\dfrac{|x|}2<\varepsilon$。\\
+{\color{gray}给分点：有理化 2 分、写出 $\varepsilon$-$\delta$ 定义 2 分、$\delta$ 构造 2 分、放缩 1 分、结论 1 分。}}
+
+\section*{四、极限计算题（第 12 题 8 分，第 13 题 10 分）}
+
+\q{12.（8 分）$2$}{分子分母都要展开到 $x^3$，且分子是\textbf{复合}展开。}
+\noindent{\small
+$\tan x=x+\dfrac{x^3}{3}+O(x^5)$，$\sin x=x-\dfrac{x^3}{6}+O(x^5)$。
+$\tan(\tan x)=\left(x+\dfrac{x^3}3\right)+\dfrac13x^3+O(x^5)=x+\dfrac{2x^3}3+O(x^5)$；
+$\sin(\sin x)=\left(x-\dfrac{x^3}6\right)-\dfrac16x^3+O(x^5)=x-\dfrac{x^3}3+O(x^5)$。
+分子 $=x^3+O(x^5)$；分母 $\tan x-\sin x=\dfrac{x^3}2+O(x^5)$；极限 $=2$。\\
+{\color{gray}只展到 $x$ 会得到 $0/0$ 而算不下去；这一步是本题的主要给分点。}}
+
+\q{13.（10 分）$\sqrt{\ee}$}{连乘积先取对数，再展开求和、控余项。}
+\noindent{\small
+记 $P_n=\prod\limits_{k=1}^n\left(1+\dfrac{k}{n^2}\right)$，则
+$\ln P_n=\sum\limits_{k=1}^n\ln\left(1+\dfrac{k}{n^2}\right)
+=\sum\left(\dfrac{k}{n^2}-\dfrac{k^2}{2n^4}+O\!\left(\dfrac{k^3}{n^6}\right)\right)$。
+主项 $\dfrac{1}{n^2}\sum k=\dfrac{n(n+1)}{2n^2}=\dfrac12+\dfrac1{2n}$；
+次项 $\dfrac{1}{2n^4}\sum k^2=O(n^{-1})$；余项 $O(n^{-2})$。
+故 $\ln P_n\to\dfrac12$，$P_n\to\ee^{1/2}=\sqrt\ee\approx1.6487213$。\\
+{\color{gray}数值：$n=8000$ 时 $P_n\approx1.648790$。给分点：取对数 2 分、展开 3 分、两处求和 2 分、余项 2 分、结论 1 分。}}
+
+\section*{五、导数计算题（每小题 8 分）}
+
+\q{14.（8 分）$f''(0)=0$，且 $f''$ 在 $x=0$ 处不连续}{分界点的二阶导必须按定义算。}
+\noindent{\small
+$f'(0)=\lim\limits_{h\to0}\dfrac{h^4\sin(1/h)}h=\lim h^3\sin\dfrac1h=0$；
+$x\ne0$ 时 $f'(x)=4x^3\sin\dfrac1x-x^2\cos\dfrac1x$。
+$f''(0)=\lim\limits_{h\to0}\dfrac{f'(h)-0}{h}=\lim\left(4h^2\sin\dfrac1h-h\cos\dfrac1h\right)=0$（两项分别 $\to0$）。
+但 $x\ne0$ 时 $f''(x)=12x^2\sin\dfrac1x-6x\cos\dfrac1x-\sin\dfrac1x$，
+最后一项在 $x\to0$ 时振荡无极限，故 $\lim\limits_{x\to0}f''(x)$ 不存在 $\ne f''(0)$，$f''$ 在 $0$ 不连续。\\
+{\color{gray}「$f''(0)$ 存在」与「$f''$ 在 $0$ 连续」是两件事，本题就是把它们分开。}}
+
+\q{15.（8 分）(2) $\dfrac1{12}$}{(1) 用单调性，(2) 用泰勒；两问方法不同。}
+\noindent{\small
+\textbf{(1)} 令 $F(x)=\ln(1+x)-\dfrac{2x}{2+x}$，$F(0)=0$。
+$F'(x)=\dfrac1{1+x}-\dfrac{4}{(2+x)^2}=\dfrac{(2+x)^2-4(1+x)}{(1+x)(2+x)^2}=\dfrac{x^2}{(1+x)(2+x)^2}>0$（$x>0$）。
+故 $F(x)>F(0)=0$。\\
+\textbf{(2)} $\ln(1+x)=x-\dfrac{x^2}2+\dfrac{x^3}3-\dfrac{x^4}4+\cdots$，
+$\dfrac{2x}{2+x}=x\left(1-\dfrac x2+\dfrac{x^2}4-\dfrac{x^3}8+\cdots\right)=x-\dfrac{x^2}2+\dfrac{x^3}4-\dfrac{x^4}8+\cdots$，
+差 $=\dfrac{x^3}{12}-\dfrac{x^4}8+\cdots$，故极限 $\dfrac1{12}$。}
+
+\section*{六、函数性态题（每小题 10 分）}
+
+\q{16.（10 分）$a=\dfrac76$}{按 $a$ 分三支讨论，只写一支不给满分。}
+\noindent{\small
+$f'=3(x^2-a)$。
+\textbf{$a\le0$}：$f'\ge0$，$f$ 在 $[0,1]$ 递增，最小值 $f(0)=1\ne-\frac32$。
+\textbf{$0<a<1$}：驻点 $x=\sqrt a$，$f(\sqrt a)=1-2a^{3/2}>-1$，端点 $f(1)=2-3a>-1$，最小值 $>-\frac32$。
+\textbf{$a\ge1$}：$f'=3(x^2-a)\le0$ 于 $[0,1]$，$f$ 递减，最小值 $f(1)=2-3a=-\frac32\Rightarrow a=\dfrac76$（满足 $\ge1$）。\\
+{\color{gray}讨论完必须回代验证 $a=\frac76$ 确实落在所设分支内，否则答案可能是伪解。}}
+
+\q{17.（10 分）见下表}{不附提示；先自己求出 $y'=\frac{(x-2)(x+1)^2}{x^3}$、$y''=\frac{6(x+1)}{x^4}$。}
+\noindent{\small
+$y=\dfrac{(x+1)^3}{x^2}=x+3+\dfrac3x+\dfrac1{x^2}$，定义域 $x\ne0$。
+渐近线：$x=0$（\textbf{两侧} $y\to+\infty$，因分子 $(0+1)^3>0$、分母 $x^2>0$）；$y=x+3$。
+$(-1,0)$ 处 $y'=y''=0$ 且两侧 $y'$ 同号、$y''$ 变号 $\Rightarrow$ \textbf{水平拐点}，不是极值点。
+$x=2$ 处取极小值 $y(2)=\dfrac{27}{4}$；无极大值。与坐标轴只交于 $(-1,0)$。}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}c|c|c|c|c|c|c|c@{}}
+\toprule
+$x$ & $(-\infty,-1)$ & $-1$ & $(-1,0)$ & $0$ & $(0,2)$ & $2$ & $(2,+\infty)$ \\
+\midrule
+$y'$ & $+$ & $0$ & $+$ & \text{无定义} & $-$ & $0$ & $+$ \\
+$y''$ & $-$ & $0$ & $+$ & \text{无定义} & $+$ & $+$ & $+$ \\
+$y$ & $\nearrow$ 凸 & 水平拐点 $(-1,0)$ & $\nearrow$ 凹 & $+\infty$ & $\searrow$ 凹 & 极小 $\frac{27}{4}$ & $\nearrow$ 凹 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.2cm, height=5.8cm,
+  axis lines=middle, axis line style={-},
+  xmin=-5.2, xmax=5.2, ymin=-3.2, ymax=9.2,
+  xtick={-5,-3,-1,1,2,3,5}, ytick={-2,2,4,6,8},
+  tick label style={font=\scriptsize}, xlabel={$x$}, ylabel={$y$},
+  label style={font=\scriptsize}, samples=400, restrict y to domain=-6:11,
+]
+\addplot[dashed, gray] coordinates {(0,-3.2) (0,9.2)};
+\addplot[dashed, gray, domain=-5.2:5.2] {x+3};
+\addplot[thick, tlblue, domain=-5.2:-0.42] {(x+1)^3/(x^2)};
+\addplot[thick, tlblue, domain=0.62:5.2] {(x+1)^3/(x^2)};
+\addplot[only marks, mark=*, mark size=1.4pt, black] coordinates {(-1,0) (2,6.75)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\section*{七、证明题（8 分）}
+
+\q{18.（8 分）}{两问都要用拉格朗日；(2) 的关键是先用介值定理造出 $c$。}
+\noindent{\small
+\textbf{(1)} 把 $[0,1]$ 等分为 $n$ 段，节点 $x_k=\dfrac kn$（$k=0,1,\ldots,n$）。
+在 $[x_{k-1},x_k]$ 上用拉格朗日中值定理：存在 $\xi_k\in(x_{k-1},x_k)$ 使
+$f(x_k)-f(x_{k-1})=f'(\xi_k)\cdot\dfrac1n$。
+对 $k=1,\ldots,n$ 求和：$1=f(1)-f(0)=\dfrac1n\sum\limits_{k=1}^nf'(\xi_k)$，故 $\sum f'(\xi_k)=n$。
+各 $\xi_k$ 分属互不相交的开区间，故互不相同。\\
+\textbf{(2)} 由 $f(0)=0<\frac12<1=f(1)$ 及连续性，存在 $c\in(0,1)$ 使 $f(c)=\dfrac12$。
+在 $[0,c]$ 上拉格朗日：存在 $\eta\in(0,c)$，$f'(\eta)=\dfrac{f(c)-f(0)}{c}=\dfrac1{2c}>0$；
+在 $[c,1]$ 上：存在 $\zeta\in(c,1)$，$f'(\zeta)=\dfrac{f(1)-f(c)}{1-c}=\dfrac1{2(1-c)}>0$。
+于是 $\dfrac1{f'(\eta)}+\dfrac1{f'(\zeta)}=2c+2(1-c)=2$，且 $\eta<c<\zeta$ 保证互异、两导数非零保证倒数有意义。\\
+{\color{gray}给分点：(1) 等分 1 分、逐段拉格朗日 2 分、求和 1 分、互异说明 1 分；(2) 介值造 $c$ 1 分、两段拉格朗日 1 分、倒数和 1 分。}}
+
+\vspace{4pt}
+\noindent{\footnotesize\color{gray}
+全部数值与符号答案经 \texttt{Source/\_verify\_paper\_EF.py} 复核（75/75 PASS，含 $n=8000$ 的连乘积、$n=2\times10^5$ 的递推数列、$x=10^8$ 的四次根数值检验）；纯逻辑证明题按上列给分点人工核对。}
+
+\end{document}

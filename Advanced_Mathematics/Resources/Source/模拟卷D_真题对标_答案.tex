@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+\title{模拟卷 D（真题对标）· 答案与给分标准}
+\author{陶理}
+\noteheader{模拟卷 D · 答案与给分标准}
+\docdate{2026-11-10}
+
+\fancyfoot[C]{\small\color{gray}模拟 D 卷 · 答案\quad 第 \thepage{} 页}
+
+\begin{document}
+
+\noindent{\Large\bfseries 模拟卷 D · 答案与给分标准}\\[3pt]
+{\color{gray}\small 全部答案已用 sympy 符号验算 ＋ mpmath 数值复核（21 项 21 通过）}\\[2pt]
+\rule{\textwidth}{0.6pt}
+
+\vspace{4pt}
+\noindent{\footnotesize
+\textbf{答案速查}\quad
+1--5.\ B\ A\ D\ C\ B\\
+6.\ $-\frac14$\quad 7.\ $\frac{\sqrt2}{2}(1-\ln2)\,\mathrm{d}x$\quad 8.\ $y=\frac{x}{2}+\frac12$\quad
+9.\ $-4\pi$\quad 10.\ $e^{-x}(x^3-60x^2+1140x-6840)$\\
+11--18 见下。\quad\textbf{满分 100：}一 15 ＋ 二 15 ＋ 三 8 ＋ 四 18 ＋ 五 16 ＋ 六 20 ＋ 七 8。
+}
+
+\vspace{2pt}
+\begin{warnbox}[这份卷子和真题的差距，提前说明]
+\footnotesize
+本卷严格对齐 2023--24、2024--25 两套真题的\textbf{题型、分值、题量与难度区间}，但仍有两点不同：\\
+\textbf{① 陌生度略低。}真题 2024--25 的第 13 题（$\sum k(n^k-1)^{-2/k}$）与第 18 题（迭代算子 $L(f)(x)=af(bx)$）属于「没见过就得现场造方法」的题，本卷的第 13 题与第 18 题仍是可辨识的经典结构（单调有界、拉格朗日）。\\
+\textbf{② 计算量略小。}真题第 17 题要求列表并作图、函数为 $\frac{(1-x)^3}{(1+x)^2}$，其二阶导化简量大；本卷第 17 题已把 $y'$、$y''$ 直接给出。\\
+\textbf{③ 填空题已按真题谱系重出。}五个号位逐一对应：无穷减无穷（含 $-x$ 变号）、需先化简的求微分、极坐标切线方程、分段可导定参、乘积高阶导（莱布尼茨）——覆盖 2023--24 与 2024--25 两年填空题的全部五种题型，且不给「整数答案」。\\
+所以：\textbf{本卷 $\ge85$ 不等于真题 $\ge85$}，但本卷 $<70$ 基本可以确定真题也危险。
+\end{warnbox}
+
+\section*{一、单项选择题（每小题 3 分）}
+
+\q{1. B}{左导数与右导数要分别按定义算，不能只看函数值。}
+\noindent{\small
+左导数：$\displaystyle\lim_{x\to1^-}\frac{f(x)-f(1)}{x-1}=\lim_{x\to1^-}\frac{1-\sqrt{1-x}-1}{x-1}=\lim_{x\to1^-}\frac{-\sqrt{1-x}}{x-1}$。
+令 $u=1-x\to0^+$，得 $\displaystyle\lim_{u\to0^+}\frac{-\sqrt u}{-u}=\lim_{u\to0^+}\frac{1}{\sqrt u}=+\infty$，故左导数不存在。\\[3pt]
+右导数：$\displaystyle\lim_{x\to1^+}\frac{(x-1)^2+2(x-1)-0}{x-1}=\lim_{x\to1^+}\big[(x-1)+2\big]=2$，存在。\\[3pt]
+\textbf{结论}：左不存在、右存在，选 \textbf{B}。\quad{\color{gray}易错：把 $\sqrt{1-x}$ 当成可导函数直接求导代值，得不出「无穷」这个结论。}}
+
+\q{2. A}{对数内层必须严格为正。}
+\noindent{\small
+需 $\dfrac12-\cos\theta>0$，即 $\cos\theta<\dfrac12$。在 $[0,2\pi)$ 上解为 $\theta\in\left(\dfrac{\pi}{3},\dfrac{5\pi}{3}\right)$。\\
+\textbf{陷阱}：不等号方向——本题是 $\cos\theta<\frac12$（不是 $>\frac12$），且端点 $\cos\theta=\frac12$ 处 $r=\ln 0$ 无意义，故为开区间。}
+
+\q{3. D}{四个表达式分别展开到首次非零项，比次数。}
+\noindent{\small
+(A) $\ln(1+x)-x+\dfrac{x^2}{2}=\dfrac{x^3}{3}+o(x^3)$ —— \textbf{3 阶}；\\
+(B) $\sqrt{1+2x}-1-x=-\dfrac{x^2}{2}+o(x^2)$ —— \textbf{2 阶}；\\
+(C) $1-\cos x-\dfrac{x^2}{2}=-\dfrac{x^4}{24}+o(x^4)$ —— \textbf{4 阶}；\\
+(D) $\sin x-x+\dfrac{x^3}{6}=\dfrac{x^5}{120}+o(x^5)$ —— \textbf{5 阶}。\\
+阶最高者为 \textbf{D}。\quad{\color{gray}四项都要展开，不能只猜；这是真题第 3 题的固定套路（四个表达式横向比阶）。}}
+
+\q{4. C}{先证收敛，再用倒代换定阶。}
+\noindent{\small
+由 $0<x_1<1$ 与 $x_{n+1}=x_n(1-x_n)$ 归纳得 $0<x_n<1$，且 $x_{n+1}<x_n$，故 $\{x_n\}$ 单调递减有下界，收敛。设极限为 $a$，则 $a=a(1-a)$，得 $a=0$。\\[4pt]
+注意到
+\[
+\frac{1}{x_{n+1}}=\frac{1}{x_n(1-x_n)}=\frac{1}{x_n}+\frac{1}{1-x_n}
+\ \Longrightarrow\
+\frac{1}{x_n}=\frac{1}{x_1}+\sum_{k=1}^{n-1}\frac{1}{1-x_k}.
+\]
+而 $\dfrac{1}{1-x_k}=1+\dfrac{x_k}{1-x_k}$，其中 $\dfrac{x_k}{1-x_k}\to0$，由 Cesàro 平均
+$\dfrac1n\sum_{k=1}^{n-1}\dfrac{x_k}{1-x_k}\to0$。于是
+$\dfrac1n\cdot\dfrac{1}{x_n}\to1$，即 $nx_n\to1$。\\
+\textbf{结论}：选 \textbf{C}。\quad{\color{gray}收敛速度是 $O(\ln n/n)$：$n=400$ 时 $nx_n\approx0.983$，与 $1-\frac{\ln n}{n}=0.985$ 吻合，不要误以为「不到 1 就是极限不是 1」。}}
+
+\q{5. B}{三个命题中只有 I 成立，II、III 都要用反例推翻。}
+\noindent{\small
+\textbf{I 正确。}若 $f(0)\ne0$，由连续性知 $f$ 在 $0$ 附近不变号，故 $|f|=\pm f$ 局部成立，$f=\pm|f|$ 可导。\\
+若 $f(0)=0$：此时 $|f|(0)=0$ 且 $|f|\ge0$，故 $x=0$ 是 $|f|$ 的最小值点，由 $|f|$ 在 $0$ 可导得 $(|f|)'(0)=0$，即 $\lim\limits_{x\to0}\dfrac{|f(x)|}{x}=0$。于是
+$\left|\dfrac{f(x)-f(0)}{x-0}\right|=\dfrac{|f(x)|}{|x|}\to0$，故 $f'(0)=0$ 存在。\\[4pt]
+\textbf{II 错误。}取 $f(x)=x$（处处可导），但 $|f(x)|=|x|$ 在 $0$ 处不可导。\\[4pt]
+\textbf{III 错误。}取 $f(x)=|x|^{2/3}$，则 $f$ 连续，$f^2(x)=|x|^{4/3}$ 在 $0$ 处可导
+$\left(\lim\limits_{x\to0}\frac{|x|^{4/3}}{x}=\lim |x|^{1/3}\mathrm{sgn}\,x=0\right)$，
+但 $f(x)=|x|^{2/3}$ 在 $0$ 处 $\lim\limits_{x\to0}\frac{|x|^{2/3}}{x}=+\infty$，不可导。\\[4pt]
+\textbf{结论}：仅 I 正确，选 \textbf{B}。\quad{\color{gray}III 是最容易误判为「对」的一条：$f^2$ 可导只给出 $f^2(x)=o(x)$，推不出 $f(x)=o(x)$。}}
+
+\section*{二、填空题（每小题 3 分）}
+
+\q{6. $-\dfrac14$}{$x<0$ 时 $\sqrt{4x^2}=|x|=-x$，这一步是本题唯一的坑。}
+\noindent{\small
+有理化：$\sqrt{4x^2+x-1}+2x=\dfrac{(4x^2+x-1)-4x^2}{\sqrt{4x^2+x-1}-2x}=\dfrac{x-1}{\sqrt{4x^2+x-1}-2x}$。\\
+$x\to-\infty$ 时 $\sqrt{4x^2+x-1}=|x|\sqrt{4+\dfrac1x-\dfrac1{x^2}}=-x\left(2+\dfrac{1}{4x}+O(x^{-2})\right)=-2x-\dfrac14+O(x^{-1})$，\\
+故分母 $=-4x+O(1)\sim-4x$，原式 $\to\dfrac{x}{-4x}=-\dfrac14$。\\
+{\color{gray}若把 $\sqrt{4x^2}$ 直接当成 $2x$，分母变 $2x-2x=0$，式子立刻卡死——这正是出题点。}
+}
+
+\q{7. $\dfrac{\sqrt2}{2}(1-\ln2)\,\mathrm{d}x$}{底数与指数都含 $x$，幂函数、指数函数公式都不适用，只能对数求导。}
+\noindent{\small
+$\ln y=\tan x\ln\sin x$，两边对 $x$ 求导：
+$\dfrac{y'}{y}=\sec^2x\ln\sin x+\tan x\cdot\cot x=\sec^2x\ln\sin x+1$。\\
+$x=\dfrac{\pi}{4}$：$y=\left(\dfrac{\sqrt2}{2}\right)^{1}=\dfrac{\sqrt2}{2}$，$\sec^2\dfrac{\pi}{4}=2$，$\ln\sin\dfrac{\pi}{4}=-\dfrac{\ln2}{2}$，\\
+故 $y'=\dfrac{\sqrt2}{2}\left(2\cdot\left(-\dfrac{\ln2}{2}\right)+1\right)=\dfrac{\sqrt2}{2}(1-\ln2)$，
+即 $\mathrm{d}y=\dfrac{\sqrt2}{2}(1-\ln2)\,\mathrm{d}x$。\\
+{\color{gray}$\tan x\cot x=1$ 这一项不能漏，也别忘了最后要乘上 $y$ 本身。}
+}
+
+\q{8. $y=\dfrac{x}{2}+\dfrac12$}{问的是切线方程，算出斜率还要补方程。}
+\noindent{\small
+$r=2\sin3\theta$，$r'=6\cos3\theta$。$\theta=\dfrac{\pi}{4}$ 时 $r=\sqrt2$，$r'=-3\sqrt2$，\\
+切点 $(x,y)=(r\cos\theta,\,r\sin\theta)=\left(\sqrt2\cdot\dfrac{\sqrt2}{2},\ \sqrt2\cdot\dfrac{\sqrt2}{2}\right)=(1,1)$。\\
+$\dfrac{\mathrm{d}x}{\mathrm{d}\theta}=r'\cos\theta-r\sin\theta=-3\sqrt2\cdot\dfrac{\sqrt2}{2}-\sqrt2\cdot\dfrac{\sqrt2}{2}=-3-1=-4$，\\
+$\dfrac{\mathrm{d}y}{\mathrm{d}\theta}=r'\sin\theta+r\cos\theta=-3\sqrt2\cdot\dfrac{\sqrt2}{2}+\sqrt2\cdot\dfrac{\sqrt2}{2}=-3+1=-2$，\\
+$k=\dfrac{-2}{-4}=\dfrac12$，切线 $y-1=\dfrac12(x-1)$，即 $y=\dfrac{x}{2}+\dfrac12$（也可写 $x-2y+1=0$）。\\
+{\color{gray}真题两年都守在这一位考极坐标切线：2023--24 要方程、2024--25 只要斜率，本卷按前者出。}
+}
+
+\q{9. $-4\pi$}{“可导”自带“连续”：先由连续定 $a+b$，再由左右导相等定 $a$。}
+\noindent{\small
+连续性：$\lim\limits_{x\to1^-}\dfrac{\sin\pi x}{x}=\dfrac{\sin\pi}{1}=0$，而 $f(1)=a\sqrt1+b=a+b$，故 $a+b=0$。\\
+左导：$f'(x)=\dfrac{\pi x\cos\pi x-\sin\pi x}{x^2}$，$f'(1^-)=\dfrac{\pi\cdot(-1)-0}{1}=-\pi$。\\
+右导：$\left(a\sqrt{x}+b\right)'=\dfrac{a}{2\sqrt x}$，$f'(1^+)=\dfrac a2$。\\
+可导 $\Rightarrow\dfrac a2=-\pi$，即 $a=-2\pi$，$b=2\pi$，故 $a-b=-4\pi$。\\
+{\color{gray}只给“可导”时，必须先补一句“故在 $x=1$ 处连续”，否则 $a,b$ 两个未知只有一个方程，做不下去。}
+}
+
+\q{10. $e^{-x}\left(x^3-60x^2+1140x-6840\right)$}{莱布尼茨公式；$x^3$ 高于 3 阶的导数全为零，和式只剩 4 项。}
+\noindent{\small
+$(uv)^{(n)}=\sum\limits_{k=0}^{n}\binom{n}{k}u^{(k)}v^{(n-k)}$。取 $u=x^3$、$v=e^{-x}$，则 $v^{(m)}=(-1)^me^{-x}$，逐项：\\
+$k=0$：$\binom{20}{0}x^3e^{-x}=x^3e^{-x}$；\qquad
+$k=1$：$\binom{20}{1}\cdot3x^2\cdot(-1)^{19}e^{-x}=-60x^2e^{-x}$；\\
+$k=2$：$\binom{20}{2}\cdot6x\cdot(-1)^{18}e^{-x}=190\cdot6x\,e^{-x}=1140xe^{-x}$；\\
+$k=3$：$\binom{20}{3}\cdot6\cdot(-1)^{17}e^{-x}=-1140\cdot6e^{-x}=-6840e^{-x}$。\\
+合计 $y^{(20)}=e^{-x}\left(x^3-60x^2+1140x-6840\right)$。\\
+{\color{gray}$\binom{20}{2}=190$、$\binom{20}{3}=1140$ 要算准；另外乘积的高阶导不等于各因子高阶导之积，不能把 $e^{-x}$ 的 20 阶导单独乘 $x^3$。}
+}
+
+\section*{三、极限证明题（8 分）}
+
+\q{11.}{先把差式化成可控的显式，再用 $X$ 语言。}
+\noindent{\small
+\textbf{（1）化简（4 分）}\quad 对 $x>0$，
+\[
+\sqrt{x^2+x}-x-\frac12
+=\frac{x}{\sqrt{x^2+x}+x}-\frac12
+=\frac{x-\sqrt{x^2+x}}{2\left(\sqrt{x^2+x}+x\right)}
+=\frac{-x}{2\left(\sqrt{x^2+x}+x\right)^2},
+\]
+故
+\[
+\left|\sqrt{x^2+x}-x-\frac12\right|=\frac{x}{2\left(\sqrt{x^2+x}+x\right)^2}.
+\]
+\textbf{（2）放缩（3 分）}\quad 因 $x>0$ 时 $\sqrt{x^2+x}>x$，分母 $>2(2x)^2=8x^2$，于是
+\[
+\left|\sqrt{x^2+x}-x-\frac12\right|<\frac{x}{8x^2}=\frac{1}{8x}.
+\]
+\textbf{（3）取 $X$（1 分）}\quad 任给 $\varepsilon>0$，取 $X=\dfrac{1}{8\varepsilon}$，则当 $x>X$ 时
+$\left|\sqrt{x^2+x}-x-\dfrac12\right|<\varepsilon$。故 $\lim\limits_{x\to+\infty}\left(\sqrt{x^2+x}-x\right)=\dfrac12$。\hfill$\square$\\
+{\color{gray}给分点：不先做有理化直接放缩的，多数会卡在「$\sqrt{x^2+x}$ 与 $x$ 的差有多大」；这一题的命门是把 $\frac12$ 一起并进分子通分。}}
+
+\section*{四、极限计算题（18 分）}
+
+\q{12. $4$（8 分）}{三倍角公式一步到位，比硬展泰勒快得多。}
+\noindent{\small
+\textbf{（1）（3 分）}\quad 由 $\sin3x=3\sin x-4\sin^3x$ 得 $3\sin x-\sin3x=4\sin^3x$。\\
+\textbf{（2）（3 分）}\quad $\ln(1+x)\sim x$，故分母 $x^2\ln(1+x)\sim x^3$。\\
+\textbf{（3）（2 分）}\quad
+$\displaystyle\lim_{x\to0}\frac{4\sin^3x}{x^2\ln(1+x)}
+=4\lim_{x\to0}\left(\frac{\sin x}{x}\right)^{3}\cdot\frac{x}{\ln(1+x)}=4\cdot1\cdot1=4$。\\
+{\color{gray}若不用三倍角，也可直接展开：$3\sin x-\sin3x=3\left(x-\frac{x^3}{6}\right)-\left(3x-\frac{27x^3}{6}\right)+o(x^3)=4x^3+o(x^3)$，结果一致。}}
+
+\q{13. $\lim\limits_{n\to\infty}x_n=4$（10 分）}{单调有界定理，三步走。}
+\noindent{\small
+\textbf{（1）有界（3 分）}\quad 归纳证明 $0\le x_n<4$。$x_1=0<4$；若 $0\le x_n<4$，则
+$x_{n+1}=\sqrt{3x_n+4}<\sqrt{16}=4$。\\
+\textbf{（2）单调（3 分）}\quad 当 $0\le x_n<4$ 时，
+\[
+3x_n+4-x_n^2=(4-x_n)(x_n+1)>0
+\ \Longrightarrow\ \sqrt{3x_n+4}>x_n,
+\]
+即 $x_{n+1}>x_n$。故 $\{x_n\}$ 单调递增且有上界。\\
+\textbf{（3）收敛（2 分）}\quad 由单调有界定理，$\{x_n\}$ 收敛，设 $\lim x_n=A$，则 $0\le A\le4$。\\
+\textbf{（4）求极限（2 分）}\quad 在 $x_{n+1}=\sqrt{3x_n+4}$ 两边取极限得 $A=\sqrt{3A+4}$，
+即 $A^2-3A-4=0$，$A=4$ 或 $A=-1$。由 $A\ge0$ 舍去 $-1$，故 $\lim\limits_{n\to\infty}x_n=4$。\\
+{\color{gray}数值：$x_2=2,\ x_3=\sqrt{10}\approx3.162,\ x_5\approx3.875$，单调升向 4。}}
+
+\section*{五、导数计算题（16 分）}
+
+\q{14. $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{t}{2}$，\quad $\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{1+t^2}{4t}$（8 分）}{参数方程二阶导必须再除一次 $\frac{\mathrm{d}x}{\mathrm{d}t}$。}
+\noindent{\small
+\textbf{（1）（2 分）}\quad $\dfrac{\mathrm{d}x}{\mathrm{d}t}=\dfrac{2t}{1+t^2}$，$\dfrac{\mathrm{d}y}{\mathrm{d}t}=1-\dfrac{1}{1+t^2}=\dfrac{t^2}{1+t^2}$。\\
+\textbf{（2）（3 分）}\quad
+$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\mathrm{d}y/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t}
+=\dfrac{t^2/(1+t^2)}{2t/(1+t^2)}=\dfrac{t}{2}$。\\
+\textbf{（3）（3 分）}\quad
+$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{t}{2}\right)}{\frac{\mathrm{d}x}{\mathrm{d}t}}
+=\dfrac{1/2}{2t/(1+t^2)}=\dfrac{1+t^2}{4t}$。\\
+{\color{gray}常见错误：把 $\frac{\mathrm{d}^2y}{\mathrm{d}t^2}$ 直接当 $\frac{\mathrm{d}^2y}{\mathrm{d}x^2}$（真题 2024--25 第 15 题就专门设了这个陷阱）。}}
+
+\q{15. $f(0)=2$，\quad $f''(0)=\dfrac83$（8 分）}{按 $1/x^3$、$1/x^2$、常数项逐级匹配。}
+\noindent{\small
+\textbf{（1）展开（3 分）}\quad $\sin2x=2x-\dfrac{(2x)^3}{6}+o(x^3)=2x-\dfrac{4x^3}{3}+o(x^3)$，故
+$\dfrac{\sin2x-2x}{x^3}\to-\dfrac43$。\\
+代入条件得 $\dfrac{f(x)-2}{x^2}\to\dfrac43$。\\
+\textbf{（2）求 $f(0)$（2 分）}\quad 由上式 $f(x)-2=O(x^2)\to0$，而 $f$ 二阶可导必连续，故 $f(0)=2$。\\
+\textbf{（3）求 $f''(0)$（3 分）}\quad 由 $f$ 在 $0$ 处二阶可导，
+$f(x)=2+f'(0)x+\dfrac{f''(0)}{2}x^2+o(x^2)$，于是
+\[
+\frac{f(x)-2}{x^2}=\frac{f'(0)}{x}+\frac{f''(0)}{2}+o(1).
+\]
+该式极限存在且有限，故必有 $f'(0)=0$，且 $\dfrac{f''(0)}{2}=\dfrac43$，即 $f''(0)=\dfrac83$。\\
+{\color{gray}本题与真题 2024--25 第 14 题同构：先由「极限存在」逼出低阶项为零，再读出二阶项。只写「$f''(0)=\frac83$」不说明 $f'(0)=0$ 的，要给扣分。}}
+
+\section*{六、函数性态题（20 分）}
+
+\q{16.（10 分）}{唯一驻点是极大值点，而它同时是最大值；无最小值。}
+\noindent{\small
+\textbf{（1）求导（3 分）}\quad
+$f'(x)=\dfrac{\frac1x\cdot x^2-2x\ln x}{x^4}=\dfrac{1-2\ln x}{x^3}$，定义域 $x>0$。\\
+\textbf{（2）单调（3 分）}\quad $f'(x)=0\iff\ln x=\dfrac12\iff x=\sqrt e$。
+$x\in(0,\sqrt e)$ 时 $f'>0$，$f$ 递增；$x\in(\sqrt e,+\infty)$ 时 $f'<0$，$f$ 递减。\\
+\textbf{（3）极值（2 分）}\quad $x=\sqrt e$ 是唯一驻点且左增右减，故为\textbf{极大值点}，
+极大值 $f(\sqrt e)=\dfrac{1/2}{e}=\dfrac{1}{2e}$。\textbf{无极小值}。\\
+（也可用 $f''(\sqrt e)=-\dfrac{2}{e^2}<0$ 判定。）\\
+\textbf{（4）最值（2 分）}\quad $\lim\limits_{x\to0^+}f(x)=-\infty$（$\ln x\to-\infty$，$x^2\to0^+$），
+$\lim\limits_{x\to+\infty}f(x)=0$。故 $f$ 在 $(0,+\infty)$ 上\textbf{无最小值}；
+又因 $f$ 先增后减且上确界在 $\sqrt e$ 取到，故\textbf{最大值}为 $\dfrac{1}{2e}$。\\
+{\color{gray}「所有极值」与「所有最值」是两问：极值答「极大值 $\frac1{2e}$、无极小值」，最值答「最大值 $\frac1{2e}$、无最小值」。真题 2024--25 第 16 题同样把这两问分开问。}}
+
+\q{17.（10 分）}{无驻点、无极值，但有拐点和三条渐近线。}
+\noindent{\small
+\textbf{（1）定义域与奇偶（1 分）}\quad $x\ne\pm1$；$y(-x)=-y(x)$，奇函数，图象关于原点对称；过原点。\\
+\textbf{（2）单调性（3 分）}\quad $y'=\dfrac{1+x^2}{(1-x^2)^2}>0$ 恒成立，
+故在 $(-\infty,-1)$、$(-1,1)$、$(1,+\infty)$ 上分别\textbf{单调递增}，\textbf{无驻点，无极值}。\\
+\textbf{（3）凹凸与拐点（3 分）}\quad
+$y''=\dfrac{2x(3+x^2)}{(1-x^2)^3}$，因 $3+x^2>0$，符号由 $x/(1-x^2)^3$ 决定：
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+区间 & $(-\infty,-1)$ & $(-1,0)$ & $(0,1)$ & $(1,+\infty)$ \\
+\midrule
+$y''$ & $+$ & $-$ & $+$ & $-$ \\
+凹凸 & 凹（$\cup$） & 凸（$\cap$） & 凹（$\cup$） & 凸（$\cap$） \\
+\bottomrule
+\end{tabular}
+\end{center}
+$y''$ 在 $x=0$ 两侧变号，故 $(0,0)$ 为\textbf{拐点}。\\
+\textbf{（4）渐近线（2 分）}\quad
+$\lim\limits_{x\to1^-}y=+\infty$，$\lim\limits_{x\to1^+}y=-\infty$，$\lim\limits_{x\to-1^+}y=-\infty$，$\lim\limits_{x\to-1^-}y=+\infty$，
+故 $x=1$、$x=-1$ 为\textbf{垂直渐近线}；又 $\lim\limits_{x\to\infty}y=0$，故 $y=0$ 为\textbf{水平渐近线}。\\
+\textbf{（5）作图（1 分）}\quad 列表如下，图象见下。
+}
+
+\vspace{2pt}
+\begin{center}
+\small
+\begin{tabular}{@{}c|c|c|c|c|c|c|c@{}}
+\toprule
+$x$ & $(-\infty,-1)$ & $-1$ & $(-1,0)$ & $0$ & $(0,1)$ & $1$ & $(1,+\infty)$ \\
+\midrule
+$y'$ & $+$ & 不存在 & $+$ & $+$ & $+$ & 不存在 & $+$ \\
+$y''$ & $+$ & 不存在 & $-$ & $0$ & $+$ & 不存在 & $-$ \\
+$y$ & $0^+\nearrow+\infty$ & $\big|$ & $-\infty\nearrow0^-$ & $0$ 拐点 & $0^+\nearrow+\infty$ & $\big|$ & $-\infty\nearrow0^-$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.4cm, height=6.0cm,
+  axis lines=middle, axis line style={-},
+  xmin=-4.4, xmax=4.4, ymin=-6.2, ymax=6.2,
+  xtick={-4,-3,-2,2,3,4}, ytick={-4,-2,2,4},
+  tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$}, label style={font=\scriptsize},
+  samples=400, restrict y to domain=-12:12,
+]
+\addplot[dashed, gray] coordinates {(-1,-6.2) (-1,6.2)};
+\addplot[dashed, gray] coordinates {(1,-6.2) (1,6.2)};
+\addplot[thick, tlblue, domain=-4.4:-1.03] {x/(1-x^2)};
+\addplot[thick, tlblue, domain=-0.97:0.97] {x/(1-x^2)};
+\addplot[thick, tlblue, domain=1.03:4.4] {x/(1-x^2)};
+\addplot[only marks, mark=*, mark size=1.5pt, black] coordinates {(0,0)};
+\node[font=\scriptsize, anchor=west] at (axis cs:0.25,-1.4) {拐点 $(0,0)$};
+\node[font=\scriptsize\color{gray}, anchor=west] at (axis cs:1.15,4.6) {$x=1$};
+\node[font=\scriptsize\color{gray}, anchor=east] at (axis cs:-1.15,4.6) {$x=-1$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\noindent{\small{\color{gray}给分点：本题最容易漏「无极值」这一句——$y'$ 恒正、没有驻点，必须明确写出来；三条渐近线要写全（$x=\pm1$ 与 $y=0$）；图象只需体现「三条分支 + 两条竖直虚线 + 上下走向」，不必描点。}}
+
+\section*{七、证明题（8 分）}
+
+\q{18.（8 分）}{第 (1) 问辅助函数，第 (2) 问在 $\xi$ 两侧各用一次拉格朗日。}
+\noindent{\small
+\textbf{（1）（3 分）}\quad 令 $F(x)=f(x)+x-1$，则 $F$ 在 $[0,1]$ 上连续，且
+\[
+F(0)=f(0)+0-1=-1<0,\qquad F(1)=f(1)+1-1=1>0.
+\]
+由零点定理，存在 $\xi\in(0,1)$ 使 $F(\xi)=0$，即 $f(\xi)=1-\xi$。\\[4pt]
+\textbf{（2）（5 分）}\quad 取 (1) 中的 $\xi\in(0,1)$。\\
+在 $[0,\xi]$ 上对 $f$ 用拉格朗日中值定理：存在 $\eta\in(0,\xi)$，使
+\[
+f'(\eta)=\frac{f(\xi)-f(0)}{\xi-0}=\frac{1-\xi}{\xi}.
+\]
+在 $[\xi,1]$ 上同理：存在 $\zeta\in(\xi,1)$，使
+\[
+f'(\zeta)=\frac{f(1)-f(\xi)}{1-\xi}=\frac{1-(1-\xi)}{1-\xi}=\frac{\xi}{1-\xi}.
+\]
+因 $\eta<\xi<\zeta$，故 $\eta\ne\zeta$，且
+\[
+f'(\eta)\,f'(\zeta)=\frac{1-\xi}{\xi}\cdot\frac{\xi}{1-\xi}=1.
+\]
+\hfill$\square$\\
+{\color{gray}给分点：(1) 中辅助函数的构造 2 分、验证异号 1 分；(2) 中两段区间各 2 分、$\eta\ne\zeta$ 的说明 1 分。注意 $\xi\ne0,1$，否则 $\frac{1-\xi}{\xi}$ 无意义——这一句要写。}}
+
+\vspace{6pt}
+\vspace{-2pt}
+\begin{notebox}[自评：按分数定位今晚的状态]
+\scriptsize
+\begin{tabular}{@{}p{2.0cm}p{12.4cm}@{}}
+\toprule
+\textbf{得分} & \textbf{判断} \\
+\midrule
+$\ge85$ & 真题难度下已稳，明天只需保持手感，重点看第 3、5、13、18 这类「要认、要拼」的题。\\
+$70$--$84$ & 计算过关，失分集中在概念题（第 5 题）与证明题第 (2) 问，明早把这两类各过一遍。\\
+$55$--$69$ & 基础题型丢分，说明熟练度不够而非不会；今晚把错题的完整过程重写一遍再睡。\\
+$<55$ & 时间分配或计算准确率出了问题，先做限时训练：选填 40 min、大题各 15 min 掐表。\\
+\bottomrule
+\end{tabular}
+\end{notebox}
+
+
+
+\end{document}

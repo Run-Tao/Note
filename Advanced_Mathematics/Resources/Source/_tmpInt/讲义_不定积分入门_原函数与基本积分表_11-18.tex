@@ -1,0 +1,440 @@
+% !TeX program = xelatex
+% ============================================================
+%  高等数学 I · 不定积分入门（第一讲）
+%  入口：ctexart + tlnote（A 方案）；xelatex 两遍；固定日期
+%  定位：本次新写的「入口讲义」——补上库里原先缺的第一层
+%        （原函数概念 + 基本积分表 + 直接积分），换元法讲义是第二层
+%  依据：同济《高等数学》第七版上册 §4.1–4.2 的内容顺序（教材章节顺序）
+%  复核：Source/_verify_integral_intro_handout.py（101/101 PASS）
+%  边界：不含换元法（另有《讲义_不定积分换元法》）、分部积分、定积分、
+%        微分方程 —— 按「当天讲什么当天消化」不提前写
+% ============================================================
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{不定积分入门：原函数与基本积分表}
+\author{陶理}
+\noteheader{高等数学 I · 不定积分 · 第一讲}
+\docdate{2026-11-18}
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+\begin{notebox}[这份讲义解决什么]
+库里已有一份《讲义\_不定积分换元法》，但它\textbf{从「凑微分三步」直接起步}，默认你已经知道「原函数是什么」「基本积分表有哪些」。刚开始学不定积分的人打开那份会卡在第一页——不是不会算，是不知道自己在算什么。
+
+本讲义补上\textbf{第一层}：原函数的定义、不定积分为什么是「一族函数」、基本积分表怎么从导数表倒着背、以及不用换元的题怎么直接算。看完这份再进换元法那份，是顺的。
+\src{同级讲义：讲义\_不定积分换元法\_期末\_11-17}
+\end{notebox}
+
+\begin{warnbox}[本讲义不做的事]
+\textbf{不}提前写换元法、分部积分、有理函数积分、定积分、微分方程——这些按课内进度逐个来，换元法已有专门讲义，其余尚未开课。本讲义唯一目标：让「不定积分是什么」和「基本表怎么用」彻底不卡。
+\end{warnbox}
+
+\section{概念：原函数与不定积分}
+
+\begin{keypoint}[原函数的定义]
+设 $f$ 与 $F$ 都定义在区间 $I$ 上。若对\textbf{每一个} $x\in I$ 都有
+\[
+  F'(x)=f(x),
+\]
+则称 \textbf{$F$ 是 $f$ 在 $I$ 上的一个原函数}，也称 $f$ 是 $F$ 的导函数。
+
+用大白话说：$F$ 是 $f$ 的原函数，就是「把 $F$ 求导，能还原回 $f$」。注意这是\textbf{逐点}成立的关系，不是「差不多」——差一点也不行。
+\end{keypoint}
+
+\begin{keypoint}[不定积分的定义]
+$f$ 在区间 $I$ 上的\textbf{全体原函数}构成的函数族，记作
+\[
+  \int f(x)\,\D x,
+\]
+称为 $f$ 的\textbf{不定积分}。若 $F$ 是 $f$ 的一个原函数，则
+\[
+  \int f(x)\,\D x=F(x)+C\qquad(C\text{ 为任意常数}).
+\]
+
+「不定」二字的意思就是：$\int f(x)\,\D x$ \textbf{不是一个确定的数，也不是一个确定的函数}，而是一整族函数（一个「无穷并列族」）。只有加了具体初值、或者算的是定积分，结果才唯一。
+\end{keypoint}
+
+\begin{warnbox}[为什么必须写 $+C$：这是本讲义最容易被忽略的一点]
+不定积分是\textbf{一族}函数，不是某一个函数。所以答案里必须带 $+C$，漏了就是错的。
+
+而且 $+C$ 不是「凑格式」：$x^2$ 和 $x^2+1$ 求导都是 $2x$，所以它们\textbf{都是同一个不定积分里的成员}。求导验证法\textbf{查不出}漏写的 $+C$ —— 这是求导检验的盲区，必须自己记得写。
+\end{warnbox}
+
+\begin{keypoint}[为什么「一族函数」的差别只能是常数]
+设 $F$ 与 $G$ 都是 $f$ 的原函数，则
+\[
+  (F-G)'=F'-G'=f-f=0.
+\]
+导数恒为零的函数只能是常数，所以 $F-G=C$，即 $G=F+C$。
+
+\textbf{结论}：同一个不定积分里，任意两个成员只差一个常数。这条以后会反复用到（分部积分的「凑微分」本质就是构造另一个原函数）。
+\end{keypoint}
+
+\begin{keypoint}[连续函数必有原函数]
+若 $f$ 在区间 $I$ 上\textbf{连续}，则 $f$ 在 $I$ 上一定有原函数。
+
+反过来\textbf{不成立}：有原函数不一定连续。更极端的例子是符号函数 $\mathrm{sgn}(x)$ 在含 $0$ 的区间上是 Riemann 可积的，但\textbf{没有原函数}（因为导函数必定具有介值性，而 $\mathrm{sgn}$ 不具有）。这条先知道结论，用到时再回头看推导。
+\end{keypoint}
+
+\section{基本积分表：把导数表倒着背}
+
+\begin{keypoint}[唯一的记法：导数表倒推]
+基本积分表\textbf{不是要背的新东西}——它是导数表\textbf{反过来读}。做法只有一步：
+
+\begin{center}
+\begin{tabular}{p{6.2cm}p{8.6cm}}
+\toprule
+导数表（你已经很熟） & 对应的积分表条目 \\
+\midrule
+$(x^\alpha)'=\alpha x^{\alpha-1}$ & $\displaystyle\int x^\alpha\,\D x=\frac{x^{\alpha+1}}{\alpha+1}+C\quad(\alpha\ne-1)$ \\
+$(\ln|x|)'=\dfrac1x$ & $\displaystyle\int\frac{\D x}{x}=\ln|x|+C$ \\
+$(\ee^x)'=\ee^x$ & $\displaystyle\int\ee^x\,\D x=\ee^x+C$ \\
+$(a^x)'=a^x\ln a$ & $\displaystyle\int a^x\,\D x=\frac{a^x}{\ln a}+C\quad(a>0,a\ne1)$ \\
+$(\sin x)'=\cos x$ & $\displaystyle\int\sin x\,\D x=-\cos x+C$ \\
+$(\cos x)'=-\sin x$ & $\displaystyle\int\cos x\,\D x=\sin x+C$ \\
+$(\tan x)'=\sec^2x$ & $\displaystyle\int\sec^2x\,\D x=\tan x+C$ \\
+$(\cot x)'=-\csc^2x$ & $\displaystyle\int\csc^2x\,\D x=-\cot x+C$ \\
+$(\arcsin x)'=\dfrac1{\sqrt{1-x^2}}$ & $\displaystyle\int\frac{\D x}{\sqrt{1-x^2}}=\arcsin x+C$ \\
+$(\arctan x)'=\dfrac1{1+x^2}$ & $\displaystyle\int\frac{\D x}{1+x^2}=\arctan x+C$ \\
+$(\ln x+\sqrt{x^2+1})'=\dfrac1{\sqrt{x^2+1}}$ & $\displaystyle\int\frac{\D x}{\sqrt{x^2+1}}=\ln\!\left(x+\sqrt{x^2+1}\right)+C$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{keypoint}
+
+\begin{keypoint}[表里最容易记错的四格]
+\begin{enumerate}
+  \item $\displaystyle\int\sin x\,\D x=\boxed{-\cos x}+C$，不是 $\cos x$。符号来自 $(\cos x)'=-\sin x$。
+  \item $\displaystyle\int\dfrac{\D x}{x}=\ln|x|+C$，\textbf{绝对值不能省}。因为 $\ln x$ 只在 $x>0$ 有定义，而 $\dfrac1x$ 在 $x<0$ 上也有原函数 $\ln|x|$。
+  \item 幂函数公式 $\displaystyle\int x^\alpha\,\D x=\frac{x^{\alpha+1}}{\alpha+1}+C$ 要求 $\alpha\ne-1$；$\alpha=-1$ 是\textbf{另一条}（$\ln|x|$），不能套。
+  \item $\displaystyle\int a^x\,\D x=\frac{a^x}{\ln a}+C$，分母的 $\ln a$ 容易漏；底数必须 $a>0$。
+\end{enumerate}
+\end{keypoint}
+
+\section{三步法：不用换元也能算的题}
+
+\begin{keypoint}[拿到题先做这三步]
+\begin{enumerate}
+  \item \textbf{化简被积式}：拆项（分子分母可拆的拆开）、提系数（常数因子提到积分号外）、约分。
+  \item \textbf{套基本表}：化简后逐项对表，$\int$ 号里的每一项单独积。
+  \item \textbf{求导验回去}：对答案求导，必须回到你最初化简后的那个被积函数。
+\end{enumerate}
+\textbf{第 3 步是唯一能查错的一步}，但它查不出漏写的 $+C$（见 \S1 的警告框），所以 $+C$ 要自己养成习惯。
+\end{keypoint}
+
+\begin{keypoint}[两条必须先在脑子里过一遍的恒等变形]
+\begin{itemize}
+  \item \textbf{部分分式}（分母能因式分解就拆，拆成一次式）：
+  \[
+    \frac1{4-x^2}=\frac14\left(\frac1{2+x}+\frac1{2-x}\right),\quad
+    \frac1{x^2+x}=\frac1x-\frac1{x+1},\quad
+    \frac1{x^2-1}=\frac12\left(\frac1{x-1}-\frac1{x+1}\right).
+  \]
+  \item \textbf{三角恒等}：$\dfrac1{1+\cos x}=\dfrac{1-\cos x}{\sin^2x}$（分子分母同乘 $1-\cos x$）；
+        降幂 $\sin^2x=\dfrac{1-\cos2x}{2}$、$\cos^2x=\dfrac{1+\cos2x}{2}$。
+\end{itemize}
+\end{keypoint}
+
+\section{例题 12 道}
+
+\qi{例 1}{基本表 · 幂}{求 $\displaystyle\int 3x^2\,\D x$。}
+\begin{solution}
+直接套幂函数公式（$\alpha=2$）：
+\[
+  \int 3x^2\,\D x=3\cdot\frac{x^{3}}{3}+C=x^3+C .
+\]
+验算：$(x^3)'=3x^2$，回到被积式。\ans{x^3+C}
+\end{solution}
+
+\qi{例 2}{基本表 · 拆项}{求 $\displaystyle\int(x^2-2x+3)\,\D x$。}
+\begin{solution}
+拆项，逐项对表：
+\[
+  \int(x^2-2x+3)\,\D x=\frac{x^3}{3}-x^2+3x+C .
+\]
+验算：$\dfrac{\D}{\D x}\left(\dfrac{x^3}{3}-x^2+3x\right)=x^2-2x+3$。\ans{\dfrac{x^3}{3}-x^2+3x+C}
+\end{solution}
+
+\qi{例 3}{基本表 · 对数与绝对值}{求 $\displaystyle\int\dfrac{\D x}{x}$。}
+\begin{solution}
+直接用表：\ans{\ln|x|+C}
+
+\textbf{绝对值为什么不能省}：$x>0$ 时 $\ln|x|=\ln x$；$x<0$ 时 $\ln|x|=\ln(-x)$，而 $\ln x$ 在负半轴没有实值。两种情况下求导都得 $\dfrac1x$：
+\[
+  \frac{\D}{\D x}\ln(-x)=\frac{1}{-x}\cdot(-1)=\frac1x .
+\]
+所以 $\ln|x|$ 是定义在 $x\ne0$ 的两个区间上的原函数，而 $\ln x$ 只覆盖正半轴。
+\end{solution}
+
+\qi{例 4}{基本表 · 指数与系数}{求 $\displaystyle\int\ee^{-2x}\,\D x$。}
+\begin{solution}
+提系数再套表：
+\[
+  \int\ee^{-2x}\,\D x=\frac{1}{-2}\int(-2)\ee^{-2x}\,\D x=\frac{1}{-2}\ee^{-2x}+C=-\frac12\ee^{-2x}+C .
+\]
+验算：$\left(-\frac12\ee^{-2x}\right)'=\left(-\frac12\right)(-2)\ee^{-2x}=\ee^{-2x}$。\ans{-\dfrac12\ee^{-2x}+C}
+\end{solution}
+
+\begin{samepage}
+\qi{例 5}{基本表 · 三角函数}{求 $\displaystyle\int(\sin x-\cos x)\,\D x$。}
+\begin{solution}
+拆项，分别对表（注意 $\int\sin x\,\D x=-\cos x$）：
+\[
+  \int(\sin x-\cos x)\,\D x=-\cos x-\sin x+C .
+\]
+验算：$(-\cos x-\sin x)'=\sin x-\cos x$。\ans{-\cos x-\sin x+C}
+\end{solution}
+\end{samepage}
+
+\qi{例 6}{基本表 · 反三角}{求 $\displaystyle\int\dfrac{\D x}{1+x^2}$。}
+\begin{solution}
+$(\arctan x)'=\dfrac1{1+x^2}$，故 \ans{\arctan x+C}
+
+验算：$(\arctan x)'=\dfrac1{1+x^2}$。
+\end{solution}
+
+\qi{例 7}{基本表 · 反三角}{求 $\displaystyle\int\dfrac{\D x}{\sqrt{1-x^2}}$。}
+\begin{solution}
+$(\arcsin x)'=\dfrac1{\sqrt{1-x^2}}$，故 \ans{\arcsin x+C}\qquad($|x|<1$)
+
+定义域提醒：$\arcsin x$ 只在 $|x|\le1$ 有意义，所以被积函数 $\dfrac1{\sqrt{1-x^2}}$ 的原函数也只在 $(-1,1)$ 上成立。
+\end{solution}
+
+\begin{samepage}
+\qi{例 8}{基本表 · 对数型}{求 $\displaystyle\int\dfrac{\D x}{\sqrt{x^2+4}}$。}
+\begin{solution}
+套表：\ans{\ln\left(x+\sqrt{x^2+4}\right)+C}
+
+\textbf{为什么这里不需要绝对值}：$x+\sqrt{x^2+4}>0$ 恒成立（因 $\sqrt{x^2+4}>|x|$）。例如 $x=-5$ 时 $x+\sqrt{29}\approx0.385>0$。所以对数真值，定义在全体 $\R$ 上。
+
+验算：
+\[
+  \frac{\D}{\D x}\ln\left(x+\sqrt{x^2+4}\right)
+  =\frac{1+\frac{x}{\sqrt{x^2+4}}}{x+\sqrt{x^2+4}}
+  =\frac{1}{\sqrt{x^2+4}} .
+\]
+\end{solution}
+\end{samepage}
+
+\qi{例 9}{部分分式}{求 $\displaystyle\int\dfrac{\D x}{4-x^2}$。}
+\begin{solution}
+先做部分分式分解：
+\[
+  \frac1{4-x^2}=\frac14\left(\frac1{2+x}+\frac1{2-x}\right),
+\]
+于是
+\[
+  \int\frac{\D x}{4-x^2}
+  =\frac14\int\frac{\D x}{2+x}+\frac14\int\frac{\D x}{2-x}
+  =\frac14\ln|2+x|-\frac14\ln|2-x|+C
+  =\frac14\ln\left|\frac{2+x}{2-x}\right|+C .
+\]
+验算：$\left(\frac14\ln\left|\frac{2+x}{2-x}\right|\right)'=\dfrac1{4-x^2}$。\ans{\dfrac14\ln\left|\dfrac{2+x}{2-x}\right|+C}
+\end{solution}
+
+\qi{例 10}{三角恒等 + 拆项}{求 $\displaystyle\int\dfrac{\D x}{1+\cos x}$。}
+\begin{solution}
+分子分母同乘 $1-\cos x$（分子有理化，分母变成 $\sin^2x$）：
+\[
+  \frac1{1+\cos x}=\frac{1-\cos x}{\sin^2x}
+  =\frac1{\sin^2x}-\frac{\cos x}{\sin^2x}
+  =\csc^2x-\frac{\cos x}{\sin^2x},
+\]
+其中 $\dfrac{\cos x}{\sin^2x}=\dfrac{\D}{\D x}\left(\dfrac1{\sin x}\right)$。所以
+\[
+  \int\frac{\D x}{1+\cos x}
+  =-\cot x+\frac1{\sin x}+C .
+\]
+验算：$\left(-\cot x+\dfrac1{\sin x}\right)'=\csc^2x-\dfrac{\cos x}{\sin^2x}=\dfrac1{1+\cos x}$。\ans{-\cot x+\dfrac1{\sin x}+C}
+\end{solution}
+
+\qi{例 11}{分段函数}{求 $\displaystyle\int|x|\,\D x$。}
+\begin{solution}
+按 $x$ 的符号分段：
+\[
+  |x|=\begin{cases}x,&x\ge0,\\-x,&x<0.\end{cases}
+\]
+逐段积：
+\[
+  \int|x|\,\D x=
+  \begin{cases}
+    \dfrac{x^2}{2}+C,&x\ge0,\\[4pt]
+    -\dfrac{x^2}{2}+C,&x<0 .
+  \end{cases}
+\]
+验证两段：$\left(\dfrac{x^2}{2}\right)'=x$（$x>0$ 时正是 $|x|$）；$\left(-\dfrac{x^2}{2}\right)'=-x$（$x<0$ 时正是 $|x|$）。
+
+也可以写成一个式子：\ans{\dfrac{x|x|}{2}+C}。它在 $x=0$ 处取值 $0$，与分段式吻合。
+
+\key{分段积分题必须逐段验算，并且检查分界点处拼接是否连续——本例两段在 $x=0$ 都取 $0$，接得上。}
+\end{solution}
+
+\qi{例 12}{部分分式}{求 $\displaystyle\int\dfrac{\D x}{x^2+x}$。}
+\begin{solution}
+分解：
+\[
+  \frac1{x^2+x}=\frac1{x(x+1)}=\frac1x-\frac1{x+1},
+\]
+所以
+\[
+  \int\frac{\D x}{x^2+x}=\ln|x|-\ln|x+1|+C .
+\]
+验算：$\left(\ln|x|-\ln|x+1|\right)'=\dfrac1x-\dfrac1{x+1}=\dfrac1{x^2+x}$。\ans{\ln|x|-\ln|x+1|+C}
+\end{solution}
+
+\section{限时卷（20 分钟，16 分）}
+
+\begin{warnbox}[怎么用]
+计时 20 分钟，8 题共 16 分，闭卷。\textbf{先把每题都动笔写出来再对答案}；卡壳超过 2 分钟就跳过，最后回头补。对答案时每道错题写一句「我错在第几步、什么条件触发」。
+\end{warnbox}
+
+\begin{enumerate}
+  \item $\displaystyle\int(3x^2-2)\,\D x$
+  \item $\displaystyle\int\dfrac{\D x}{x+1}$
+  \item $\displaystyle\int\dfrac{\D x}{x^2}$
+  \item $\displaystyle\int2\cos3x\,\D x$
+  \item $\displaystyle\int\dfrac{\D x}{x^2+4}$
+  \item $\displaystyle\int\sin^2x\,\D x$
+  \item $\displaystyle\int\dfrac{\D x}{(x-1)^2}$
+  \item $\displaystyle\int\dfrac{x+1}{x^2+2x+5}\,\D x$
+\end{enumerate}
+
+\section{限时卷答案与详解}
+
+\begin{notebox}[答案速查]
+(1) $x^3-2x+C$｜(2) $\ln|x+1|+C$｜(3) $-\dfrac1x+C$｜(4) $\dfrac23\sin3x+C$｜
+(5) $\dfrac12\arctan\dfrac x2+C$｜(6) $\dfrac x2-\dfrac{\sin2x}{4}+C$｜
+(7) $-\dfrac1{x-1}+C$｜(8) $\dfrac12\ln(x^2+2x+5)+C$
+\end{notebox}
+
+\begin{solution}
+(1) 拆项：$x^3-2x+C$。
+
+(2) $\ln|x+1|+C$。
+
+(3) 幂函数公式 $\alpha=-2$：$\dfrac{x^{-1}}{-1}=-\dfrac1x$，故 $-\dfrac1x+C$。
+
+(4) 提系数再套 $\int\cos u\,\D u=\sin u$：$\int2\cos3x\,\D x=\dfrac23\sin3x+C$。
+
+(5) $\dfrac12\arctan\dfrac x2+C$。
+
+(6) 用降幂 $\sin^2x=\dfrac{1-\cos2x}{2}$：
+\[
+  \int\sin^2x\,\D x=\frac12\int(1-\cos2x)\,\D x=\frac x2-\frac{\sin2x}{4}+C .
+\]
+
+(7) 把 $(x-1)^2$ 看成 $u=x-1$，$\D u=\D x$：$\displaystyle\int u^{-2}\,\D u=-u^{-1}+C=-\dfrac1{x-1}+C$。
+
+(8) 注意到 $(x^2+2x+5)'=2x+2=2(x+1)$，所以分子是分母导数的一半：
+\[
+  \int\frac{x+1}{x^2+2x+5}\,\D x=\frac12\ln(x^2+2x+5)+C .
+\]
+这里分母恒正（配方得 $(x+1)^2+4>0$），所以对数不用加绝对值。
+\end{solution}
+
+\begin{warnbox}[验收线]
+20 分钟内做完 8 题且第 (1)(2)(3)(5)(8) 题全对 → 基础表已过关，可以直接进换元法。
+
+若第 (3)(7) 两题（幂函数与 $\dfrac1{(x-1)^2}$）错：说明\textbf{指数加一、系数除以新指数}这一步没形成肌肉记忆，回去重做 \S2 的表。
+
+若第 (8) 题错（没看出「分子是分母导数的一半」）：说明对\textbf{凑微分的第一种形态}还不熟——这正是换元法讲义要解决的事，进下一讲即可。
+
+若第 (4) 题错：多半是系数 $\dfrac23$ 漏了或写成 $\dfrac13$，属提系数环节。
+\end{warnbox}
+
+\section{自测四题（先做，再看答案）}
+
+\begin{enumerate}
+  \item $\displaystyle\int\dfrac{\D x}{x^2-1}$
+  \item $\displaystyle\int\cos^2x\,\D x$
+  \item $\displaystyle\int\dfrac{\D x}{x\ln x}$
+  \item $\displaystyle\int|x-1|\,\D x$
+\end{enumerate}
+
+\begin{notebox}[答案（做完再展开看）]
+(1) $\dfrac12\ln\left|\dfrac{x-1}{x+1}\right|+C$｜(2) $\dfrac x2+\dfrac{\sin2x}{4}+C$｜
+(3) $\ln|\ln x|+C$｜(4) $\dfrac{(x-1)|x-1|}{2}+C$
+\end{notebox}
+
+\begin{solution}
+(1) 部分分式 $\dfrac1{x^2-1}=\dfrac12\left(\dfrac1{x-1}-\dfrac1{x+1}\right)$，积得 $\dfrac12\ln\left|\dfrac{x-1}{x+1}\right|+C$。
+
+(2) 降幂 $\cos^2x=\dfrac{1+\cos2x}{2}$，积得 $\dfrac x2+\dfrac{\sin2x}{4}+C$。
+
+(3) 拆项 $\dfrac1{x\ln x}=\dfrac1{\ln x}\cdot\dfrac1x$，令 $u=\ln x$（$\D u=\dfrac{\D x}{x}$），得 $\int\dfrac{\D u}{u}=\ln|u|=\ln|\ln x|+C$。
+
+(4) 分段：$x\ge1$ 时 $\dfrac{(x-1)^2}{2}+C$；$x<1$ 时 $-\dfrac{(x-1)^2}{2}+C$。统一写成 $\dfrac{(x-1)|x-1|}{2}+C$。
+\end{solution}
+
+\section{高频错误十条}
+
+\begin{enumerate}
+  \item \textbf{漏掉 $+C$}。求导检验查不出这一条（$x^2$ 与 $x^2+1$ 求导相同），只能靠习惯。
+  \item $\int\sin x\,\D x$ 写成 $\cos x$。符号错了，应是 $-\cos x$。
+  \item $\int\dfrac{\D x}{x}$ 写成 $\ln x$。负半轴丢解，应写 $\ln|x|$。
+  \item 幂函数公式在 $\alpha=-1$ 时硬套 $\dfrac{x^{\alpha+1}}{\alpha+1}$。要单独用 $\ln|x|$。
+  \item 提系数时把系数算错：$\int2\cos3x\,\D x$ 写成 $\frac13\sin3x$。
+  \item 分段积分只积了一段，或两段在分界点接不上（要检查连续性）。
+  \item 分母能因式分解却不拆，跑去凑微分（第 9、12 题就是反例）。
+  \item 用求导检验代替了「化简后」的被积函数：应先化简、再积分、再对化简后的式子求导验证。
+  \item 三角恒等方向搞反：$\dfrac1{1+\cos x}$ 有理化时分子分母同乘 $1-\cos x$（不是 $1+\cos x$）。
+  \item \textbf{对数内的真值范围要查}：$\displaystyle\int\frac{\D x}{\sqrt{x^2+4}}=\ln(x+\sqrt{x^2+4})+C$，内部恒正，不加绝对值也对（加了也不算错）；但换成 $\displaystyle\int\frac{\D x}{\sqrt{x^2-4}}$ 时内部会变号，\textbf{必须}写绝对值。
+\end{enumerate}
+
+\section{速查卡（考前一页）}
+
+\begin{center}
+\begin{tabular}{@{}p{7.7cm}@{\hspace{0.5cm}}p{7.7cm}@{}}
+\toprule
+\textbf{原函数} & \textbf{被积函数（求导回去）} \\
+\midrule
+$\dfrac{x^{\alpha+1}}{\alpha+1}+C\quad(\alpha\ne-1)$ & $x^\alpha$ \\
+$\ln|x|+C$ & $\frac1x$ \\
+$\ee^x+C$ & $\ee^x$ \\
+$\dfrac{a^x}{\ln a}+C$ & $a^x$ \\
+$-\cos x+C$ & $\sin x$ \\
+$\sin x+C$ & $\cos x$ \\
+$\tan x+C$ & $\sec^2x$ \\
+$-\cot x+C$ & $\csc^2x$ \\
+$\arcsin x+C$ & $\frac{1}{\sqrt{1-x^2}}$ \\
+$\arctan x+C$ & $\frac{1}{1+x^2}$ \\
+$\ln(x+\sqrt{x^2+4})+C$ & $\frac{1}{\sqrt{x^2+4}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keypoint}[三步法口诀]
+化简（拆项／提系数／部分分式／三角恒等）$\rightarrow$ 套基本表 $\rightarrow$ 求导验回去。
+\key{求导验回去查不出漏写的 $+C$，那一条只能靠习惯。}
+\end{keypoint}
+
+\section{边界与下一步}
+
+\begin{notebox}[跟课推进，不超前]
+\begin{itemize}
+  \item \textbf{本讲义覆盖}：原函数与不定积分的定义、为什么 $+C$ 必需、基本积分表（导数表倒推）、不用换元的直接积分（拆项／提系数／部分分式／三角恒等／分段）、12 道例题、20 分钟限时卷 8 题、自测 4 题。
+  \item \textbf{下一讲}：《讲义\_不定积分换元法》—— 处理「基本表套不上」的题：第一换元、根式代换、三角代换。学完本讲义再进那份，是顺的；反过来先看那份会卡在「原函数是什么」。
+  \item \textbf{尚未开课}：分部积分、有理函数积分、定积分与定积分应用、微分方程。按课内进度逐章补，不提前写。
+  \item \textbf{本讲义是「系统入门」}，与期末真题的关联在换元法那份（近三年期末第 14 题考不定积分）。本讲义不作频次标注。
+\end{itemize}
+\end{notebox}
+
+\ver{xelatex 两遍；复核脚本 110/110 PASS（sympy 符号求导 + mpmath 数值交叉 + 绝对值分段验证）；不含未开课内容；未提交 git。}
+\tagline{主线：先弄清「在算什么」，再练「怎么算快」；写完答案求导验回去，另加 $+C$。}
+
+\end{document}

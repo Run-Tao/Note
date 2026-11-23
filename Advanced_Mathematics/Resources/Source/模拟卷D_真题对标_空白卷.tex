@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+\title{高数 I（A 类）期中 · 模拟卷 D（真题对标）}
+\author{陶理}
+\noteheader{模拟卷 D · 2023--24 / 2024--25 真题对标}
+\docdate{2026-11-10}
+
+\fancyfoot[C]{\small\color{gray}模拟 D 卷\quad 第 \thepage{} 页}
+
+\begin{document}
+
+% ============================ 卷头 ============================
+\begin{center}
+{\LARGE\bfseries 上海交通大学试卷（期中卷）}\\[5pt]
+{\large 模拟 D 卷 \quad（2026 至 2027 学年\quad 第一学期）}
+\end{center}
+
+\vspace{2pt}
+\begin{center}\small
+\begin{tabular}{@{}p{2.0cm}p{4.3cm}@{\hspace{0.8cm}}p{1.6cm}p{3.6cm}@{}}
+班级号 & \blank[4.0cm] & 学号 & \blank[3.4cm] \\[10pt]
+课程名称 & 《高等数学》A 类 & 姓名 & \blank[3.4cm] \\
+\end{tabular}
+\end{center}
+
+\vspace{2pt}
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 \\
+\hline
+得分 & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} \\
+\hline
+评阅人 & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{3pt}
+\noindent{\footnotesize\color{gray}
+\textbf{闭卷，120 分钟，满分 100 分。}本卷按 2023--24、2024--25 两套真题的题型骨架与分值编排
+（单选 $5\times3$ ＋ 填空 $5\times3$ ＋ 极限证明 8 ＋ 极限计算 18 ＋ 导数计算 16 ＋ 函数性态 20 ＋ 证明 8 ＝ 100 分 / 18 题），
+\textbf{18 题全部原创}，不含任何一道真题原题。}
+
+\vspace{6pt}
+
+% ============================ 一、单选 ============================
+\noindent{\bfseries 一、单项选择题（每小题 3 分，共 15 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,itemsep=9pt]
+
+\item 设 $f(x)=\begin{cases}1-\sqrt{1-x}, & x\le 1,\\[2pt] (x-1)^2+2(x-1), & x>1,\end{cases}$
+则 $f(x)$ 在 $x=1$ 处\hfill（\qquad）
+
+\vspace{1pt}
+\begin{tabular}{@{}p{7.7cm}@{\hspace{0.35cm}}p{7.3cm}@{}}
+(A) 左导数存在，但右导数不存在； & (B) 左导数不存在，但右导数存在； \\
+(C) 左、右导数都存在； & (D) 左、右导数都不存在。 \\
+\end{tabular}
+
+\item 设曲线 $r=\ln\!\left(\dfrac12-\cos\theta\right)$ 为极坐标方程，则极角 $\theta$ 的取值范围可以是\hfill（\qquad）
+
+\vspace{1pt}
+\begin{tabular}{@{}p{7.5cm}@{\hspace{0.35cm}}p{7.5cm}@{}}
+(A) $\left(\dfrac{\pi}{3},\dfrac{5\pi}{3}\right)$； & (B) $\left(-\dfrac{\pi}{3},\dfrac{\pi}{3}\right)$；\\[8pt]
+(C) $\left(\dfrac{2\pi}{3},\dfrac{4\pi}{3}\right)$； & (D) $\left(0,2\pi\right)$。\\
+\end{tabular}
+
+\item 当 $x\to 0$ 时，下列无穷小量中\textbf{阶最高}的是\hfill（\qquad）
+
+\vspace{1pt}
+\begin{tabular}{@{}p{7.3cm}@{\hspace{0.35cm}}p{7.7cm}@{}}
+(A) $\ln(1+x)-x+\dfrac{x^2}{2}$； & (B) $\sqrt{1+2x}-1-x$；\\[8pt]
+(C) $1-\cos x-\dfrac{x^2}{2}$； & (D) $\sin x-x+\dfrac{x^3}{6}$。\\
+\end{tabular}
+
+\item 设数列 $\{x_n\}$ 满足 $0<x_1<1$，$x_{n+1}=x_n-x_n^2$（$n=1,2,\cdots$），则 $\lim\limits_{n\to\infty}nx_n=$\hfill（\qquad）
+
+\vspace{1pt}
+\begin{tabular}{@{}p{7.7cm}@{\hspace{0.35cm}}p{7.3cm}@{}}
+(A) $0$； & (B) $\dfrac12$；\\
+(C) $1$； & (D) $2$。\\
+\end{tabular}
+
+\item 设函数 $f(x)$ 在 $x=0$ 的某邻域内有定义，且在 $x=0$ 处连续。判断下列命题：\hfill（\qquad）
+
+\vspace{2pt}
+\noindent I.\ 若 $|f(x)|$ 在 $x=0$ 处可导，则 $f(x)$ 在 $x=0$ 处可导；\\
+II.\ 若 $f(x)$ 在 $x=0$ 处可导，则 $|f(x)|$ 在 $x=0$ 处可导；\\
+III.\ 若 $f^2(x)$ 在 $x=0$ 处可导，则 $f(x)$ 在 $x=0$ 处可导。
+
+\vspace{2pt}
+\begin{tabular}{@{}p{7.7cm}@{\hspace{0.35cm}}p{7.3cm}@{}}
+(A) 仅 II 正确； & (B) 仅 I 正确；\\
+(C) 仅 I、II 正确； & (D) 仅 I、III 正确。\\
+\end{tabular}
+
+\end{enumerate}
+
+\newpage
+
+% ============================ 二、填空 ============================
+\noindent{\bfseries 二、填空题（每小题 3 分，共 15 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,itemsep=15pt,start=6]
+
+\item $\lim\limits_{x\to-\infty}\left(\sqrt{4x^2+x-1}+2x\right)=$\blank[4.5cm]。
+
+\item 设 $y=(\sin x)^{\tan x}$，则 $y$ 在 $x=\dfrac{\pi}{4}$ 处的微分 $\D y=$\blank[5.0cm]。
+
+\item 曲线 $r=2\sin 3\theta$ 在 $\theta=\dfrac{\pi}{4}$ 处的切线方程为\blank[5.5cm]。
+
+\item 设 $f(x)=\begin{cases}a\sqrt{x}+b, & x\ge 1,\\[3pt] \dfrac{\sin \pi x}{x}, & x<1,\end{cases}$
+在 $x=1$ 处可导，则 $a-b=$\blank[4.0cm]。
+
+\item 设 $y=x^3e^{-x}$，则 $y^{(20)}=$\blank[7.5cm]。
+
+\end{enumerate}
+
+\vspace{10pt}
+
+% ============================ 三、极限证明 ============================
+\noindent{\bfseries 三、极限证明题（本题 8 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,start=11]
+\item 用极限定义证明：$\lim\limits_{x\to+\infty}\left(\sqrt{x^2+x}-x\right)=\dfrac12$。
+\end{enumerate}
+
+\vfill
+
+\newpage
+
+% ============================ 四、极限计算 ============================
+\noindent{\bfseries 四、极限计算题（本大题共 18 分，第 12 题 8 分，第 13 题 10 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,start=12]
+
+\item 求极限 $\lim\limits_{x\to 0}\dfrac{3\sin x-\sin 3x}{x^2\ln(1+x)}$。
+
+\vspace{7.6cm}
+
+\item 设 $x_1=0$，$x_{n+1}=\sqrt{3x_n+4}$（$n=1,2,\cdots$）。
+
+\vspace{2pt}
+\noindent（1）证明：数列 $\{x_n\}$ 收敛；\qquad（2）求 $\lim\limits_{n\to\infty}x_n$。
+
+\end{enumerate}
+
+\vfill
+
+\newpage
+
+% ============================ 五、导数计算 ============================
+\noindent{\bfseries 五、导数计算题（本大题共 16 分，每小题 8 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,start=14]
+
+\item 设 $y=y(x)$ 由参数方程
+$\begin{cases}x=\ln(1+t^2),\\[2pt] y=t-\arctan t\end{cases}$
+确定，求 $\dfrac{\D y}{\D x}$ 与 $\dfrac{\D^2 y}{\D x^2}$（均写成 $t$ 的函数）。
+
+\vspace{8.2cm}
+
+\item 设 $f(x)$ 在 $x=0$ 的某邻域内二阶可导，且
+\[
+\lim_{x\to 0}\left[\frac{\sin 2x-2x}{x^3}+\frac{f(x)-2}{x^2}\right]=0,
+\]
+求 $f(0)$ 与 $f''(0)$。
+
+\end{enumerate}
+
+\vfill
+
+\newpage
+
+% ============================ 六、函数性态 ============================
+\noindent{\bfseries 六、函数性态题（本大题共 20 分，每小题 10 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,start=16]
+
+\item 设 $f(x)=\dfrac{\ln x}{x^2}$，$x\in(0,+\infty)$。分别求出 $f(x)$ 的所有极值，以及所有最值。
+
+\vspace{9.0cm}
+
+\item 分析函数 $y=\dfrac{x}{1-x^2}$ 的性态，列表，并作出简图。
+
+\vspace{2pt}
+\noindent{\footnotesize（$y'=\dfrac{1+x^2}{(1-x^2)^2}$，\quad $y''=\dfrac{2x(3+x^2)}{(1-x^2)^3}$）}
+
+\end{enumerate}
+
+\vfill
+
+\newpage
+
+% ============================ 七、证明 ============================
+\noindent{\bfseries 七、证明题（本题 8 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,start=18]
+
+\item 设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(0)=0$，$f(1)=1$。
+
+\vspace{2pt}
+\noindent（1）证明：存在 $\xi\in(0,1)$，使 $f(\xi)=1-\xi$；
+
+\vspace{4pt}
+\noindent（2）证明：存在 $\eta,\zeta\in(0,1)$，$\eta\ne\zeta$，使 $f'(\eta)f'(\zeta)=1$。
+
+\end{enumerate}
+
+\vfill
+
+\begin{center}
+{\small\color{gray}—— 试卷结束 · 共 18 题 · 满分 100 分 ——}
+\end{center}
+
+\end{document}

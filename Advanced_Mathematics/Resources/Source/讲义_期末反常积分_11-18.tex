@@ -1,0 +1,162 @@
+% !TeX program = xelatex
+% ============================================================
+%  高等数学 I 期末复习讲义 · 反常积分
+%  入口：ctexart + tlnote（A 方案）；xelatex 两遍；固定日期
+%  依据：2023-24 第16题（倒代换 I=-I）、填空10；2024-25 第15题（有理式反常积分）
+%        25-26 选择3（敛散性判断）
+%  复核脚本：Source/_verify_proof_integral.py（32/32 PASS）
+% ============================================================
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{反常积分}
+\author{陶理}
+\noteheader{高等数学 I · 期末复习 · 真题证据驱动}
+\docdate{2026-11-18}
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+\begin{notebox}[近三年的三个位置]
+25-26 选择第 3 题（敛散性判断，3 分）、2023-24 第 16 题（反常积分计算，8 分）与填空第 10 题、2024-25 第 15 题（两个反常积分，10 分）。加上 25-26 选择第 3 题，反常积分在近三年\textbf{每年都出现}，且计算题分值不低。
+\src{Downloads 目录下的期末真题考点索引}
+\end{notebox}
+
+\section{工具箱：三条判据与两个技巧}
+
+\begin{keypoint}[收敛判据（无穷限）]
+$\displaystyle\int_a^{+\infty}\frac{\D x}{x^p}$ 当 $p>1$ 收敛、$p\le1$ 发散。比较判据：若 $f(x)\sim\dfrac{c}{x^p}\ (x\to\infty)$，按 $p$ 判。
+\end{keypoint}
+
+\begin{keypoint}[收敛判据（瑕点）]
+$\displaystyle\int_0^b\frac{\D x}{x^p}$ 当 $p<1$ 收敛、$p\ge1$ 发散。与无穷限结论\textbf{相反}，别混。
+\end{keypoint}
+
+\begin{keypoint}[两个技巧]
+\textbf{倒代换} $x=\frac1u$：把积分区间 $[0,+\infty)$ 映到自身，若新积分等于原积分的相反数，立刻得 $I=0$；\textbf{配方} $\dfrac1{ax^2+bx+c}$ 先化到 $\dfrac1{u^2+d^2}$，再用 $\frac1d\arctan\frac ud$。
+\end{keypoint}
+
+\section{题型一：敛散性判断（25–26 选择第 3 题）}
+
+\qi{真题}{25–26 期末 · 选择第 3 题（3 分）}{判断两个无穷限积分的敛散性：
+$\mathrm{I}=\displaystyle\int_2^{+\infty}\frac{\D x}{x\sqrt{\ln x}}$，$\mathrm{II}=\displaystyle\int_2^{+\infty}\left(\frac1{x+2}-\frac1{x-1}\right)\D x$。}
+\begin{solution}
+\textbf{I}：令 $u=\ln x$，$\D u=\dfrac{\D x}x$，
+\[
+  \mathrm{I}=\int_{\ln2}^{+\infty}\frac{\D u}{\sqrt u}
+  =\left[2\sqrt u\right]_{\ln2}^{+\infty}=+\infty\quad\text{发散}.
+\]
+
+\textbf{II}：先通分：
+\[
+  \frac1{x+2}-\frac1{x-1}=\frac{(x-1)-(x+2)}{(x+2)(x-1)}=\frac{-3}{(x-1)(x+2)}\sim-\frac3{x^2}.
+\]
+$p=2>1$，故\textbf{收敛}（实际值为 $-\ln4$）。
+
+故「I 发散、II 收敛」，选 \textbf{B}。
+\par\noindent{\color{tlblue}\textbf{答案：} B（I 发散、II 收敛）}\par
+{\color{gray}\textbf{陷阱}：看到「两个分式相减」就以为相消后发散，或直接用 $x\cdot(\cdots)\to-1$ 判发散——脚本首轮就犯了这个错，实际 $x\cdot\frac{-3}{(x-1)(x+2)}\to0$。必须先通分再看阶。}
+\end{solution}
+
+\section{题型二：倒代换 $I=-I$（2023–24 第 16 题）}
+
+\qi{真题}{2023–24 期末 · 第 16 题（8 分）}{计算反常积分 $\displaystyle\int_0^{+\infty}\frac{x^2\ln x}{(1+x^3)^2}\D x$。}
+\begin{solution}
+令 $x=\dfrac1u$，则 $\D x=-\dfrac{\D u}{u^2}$，积分限 $0^+\to+\infty$ 变为 $+\infty\to0^+$：
+\[
+  I=\int_{+\infty}^{0}\frac{u^{-2}\ln(1/u)}{(1+u^{-3})^2}\left(-\frac{\D u}{u^2}\right).
+\]
+化简：$(1+u^{-3})^2=\dfrac{(1+u^3)^2}{u^6}$，故
+\[
+  \frac{u^{-2}}{u^2}\cdot\frac{u^6}{(1+u^3)^2}=\frac{u^2}{(1+u^3)^2},
+\]
+又 $\ln(1/u)=-\ln u$，于是
+\[
+  I=\int_0^{+\infty}\frac{-u^2\ln u}{(1+u^3)^2}\D u=-I .
+\]
+故 $2I=0$，即
+\par\noindent{\color{tlblue}\textbf{答案：} $I=0$}\par
+{\color{gray}\textbf{另一解法}（答案册方法一）：分部积分求原函数
+$\displaystyle\int\frac{x^2\ln x}{(1+x^3)^2}\D x=-\frac{\ln x}{3(1+x^3)}+\frac19\ln\frac{x^3+1}{x^3}+C$，
+两端取极限后相消也得 0。脚本用 sympy 直接积分验证为 0。}
+\end{solution}
+
+\begin{warnbox}[倒代换适用的信号]
+被积函数含 $\ln x$ 且分母幂次「对称」（如 $(1+x^3)^2$ 配 $x^2$），倒代换后 $\ln x\to-\ln u$、幂次恰好回到原形，才会出现 $I=-I$。不是所有反常积分都能这么用——先试一步，看能否回到原形。
+\end{warnbox}
+
+\section{题型三：有理式反常积分（2024–25 第 15 题）}
+
+\qi{真题}{2024–25 期末 · 第 15 题（10 分）}{计算
+$I_1=\displaystyle\int_{-\infty}^{+\infty}\frac{\D x}{x^2+x+1}$，
+$I_2=\displaystyle\int_{-\infty}^{+\infty}\frac{\D x}{(x^2+x+1)^2}$。}
+\begin{solution}
+先配方：$x^2+x+1=\left(x+\dfrac12\right)^2+\dfrac34$。令 $u=x+\dfrac12$，$d^2=\dfrac34$。
+
+\textbf{第一个}：
+\[
+  I_1=\int_{-\infty}^{+\infty}\frac{\D u}{u^2+d^2}
+  =\frac1d\left[\arctan\frac ud\right]_{-\infty}^{+\infty}=\frac{\pi}{d}=\frac{2\pi}{\sqrt3}.
+\]
+
+\textbf{第二个}：用降幂公式
+\[
+  \int\frac{\D u}{(u^2+d^2)^2}
+  =\frac{u}{2d^2(u^2+d^2)}+\frac{1}{2d^3}\arctan\frac ud+C .
+\]
+两端取极限，第一项趋于 0，故
+\[
+  I_2=\frac1{2d^3}\cdot\pi=\frac{\pi}{2(3\sqrt3/8)}=\frac{4\pi}{3\sqrt3}.
+\]
+\par\noindent{\color{tlblue}\textbf{答案：} $I_1=\dfrac{2\pi}{\sqrt3}$，$I_2=\dfrac{4\pi}{3\sqrt3}$}\par
+{\color{gray}\textbf{验算}：脚本用 sympy 直接对无穷限积分求值，与上述结果一致。}
+\end{solution}
+
+\section{题型四：微分方程 + 反常积分（2023–24 填空第 10 题）}
+
+\qi{真题}{2023–24 期末 · 填空第 10 题（3 分）}{设 $y=y(x)$ 满足 $y''+4y'+4y=0$，且 $y(0)=0,\ y'(0)=1$，求 $\displaystyle\int_0^{+\infty}\frac{y(x)}x\D x$。}
+\begin{solution}
+特征方程 $\lambda^2+4\lambda+4=0$，二重根 $\lambda=-2$，故 $y=(C_1+C_2x)\ee^{-2x}$。
+由 $y(0)=0$ 得 $C_1=0$；$y'=C_2\ee^{-2x}(1-2x)$，$y'(0)=C_2=1$，故 $y=x\ee^{-2x}$。
+于是
+\[
+  \int_0^{+\infty}\frac{x\ee^{-2x}}x\D x=\int_0^{+\infty}\ee^{-2x}\D x=\frac12 .
+\]
+\par\noindent{\color{tlblue}\textbf{答案：} $\dfrac12$}
+\end{solution}
+
+\section{自测两题（先做，再看答案）}
+
+\begin{enumerate}
+  \item $\displaystyle\int_1^{+\infty}\frac{\D x}{x^2+x}=?$
+  \item 判断 $\displaystyle\int_0^1\frac{\D x}{\sqrt{x}(1+x)}$ 的敛散性，收敛则求值。
+\end{enumerate}
+
+\vspace{6pt}
+\begin{notebox}[答案（做完再看）]
+(1) $\ln2$（部分分式 $\frac1x-\frac1{x+1}$）｜(2) 收敛（瑕点 $x=0$ 处 $p=\frac12<1$），令 $t=\sqrt x$ 得 $2\arctan\sqrt x\big|_0^1=\dfrac\pi2$。
+\end{notebox}
+
+\section{边界与下一步}
+
+\begin{notebox}[六份讲义的全部覆盖]
+几何题 8 分（3/3）｜不定积分换元（3/3）｜微分方程（选择 2/3 + 大题 3/3）｜变上限积分与极限（3/3）｜压轴证明题（3/3）｜反常积分（3/3）。\textbf{近三年出现过的全部题型已覆盖}。15 套旧卷仍未逐题编码；官方大纲仍无；做题回执仍为 0——讲义齐了不等于会做，最后仍需限时检验。
+\end{notebox}
+
+\ver{xelatex 两遍；反常积分与证明题 32/32 PASS；未提交 git。}
+\tagline{反常积分的操作顺序：先看瑕点/无穷限 → 通分或配方定阶 → 再算；倒代换是可选捷径。}
+
+\end{document}

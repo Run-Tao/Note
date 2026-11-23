@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+\title{高数 I（A 类）期中 · 模拟卷合集}
+\author{陶理}
+\noteheader{四套卷 · 三份答案 · 难度校准}
+\docdate{2026-11-10}
+
+\begin{document}
+\renewcommand{\arraystretch}{1.22}
+\noindent{\Large\bfseries 模拟卷合集}\hfill{\small\color{tlblue}2026-11-10 / 共 25 页}
+\par\noindent\rule{\linewidth}{0.4pt}\par\smallskip
+\noindent{\small\color{gray}本册把库里已有的 \textbf{4 套模拟卷 + 3 份参考答案 + 难度校准卡}按使用顺序装订成一本。\textbf{不新增任何题}，各分册原页一字未动，仅按顺序合并并加总目录与书签。今晚（11/10）只做其中的 \textbf{模拟卷 C}。}
+
+\section{一、目录（页码为合集绝对页码）}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{1.0cm}p{6.4cm}p{2.0cm}p{5.0cm}@{}}
+\toprule
+\textbf{序} & \textbf{内容} & \textbf{页码} & \textbf{今晚} \\
+\midrule
+0 & 卷首：目录 / 难度对照 / 使用建议 & p1--2 & 先看 \\
+1 & \textbf{模拟卷 C}（原创 · 按 2008--2025 骨架） & \textbf{p3--4} & \textbf{做，120 min 掐表} \\
+ & \quad C 卷参考答案（含建议给分点） & p5--8 & 订正 \\
+2 & 模拟卷 A（真题重组 2008--2019） & p9--10 & 封存，不做 \\
+ & \quad A 卷参考答案 & p11--14 & —— \\
+3 & 模拟卷 B（原创 18 题） & p15--16 & 封存，不做 \\
+ & \quad B 卷参考答案 & p17--20 & —— \\
+4 & 模拟卷·早期草稿（已废弃·结构不同） & p21--22 & 存档，勿与 B 混淆，无答案册 \\
+5 & 附录：难度校准卡（D1--D4 近年新题型） & p23--25 & 可选加难 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent{\footnotesize 顺序按\textbf{使用优先级}排，不按卷号：C 是今晚唯一要做的整卷，放最前且答案紧跟卷面，方便掐表后立刻订正。PDF 阅读器可用左侧书签直接跳转。}
+
+\section{二、四套卷的难度对照}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{1.6cm}p{4.0cm}p{4.2cm}p{4.6cm}@{}}
+\toprule
+\textbf{卷} & \textbf{来源} & \textbf{压轴形态} & \textbf{难度定位} \\
+\midrule
+\textbf{C} & 原创，按 2008--2025 十七套骨架与分值编排；18 题 100 分 / 120 min & 抽象函数方程 + 介值定理（含推广到任意 $n$） & \textbf{最接近近年上限}。压轴由真题 8 分加强为 10 分；答案册 93 项 sympy 复核 \\
+A & 2008--2019 真题原貌重组，每题标注出处学年 & 中值定理 / 最值（老年份） & 中。题目是真的，但\textbf{缺 2023 年后新题型}，按明天的卷子看偏轻 \\
+B & 原创 18 题 100 分 / 120 min & Lagrange 证 arctan 不等式 & 中偏轻。该压轴形态\textbf{已退场}（2024-25 改抽象函数方程） \\
+早期版 & 早期自测卷，题量分值结构与近年不同 & —— & 存档。\textbf{无配套答案册}，不建议用于自检 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{warnbox}[关于 A / B 偏简单]
+用户 16:12 反馈「A/B 都太简单」。核实结论：\textbf{不是数值不够难，是题型过时}——A 选的是 2009--2019 老年份，B 的压轴还是中值定理。依据《真题考点索引 2008--2025》§3--§4：泰勒 $f^{(n)}(0)$ 大题自 2023-24 稳定、导数块 16 $\to$ 20 分、2024-25 压轴改成抽象函数方程 / 迭代连续性。因此本合集把 C 卷列为今晚唯一整卷。
+\end{warnbox}
+
+\newpage
+\section{三、怎么用（今晚 / 明天）}
+
+\begin{keypoint}[今晚 11/10：只做 C 卷，换卷不加卷]
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{段 1}：翻到 \textbf{p3}，模拟卷 C \textbf{严格掐表 120 min}，闭卷、不提前翻答案；记下三个时刻（选择填空结束 / 第 16 题结束 / 交卷）。
+\item \textbf{段 2}：翻到 \textbf{p5}，按 C 卷答案册的建议给分点判分（100 分制：选择 15 + 填空 15 + 11 题 8 + 12--14 各 8 + 15--16 各 8 + 17 题 12 + 18 题 10）。
+\item 把每道丢分题按《水平自检卡》§3 \textbf{归到四类}：A 不会 / B 会但算错 / C 会但漏写 / D 没时间。这一步比分数更重要。
+\item \textbf{A 卷、B 卷、早期版今晚一律不碰}；本合集不增加题量，仍按《考前 24h 精简计划》走完、\textbf{23:00 停笔 / 23:30 睡}。
+\end{enumerate}
+\end{keypoint}
+
+\begin{keypoint}[明天 11/11（下午考试）：本合集不翻开]
+0 新题。按《考前 24h 精简计划》§5 的「距进场」节奏走：约 2 h 第一次速览 25 min 后合上册子、约 1 h 午饭 + 午休 20 min、40 min 第二次速览、30 min 到场。只看《考前知识点清单》与《泰勒展开全表》，\textbf{不做卷、不对答案}。
+\end{keypoint}
+
+\begin{keypoint}[可选加难：p23--25 的难度校准卡]
+四道近年新题型 D1--D4（泰勒 $f^{(5)}(0)$ 大题 / 极坐标切线 / 分段可导求参数 / 迭代连续性压轴），题面与答案分页，全部经 sympy 42 项复核。想让 C 卷完全达到近年上限，可用它们分别替换 C 卷第 6 / 8 / 14 / 18 题；\textbf{不做也不影响今晚主线}。
+\end{keypoint}
+
+\section{四、边界与判读提醒}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{3.0cm}p{11.4cm}@{}}
+\toprule
+\textbf{项} & \textbf{说明} \\
+\midrule
+非真题原件 & 四套卷均为\textbf{原创或真题重组}，不是交大期中真题原件；手上没有完整原卷。附录 B 类的考点分布请通过学校渠道取卷核对 \\
+分数解读 & C 卷压轴加强到 10 分、题型更新，同等水平通常比 A/B 低 \textbf{8--12 分}。《水平自检卡》§4 三档两条线各下移约 10 分，或直接按失分四类判读；\textbf{低分不是能力判决} \\
+页码体系 & 各分册内部自带原页码（每册 p.1 起），本目录给的是\textbf{合集绝对页码}；原分册 PDF 一字未动 \\
+不新增题 & 本合集只是装订，题池仍 301；不改《完整讲义合订本》370 页、每日阅读包 61 / 74 页等既有包的绝对页码 \\
+答案缺口 & 模拟卷·早期草稿无配套参考答案册，已加盖废弃印记，故只存档、不用于自检，勿与 B 混淆 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{8pt}
+\noindent{\footnotesize\color{gray} 材料入口：本合集（25 页）$|$ 《考前 24h 精简计划》3 页（今晚执行卡）$|$ 《水平自检卡》3 页（判分与失分归类）$|$ 《考前知识点清单》7 页（明天速查）$|$ 《难度校准卡》3 页（已作为本合集附录收录）。}
+
+\end{document}

@@ -1,0 +1,281 @@
+% !TeX program = xelatex
+% ============================================================
+%  高等数学 I 期末复习讲义 · 不定积分的换元法
+%  入口：ctexart + tlnote（A 方案）；xelatex 两遍；固定日期
+%  依据：Homework/Advanced Mathematics/20.tex（11-15，作业 20，6 组 12 小题）
+%        全部 16 道公式 + 4 道自测变式经 sympy 1.14.0 / mpmath 复核 39/39 PASS
+%        复核脚本：Source/_verify_integral_handout.py
+%  边界：只含课内已开讲的不定积分换元法；不含分部积分、有理函数积分、
+%        定积分、微分方程、级数（后几项尚未开课或范围待确认）
+% ============================================================
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{不定积分的换元法}
+\author{陶理}
+\noteheader{高等数学 I · 期末复习 · 跟课进度}
+\docdate{2026-11-17}
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+\begin{notebox}[这份讲义的范围]
+课内 11 月 15 日的作业 20 已开讲\textbf{不定积分的换元法}（6 组 12 小题）。本讲义只整理这部分：第一换元（凑微分）、根式代换、三角代换，并补 4 道同型自测。
+\textbf{不含}分部积分、有理函数积分、定积分、微分方程与级数——它们尚未开课或期末范围待确认，按「当天讲什么当天消化」的主线\textbf{不提前写}。
+\src{Homework/Advanced Mathematics/20.tex（2026-11-15）}
+\end{notebox}
+
+\begin{warnbox}[待确认，不编造]
+\textbf{高数 I 期末真题与官方大纲目前都没有}（全库检索确认：真题缓存里只有 17 套\textbf{期中}卷）。因此本文不标「期末必考」「分值占比」——中期的频次结论只在期中范围内成立，不能外推到期末。拿到大纲后回填。
+\end{warnbox}
+
+\section{方法卡：凑微分的三步识别}
+
+\begin{keypoint}[核心动作]
+看到积分 $ \int f(x)\,\D x $，先别动笔算，问三句：
+\begin{enumerate}
+  \item \textbf{谁求导后出现在别处？} 找「内层函数」$u=\varphi(x)$，使 $\varphi'(x)$ 以因子形式出现在被积式里。
+  \item \textbf{把 $\varphi'(x)\D x$ 换成 $\D u$，} 剩下部分必须能完全写成 $u$ 的函数。
+  \item \textbf{积完必须回代，并写 $+C$。} 不定积分的智能检验只有一个：\textbf{对答案求导，看能否回到被积函数}。
+\end{enumerate}
+\end{keypoint}
+
+\begin{center}\small
+\begin{tabular}{p{4.7cm}p{3.4cm}p{6.2cm}}
+\toprule
+看到的形式 & 取 $u=$ & 关键一步 \\
+\midrule
+复合幂 $(5-3x)^2$ & $5-3x$ & $\D u=-3\D x$，补系数 $-\frac13$ \\
+指数复合 $x\ee^{x^2}$ & $x^2$ & $x\D x=\frac12\D u$ \\
+根号在分母 $\dfrac{\cos\sqrt x}{\sqrt x}$ & $\sqrt x$ & $\dfrac{\D x}{\sqrt x}=2\D u$ \\
+分子恰是分母内层导数 & 分母内层 & 直接换成 $\int u^{-2}\D u$ \\
+分数次幂 $x^2(1-2x^3)^{-1/3}$ & $1-2x^3$ & $x^2\D x=-\frac16\D u$ \\
+三角幂 $(\sin x-\cos x)^{-1/3}$ & $\sin x-\cos x$ & $(\cos x+\sin x)\D x=\D u$ \\
+分式 $\dfrac1{1+\ee^x}$ & 不换元 & 拆项 $1-\dfrac{\ee^x}{1+\ee^x}$ \\
+分式 $\dfrac1{\ee^x-\ee^{-x}}$ & $\ee^x$ & 先同乘 $\ee^x$，化出 $\ee^x\D x$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{「补系数」是错得最多的一步：换元后少了常数因子，求导就回不去。写完答案立刻求导验证。}
+
+\section{第一换元：八道例题（作业 20 前四组）}
+
+\qi{例 1}{作业 20 ·（1）}{求 $\displaystyle\int(5-3x)^2\,\D x$。}
+\begin{solution}
+令 $u=5-3x$，则 $\D u=-3\D x$，即 $\D x=-\frac13\D u$。
+\[
+  \int(5-3x)^2\D x=-\frac13\int u^2\D u=-\frac19u^3+C
+  =-\frac19(5-3x)^3+C .
+\]
+\ans{-\dfrac19(5-3x)^3+C}
+\end{solution}
+
+\qi{例 2}{作业 20 ·（3）}{求 $\displaystyle\int x\ee^{x^2}\D x$。}
+\begin{solution}
+令 $u=x^2$，则 $\D u=2x\D x$，
+\[
+  \int x\ee^{x^2}\D x=\frac12\int \ee^u\D u=\frac12\ee^u+C=\frac12\ee^{x^2}+C .
+\]
+\ans{\dfrac12\ee^{x^2}+C}
+\end{solution}
+
+\qi{例 3}{作业 20 ·（6）}{求 $\displaystyle\int\dfrac{\D x}{\ee^x-\ee^{-x}}$。}
+\begin{solution}
+分子分母同乘 $\ee^x$（\textbf{这一步不做就凑不出导数}）：
+\[
+  \int\frac{\D x}{\ee^x-\ee^{-x}}=\int\frac{\ee^x\D x}{\ee^{2x}-1} .
+\]
+令 $u=\ee^x$，$\D u=\ee^x\D x$，则
+\[
+  \int\frac{\D u}{u^2-1}=\frac12\ln\abs{\frac{u-1}{u+1}}+C
+  =\frac12\ln\abs{\frac{\ee^x-1}{\ee^x+1}}+C .
+\]
+\ans{\dfrac12\ln\abs{\dfrac{\ee^x-1}{\ee^x+1}}+C}
+\end{solution}
+
+\qi{例 4}{作业 20 ·（8）}{求 $\displaystyle\int\dfrac{\cos\sqrt x}{\sqrt x}\,\D x$。}
+\begin{solution}
+令 $u=\sqrt x$，则 $\D u=\dfrac{\D x}{2\sqrt x}$，即 $\dfrac{\D x}{\sqrt x}=2\D u$，
+\[
+  \int\frac{\cos\sqrt x}{\sqrt x}\D x=2\int\cos u\,\D u=2\sin u+C=2\sin\sqrt x+C .
+\]
+\ans{2\sin\sqrt x+C}
+\end{solution}
+
+\qi{例 5}{作业 20 ·（11）}{求 $\displaystyle\int\dfrac{2x-5}{(x^2-5x+8)^2}\,\D x$。}
+\begin{solution}
+认出分子 $2x-5$ 恰是分母内层的导数。令 $u=x^2-5x+8$，$\D u=(2x-5)\D x$，
+\[
+  \int\frac{2x-5}{(x^2-5x+8)^2}\D x=\int\frac{\D u}{u^2}
+  =-\frac1u+C=-\frac{1}{x^2-5x+8}+C .
+\]
+\ans{-\dfrac{1}{x^2-5x+8}+C}
+\end{solution}
+
+\qi{例 6}{作业 20 ·（13）}{求 $\displaystyle\int\dfrac{x^2\,\D x}{\sqrt[3]{1-2x^3}}$。}
+\begin{solution}
+令 $u=1-2x^3$，$\D u=-6x^2\D x$，即 $x^2\D x=-\dfrac16\D u$，
+\[
+  \int\frac{x^2\D x}{(1-2x^3)^{1/3}}
+  =-\frac16\int u^{-1/3}\D u=-\frac16\cdot\frac32u^{2/3}+C
+  =-\frac14(1-2x^3)^{2/3}+C .
+\]
+\ans{-\dfrac14(1-2x^3)^{2/3}+C}
+\end{solution}
+
+\qi{例 7}{作业 20 ·（16）}{求 $\displaystyle\int\dfrac{\sin x+\cos x}{\sqrt[3]{\sin x-\cos x}}\,\D x$。}
+\begin{solution}
+令 $u=\sin x-\cos x$，则 $\D u=(\cos x+\sin x)\D x$，
+\[
+  \int(\sin x-\cos x)^{-1/3}\D u=\frac32u^{2/3}+C
+  =\frac32(\sin x-\cos x)^{2/3}+C .
+\]
+\ans{\dfrac32(\sin x-\cos x)^{2/3}+C}
+\end{solution}
+
+\qi{例 8}{作业 20 ·（18）}{求 $\displaystyle\int\dfrac{\D x}{1+\ee^x}$。}
+\begin{solution}
+拆项：$\dfrac1{1+\ee^x}=1-\dfrac{\ee^x}{1+\ee^x}$，于是
+\[
+  \int\frac{\D x}{1+\ee^x}=x-\int\frac{\ee^x}{1+\ee^x}\D x
+  =x-\ln(1+\ee^x)+C .
+\]
+\ans{x-\ln(1+\ee^x)+C}
+\end{solution}
+
+\section{根式代换与三角代换：四道例题（作业 20 后两组）}
+
+\begin{keypoint}[什么时候换元不够]
+被积式里含 $\sqrt{\,\cdot\,}$、含 $x^2-a^2$ 而凑不出导数因子时，改用\textbf{根式代换}（令根号等于 $t$）或\textbf{三角代换}（$x=a\sec t$ / $x=a\sin t$）。三角代换后\textbf{必须回代}，用直角三角形把 $t$ 换回 $x$，教材习惯写成 $\arccos(a/x)$ 的形式。
+\end{keypoint}
+
+\qi{例 9}{作业 20 · 第二组（1）}{求 $\displaystyle\int\dfrac{\D x}{1+\sqrt{2x}}$。}
+\begin{solution}
+令 $t=\sqrt{2x}$，则 $x=\dfrac{t^2}{2}$，$\D x=t\D t$，
+\[
+  \int\frac{\D x}{1+\sqrt{2x}}=\int\frac{t}{1+t}\D t
+  =\int\left(1-\frac1{1+t}\right)\D t=t-\ln(1+t)+C
+  =\sqrt{2x}-\ln(1+\sqrt{2x})+C .
+\]
+\ans{\sqrt{2x}-\ln(1+\sqrt{2x})+C}
+\end{solution}
+
+\begin{samepage}
+\qi{例 10}{作业 20 · 第二组（3）}{求 $\displaystyle\int\dfrac{\D x}{x\sqrt{x^2-1}}$。}
+\begin{solution}
+令 $x=\sec t$（$x>1$，$0<t<\dfrac\pi2$），$\D x=\sec t\tan t\,\D t$，$\sqrt{x^2-1}=\tan t$，
+\[
+  \int\frac{\sec t\tan t}{\sec t\tan t}\D t=t+C=\arccos\frac1x+C .
+\]
+\ans{\arccos\dfrac1x+C\quad(x>1)}
+\end{solution}
+\end{samepage}
+
+\qi{例 11}{作业 20 · 第二组（6）}{求 $\displaystyle\int\dfrac{\sqrt{x^2-9}}{x}\,\D x$。}
+\begin{solution}
+令 $x=3\sec t$（$x>3$），$\D x=3\sec t\tan t\,\D t$，$\sqrt{x^2-9}=3\tan t$，
+\[
+  \int\frac{3\tan t}{3\sec t}\cdot 3\sec t\tan t\,\D t
+  =3\int\tan^2t\,\D t=3\int(\sec^2t-1)\D t
+  =3(\tan t-t)+C ,
+\]
+回代 $\tan t=\dfrac{\sqrt{x^2-9}}3$、$t=\arccos\dfrac3x$：
+\[
+  =\sqrt{x^2-9}-3\arccos\frac3x+C .
+\]
+\ans{\sqrt{x^2-9}-3\arccos\dfrac3x+C\quad(x>3)}
+\end{solution}
+
+\qi{例 12}{作业 20 · 第二组（8）}{求 $\displaystyle\int\dfrac{\D x}{1+\sqrt{1-x^2}}$。}
+\begin{solution}
+先有理化，再三角代换：
+\[
+  \frac1{1+\sqrt{1-x^2}}=\frac{1-\sqrt{1-x^2}}{x^2},
+  \qquad
+  \int\frac{\D x}{1+\sqrt{1-x^2}}=-\frac1x-\int\frac{\sqrt{1-x^2}}{x^2}\D x .
+\]
+令 $x=\sin t$，则
+\[
+  \int\frac{\sqrt{1-x^2}}{x^2}\D x=\int\cot^2t\,\D t=-\cot t-t
+  =-\frac{\sqrt{1-x^2}}x-\arcsin x .
+\]
+合并得
+\[
+  \int\frac{\D x}{1+\sqrt{1-x^2}}
+  =\frac{\sqrt{1-x^2}-1}{x}+\arcsin x+C .
+\]
+\ans{\dfrac{\sqrt{1-x^2}-1}{x}+\arcsin x+C}
+\end{solution}
+
+\section{易错点：定义域会偷偷改答案}
+
+\begin{warnbox}[第 10、11 题的负半轴陷阱]
+作业只写了 $x>1$ / $x>3$ 的情形。若把定义域扩到负半轴，\textbf{原函数要换号}：
+{\small
+\[
+  \int\frac{\D x}{x\sqrt{x^2-1}}=-\arccos\frac1x+C\quad(x<-1),\\[4pt]
+  \int\frac{\sqrt{x^2-9}}x\,\D x=\sqrt{x^2-9}+3\arccos\frac3x+C\quad(x<-3).
+\]
+}
+这不是「多写一种写法」——脚本实测：$x=-2$ 处 $\arccos(1/x)$ 的导数恰为 $-f$；$x=-4.5$ 处作业给出的 $\sqrt{x^2-9}-3\arccos(3/x)$ 求导后\textbf{既不是 $f$ 也不是 $-f$}。作答案时先写定义域，再选符号。
+\end{warnbox}
+
+\begin{warnbox}[其它三个高频失分点]
+\begin{enumerate}
+  \item \textbf{漏 $+C$}。不定积分的答案是一族函数，没有 $+C$ 直接扣分。
+  \item \textbf{对数丢绝对值}。例 3 必须写 $\ln\left|\dfrac{\ee^x-1}{\ee^x+1}\right|$；当 $0<x$ 时虽可去绝对值，但先写绝对值更稳。
+  \item \textbf{分数次幂的实数域}。例 6 中 $(1-2x^3)^{1/3}$ 要在实数域内讨论，需 $1-2x^3>0$，即 $x<2^{-1/3}\approx0.7937$；例 7 在 $\sin x=\cos x$ 处被积函数无定义。
+\end{enumerate}
+\end{warnbox}
+
+\begin{notebox}[唯一的智能检验]
+每写完一道，\textbf{对答案求导}：
+\[
+  \frac{\D}{\D x}\left[-\frac19(5-3x)^3+C\right]=(5-3x)^2 \quad\checkmark
+\]
+求导回不去，就是补系数、回代或定义域出了错。本文 16 道公式＋4 道自测全部经过这一步（sympy 符号＋mpmath 数值，\texttt{\_verify\_integral\_handout.py} 39/39 PASS）。
+\end{notebox}
+
+\section{自测四题（先做，再看答案）}
+
+\begin{enumerate}
+  \item $\displaystyle\int x(1+x^2)^5\,\D x$
+  \item $\displaystyle\int\frac{\D x}{x\ln^2 x}\quad(x>1)$
+  \item $\displaystyle\int\frac{\D x}{x\sqrt{x^2-4}}\quad(x>2)$
+  \item $\displaystyle\int\frac{\ee^x}{1+\ee^{2x}}\,\D x$
+\end{enumerate}
+
+\vspace{6pt}
+\begin{notebox}[答案（做完再展开看）]
+(1) $\dfrac{(1+x^2)^6}{12}+C$｜(2) $-\dfrac1{\ln x}+C$｜(3) $\dfrac12\arccos\dfrac2x+C$｜(4) $\arctan\ee^x+C$。
+\end{notebox}
+
+\section{边界与下一步}
+
+\begin{notebox}[跟课推进，不超前]
+\begin{itemize}
+  \item \textbf{已整理}：作业 1–20；其中作业 20 的 12 小题全部进本讲义并复核。
+  \item \textbf{尚未开课}：不定积分的分部积分与有理函数、定积分、定积分应用、微分方程。按课内进度逐章补，不提前追期末全范围。
+  \item \textbf{待确认}：高数 I 期末确切范围（是否含反常积分、微分方程到哪一类）、期末真题来源、试卷结构。拿到后回填，\textbf{在此之前不标频次、不出模拟卷}。
+  \item \textbf{保温}：期中已掌握部分（极限定义证明 17/17、作图约 16/17、泰勒）用现有速查卡维持手感，不加码。
+\end{itemize}
+\end{notebox}
+
+\ver{xelatex 两遍；复核脚本 39/39 PASS；不含未开课内容；未提交 git。}
+\tagline{复习主线：当天讲什么当天消化；写完积分答案必须求导验回去。}
+
+\end{document}

@@ -1,0 +1,799 @@
+% !TeX program = xelatex
+% ============================================================
+%  C++ 程序设计思想与方法 · 期末复习讲义（速通版）
+%  模板：tlnote v1.0（用户选定 A 方案，2026-11-09 起）
+%  编译：xelatex 两遍（目录 / 书签 / 交叉引用才完整）
+%  日期：固定 2026-11-17；禁用 \date{\today}
+%
+%  证据边界（与 Exam/备考盘点与策略_2026-11-17.md 一致）：
+%  - 本讲义按教材 16 章主干组织，覆盖 CP-01..CP-16。
+%  - 章内「往届线索」来自 2024 春教材目录手划版，非本学期通知，一律标注【待确认】。
+%  - 双轨并进模式：课程未闭合 + 考期未公布，故不含模拟卷、难度对标、倒计时。
+%  - 不写「必考 / 保过」、不编题数与分值、不写掌握程度或正确率。
+% ============================================================
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{C++ 程序设计 · 期末复习讲义}
+\author{陶理}
+\noteheader{C++ 程序设计思想与方法 · 期末速通}
+\docdate{2026-11-17}
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+{\small\tableofcontents}
+
+% ======================= 使用说明 =======================
+\section{使用说明与证据边界}
+\label{sec:usage}
+
+\begin{keypoint}[这份讲义怎么读]
+按教材 16 章顺序，每章三块：\kw{核心考点}（概念骨架）、\kw{必会手写代码}（可直接默写）、\kw{易错点}（读程序题的坑）。
+全书最后有\kw{速查卡}，考前只翻那一节。代码框架用 verbatim 原样排版，关键行在正文解释。
+\end{keypoint}
+
+\subsection{证据等级}
+\qi{【事实】}{可复核}{教材目录（16 章）、本地笔记进度（Level 0--1）、往年卷 28 份清点结果、2024 春划重点图片。}
+\qi{【推断】}{基于材料}{各章「主干 / 弱化」判断来自往届手划，不是本学期官方大纲。}
+\qi{【待确认】}{需问老师}{本学期考纲、题型与分值、确切考期、课堂实际讲到第几章。}
+
+\begin{warnbox}[本讲义刻意不做的三件事]
+\begin{enumerate}
+\item 不写「必考 / 高频 / 保过」——没有本学期真题证据支撑这种断言。
+\item 不编题数、分值、占比——盘点阶段这些数字一个都没有，编了就是误导。
+\item 不写「你哪一章薄弱」——没有做题回执，掌握程度一律留白。
+\end{enumerate}
+\key{范围是线索，不是圣旨：往届划掉的章「可能不考」$\ne$「不考」，动手前先确认本学期大纲。}
+\end{warnbox}
+
+\subsection{待确认清单（问老师 / 同学 / 课程群）}
+\begin{center}
+\begin{tabular}{p{0.30\linewidth}p{0.62\linewidth}}
+\toprule
+事项 & 为什么需要 \\
+\midrule
+本学期考纲与题型 & 决定哪些章进复习重点、读程序与编程各占多少 \\
+确切考试日期 & 公布后才能排倒计时，现在排就是编造 \\
+课堂实际进度 & 没讲到的章不能算「不会」，只算「未学」 \\
+运算符重载 / STL 是否考 & 2024 春划重点把这两章标题划掉，需本学期确认 \\
+\midrule
+\end{tabular}
+\end{center}
+
+% ======================= 第 1 章 =======================
+\section{第 1 章 绪论：程序是怎么跑起来的}
+\label{sec:ch1}
+
+\begin{keypoint}[核心考点]
+C++ 源程序（\texttt{.cpp}）经 \kw{预处理 $\to$ 编译 $\to$ 汇编 $\to$ 链接} 生成可执行文件。
+四个阶段对应的典型错误：预处理（头文件找不到）、编译（语法 / 类型错）、链接（函数或变量未定义、重定义）、运行（逻辑 / 崩溃）。
+算法的五个特征：有穷性、确定性、输入、输出、可行性。
+结构化程序三种基本结构：顺序、分支、循环；面向对象三特性：\kw{封装、继承、多态}。
+\end{keypoint}
+
+\begin{notebox}[读程序题的第一步]
+先问「这段程序处在哪个阶段」——编译期错误的代码根本不会运行，读结果题不会给出编译不过的程序。
+\end{notebox}
+
+% ======================= 第 2 章 =======================
+\section{第 2 章 程序基本组成：类型与表达式}
+\label{sec:ch2}
+
+\begin{keypoint}[必记类型]
+\texttt{int}（通常 4 字节）、\texttt{char}（1）、\texttt{bool}（1）、\texttt{float}（4）、\texttt{double}（8）。
+\texttt{sizeof} 是编译期运算符，返回字节数；\texttt{sizeof(数组名)} 给出整个数组字节数（这是数组名不退化的唯一常见场合）。
+常量后缀：\texttt{3.14f} 为 float，\texttt{42L} 为 long，\texttt{'a'} 是字符（值 97），\texttt{"a"} 是字符串（含结尾 \texttt{$\backslash$0}）。
+\end{keypoint}
+
+\begin{keypoint}[运算符优先级（高频踩坑）]
+单目（\texttt{++ -- ! - * \&}）$>$ 算术（\texttt{* / \%} 先于 \texttt{+ -}）$>$ 关系（\texttt{< <= > >=}）$>$ 相等（\texttt{== !=}）$>$ 逻辑与 \texttt{\&\&} $>$ 逻辑或 \texttt{||} $>$ 赋值 $>$ 逗号。
+不确定就加括号——读程序题按优先级，不按你「看着顺眼」的顺序。
+\end{keypoint}
+
+\subsection{必会手写代码：表达式求值}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int a = 7, b = 2;
+    cout << a / b << '\n';          // 3   整数除法截断
+    cout << a % b << '\n';          // 1   % 只能用于整型
+    cout << a / double(b) << '\n';  // 3.5 先转 double 再除
+    int i = 5;
+    cout << i++ << " " << i << '\n'; // 5 6  先用后加
+    cout << ++i << " " << i << '\n'; // 7 7  先加后用
+    cout << (3 > 2 && 1/0) << '\n';  // 短路，不会真的除零
+    return 0;
+}
+\end{verbatim}
+
+\begin{warnbox}[易错点]
+\begin{itemize}
+\item \texttt{a/b} 两操作数都是整数时结果截断小数，不是四舍五入。
+\item \texttt{i++} 返回旧值，\texttt{++i} 返回新值；单独成句时两者等价。
+\item \texttt{\&\&} 和 \texttt{||} 有短路求值，右边可能被跳过——含副作用的表达式不要赌它执行。
+\item \texttt{==} 与 \texttt{=} 写混：读程序时看清是判断还是赋值。
+\end{itemize}
+\end{warnbox}
+
+% ======================= 第 3 章 =======================
+\section{第 3 章 分支程序设计}
+\label{sec:ch3}
+
+\begin{keypoint}[核心考点]
+\texttt{if(--else if--else)} 多分支自上而下匹配，第一个成立的分支执行后跳过其余。
+\texttt{switch(表达式)} 的表达式必须是\kw{整型或字符型}；每个 \texttt{case} 后通常要 \texttt{break}，否则贯穿（fall through）到下一个 case。
+条件运算符 \texttt{cond ? a : b} 是唯一的三目运算符，右结合。
+\end{keypoint}
+
+\subsection{必会手写代码：分段函数 + switch 贯穿}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    double x, y;  cin >> x;
+    if      (x < 0)  y = -x;
+    else if (x < 10) y = x * x;
+    else             y = x + 1;
+    cout << y << '\n';
+
+    int day;  cin >> day;
+    switch (day) {
+        case 1: cout << "Mon"; break;
+        case 2: cout << "Tue"; break;
+        default: cout << "Other";
+    }
+    return 0;
+}
+\end{verbatim}
+
+\begin{warnbox}[易错点]
+\texttt{case} 后面是\kw{常量表达式}，不能是变量或区间。
+漏写 \texttt{break} 会贯穿执行后续分支的输出——这是读程序题的经典陷阱。
+\texttt{if} 后只跟一条语句时省略花括号，缩进会骗人：\texttt{if (a) x++; y++;} 中 \texttt{y++} 不受条件控制。
+\end{warnbox}
+
+% ======================= 第 4 章 =======================
+\section{第 4 章 循环程序设计}
+\label{sec:ch4}
+
+\begin{keypoint}[三种循环]
+\texttt{for(初值; 条件; 更新)} 适合次数已知；\texttt{while(条件)} 先判断后执行；\texttt{do...while(条件)} 先执行一次再判断。
+\texttt{break} 跳出最近一层循环；\texttt{continue} 跳过本次循环剩余语句、进入下一次迭代。
+\kw{循环不变式}：每轮迭代前后都成立的性质，用来验证循环正确性（如累加时 \texttt{s} 始终等于前 \texttt{i-1} 项之和）。
+\end{keypoint}
+
+\subsection{必会手写代码：素数判定}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+bool isPrime(int n) {
+    if (n < 2) return false;
+    for (int k = 2; k * k <= n; ++k)   // 只需试到 sqrt(n)
+        if (n % k == 0) return false;
+    return true;
+}
+int main() {
+    for (int n = 2; n <= 30; ++n)
+        if (isPrime(n)) cout << n << " ";
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+
+\begin{warnbox}[易错点]
+\texttt{k * k <= n} 可能溢出（大 n 时）；更稳写 \texttt{k <= n / k}。
+\texttt{for} 循环里在循环体内改循环变量，容易死循环或漏项。
+浮点数和 \texttt{==} 比较做循环终止条件不可靠。
+\end{warnbox}
+
+% ======================= 第 5 章 =======================
+\section{第 5 章 数组}
+\label{sec:ch5}
+
+\begin{keypoint}[数组三定律]
+数组下标从 \texttt{0} 到 \texttt{n-1}；C++ \kw{不检查越界}，越界读写是未定义行为。
+数组名在多数表达式中\kw{退化为指向首元素的指针}；例外：\texttt{sizeof(数组名)}、\texttt{\&数组名}、字符串初始化字符数组。
+一维数组作函数参数时退化为指针，\texttt{int a[]} 等价于 \texttt{int* a}，函数内 \texttt{sizeof(a)} 得到的是指针大小。
+\end{keypoint}
+
+\subsection{必会手写代码：冒泡排序 + 二分查找}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+void bubbleSort(int a[], int n) {
+    for (int i = 0; i < n - 1; ++i)
+        for (int j = 0; j < n - 1 - i; ++j)
+            if (a[j] > a[j+1]) {
+                int t = a[j]; a[j] = a[j+1]; a[j+1] = t;
+            }
+}
+// 前提：a[0..n-1] 已升序
+int binarySearch(const int a[], int n, int key) {
+    int lo = 0, hi = n - 1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;   // 避免 lo+hi 溢出
+        if (a[mid] == key) return mid;
+        if (a[mid] < key)  lo = mid + 1;
+        else               hi = mid - 1;
+    }
+    return -1;   // 未找到
+}
+int main() {
+    int a[] = {5, 2, 8, 1, 9}, n = 5;
+    bubbleSort(a, n);                  // 1 2 5 8 9
+    cout << binarySearch(a, n, 5) << '\n'; // 下标 2
+    return 0;
+}
+\end{verbatim}
+
+\begin{methodbox}[二分查找的三个变体]
+\begin{subproblem} 找第一次出现：相等时记 \texttt{ans=mid}，继续 \texttt{hi=mid-1}。 \end{subproblem}
+\begin{subproblem} 找最后一次出现：相等时记 \texttt{ans=mid}，继续 \texttt{lo=mid+1}。 \end{subproblem}
+\begin{subproblem} 插入位置：返回 \texttt{lo}（第一个 $\ge$ key 的位置）。 \end{subproblem}
+\end{methodbox}
+
+\begin{warnbox}[易错点]
+字符数组 \texttt{char s[]="abc";} 长度是 4（含 \texttt{$\backslash$0}），\texttt{strlen(s)} 是 3。
+\texttt{while (lo <= hi)} 与 \texttt{while (lo < hi)} 边界不同，别记混。
+二维数组 \texttt{int a[3][4]} 按行存储，\texttt{a[i][j]} 地址是 \texttt{\&a[0][0] + i*4 + j}。
+\end{warnbox}
+
+% ======================= 第 6 章 =======================
+\section{第 6 章 函数}
+\label{sec:ch6}
+
+\begin{keypoint}[参数传递三选一]
+\kw{值传递}：形参是副本，函数内改动不影响实参。
+\kw{指针传递}：传地址，函数内通过 \texttt{*p} 改实参。
+\kw{引用传递}：形参是实参别名，语法最简、无拷贝；不希望被改就加 \texttt{const}（\texttt{const T\&}）。
+函数声明可以有默认参数，但\kw{默认参数只能在声明中给一次}，且必须从右往左连续。
+\end{keypoint}
+
+\subsection{必会手写代码：交换函数的三种写法}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+void swapByValue(int a, int b) {      // 失败：只改副本
+    int t = a; a = b; b = t;
+}
+void swapByPtr(int* a, int* b) {      // 成功：改地址内容
+    int t = *a; *a = *b; *b = t;
+}
+void swapByRef(int& a, int& b) {      // 成功：引用即别名
+    int t = a; a = b; b = t;
+}
+int main() {
+    int x = 1, y = 2;
+    swapByValue(x, y);  // x=1 y=2
+    swapByPtr(&x, &y);  // x=2 y=1
+    swapByRef(x, y);    // x=1 y=2
+    cout << x << " " << y << '\n';
+    return 0;
+}
+\end{verbatim}
+
+\begin{notebox}[递归（往届线索：6.10 被划掉，可能弱要求）]
+递归两要素：\kw{递归出口}（终止条件）+ \kw{递归式}（把问题缩小）。写阶乘、Fibonacci、汉诺塔时先写出口再写递推。
+【待确认】本学期是否要求递归编程。
+\end{notebox}
+
+\begin{warnbox}[易错点]
+返回局部变量的引用 / 指针：函数结束栈帧销毁，返回的是悬垂地址。
+数组作为形参丢失长度信息，必须额外传 \texttt{n}。
+重载函数靠\kw{参数类型与个数}区分，不能只靠返回值不同。
+\end{warnbox}
+
+% ======================= 第 7 章 =======================
+\section{第 7 章 间接访问：指针}
+\label{sec:ch7}
+
+\begin{keypoint}[核心考点]
+指针变量存的是\kw{地址}。\texttt{\&a} 取地址，\texttt{*p} 解引用（取 / 改所指对象）。
+指针运算：\texttt{p+1} 跳过「一个所指类型」的字节数，不是加 1 字节。
+指针与数组：\texttt{arr[i]} 等价于 \texttt{*(arr+i)}；\texttt{\&arr[i]} 等价于 \texttt{arr+i}。
+\kw{二级指针}：\texttt{int** pp = \&p;}，\texttt{**pp} 才是最终值（往届线索：要求到二级指针）。
+\end{keypoint}
+
+\subsection{必会手写代码：指针操作与动态内存}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int a = 10, b = 20;
+    int* p = &a;       // p 指向 a
+    *p = 30;           // a 变成 30
+    p = &b;            // p 改指向 b
+
+    int arr[5] = {1,2,3,4,5};
+    int* q = arr;      // q 指向 arr[0]
+    cout << *(q + 2) << '\n';   // 3，即 arr[2]
+
+    int** pp = &p;     // 二级指针
+    cout << **pp << '\n';       // 20
+
+    int* heap = new int(7);     // 堆上分配一个 int
+    int* buf  = new int[10]{};  // 分配数组并零初始化
+    delete heap;               // 单个对象
+    delete[] buf;              // 数组，[] 不能漏
+    return 0;
+}
+\end{verbatim}
+
+\begin{warnbox}[易错点]
+\texttt{new} 配 \texttt{delete}，\texttt{new[]} 配 \texttt{delete[]}；配错是未定义行为。
+\texttt{delete} 后指针不会自动变 \texttt{nullptr}，继续用就是悬垂指针（好习惯：delete 后置空）。
+\texttt{const int* p}（所指不可改）、\texttt{int* const p}（指针本身不可改）、\texttt{const int* const p}（都不可改）——读程序时看清 \texttt{const} 在 \texttt{*} 哪一侧。
+未初始化指针（野指针）解引用、越界访问，都是未定义行为。
+\end{warnbox}
+
+% ======================= 第 8 章 =======================
+\section{第 8 章 结构体与链表}
+\label{sec:ch8}
+
+\begin{keypoint}[结构体]
+\texttt{struct} 把不同类型的数据打包成一个整体；默认是 \texttt{public}（第 10 章的 \texttt{class} 默认是 \texttt{private}）。
+访问成员：对象用 \texttt{s.member}，指向对象的指针用 \texttt{p->member}（等价于 \texttt{(*p).member}）。
+结构体数组、结构体指针作参数是常见题型。
+\end{keypoint}
+
+\subsection{必会手写代码：单链表插入}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+void insertAfter(Node* pos, int d) {
+    if (pos == nullptr) return;
+    Node* s = new Node(d);
+    s->next = pos->next;       // 先连后
+    pos->next = s;             // 再连前
+}
+int main() {
+    Node head(0);              // 头结点
+    insertAfter(&head, 10);
+    insertAfter(head.next, 20);
+    for (Node* p = head.next; p; p = p->next)
+        cout << p->data << " ";   // 10 20
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+
+\begin{warnbox}[易错点]
+插入 / 删除结点时\kw{先接后面再断前面}，顺序反了会丢链。
+删除结点后要 \texttt{delete} 释放，否则内存泄漏。
+遍历条件写 \texttt{p != nullptr}（或简写 \texttt{p}），别写成 \texttt{p->next}，否则最后一个结点漏处理。
+\end{warnbox}
+
+% ======================= 第 9 章 =======================
+\section{第 9 章 模块化开发}
+\label{sec:ch9}
+
+\begin{keypoint}[核心考点]
+大型程序拆成多个源文件（\texttt{.cpp}）与头文件（\texttt{.h}）。
+头文件放\kw{声明}（函数原型、类定义、常量、类型），源文件放\kw{定义}（函数体、全局变量实体）。
+预处理指令：\texttt{\#include}（包含头文件）、\texttt{\#define}（宏）、\texttt{\#ifndef/\#define/\#endif}（防止头文件重复包含）。
+\texttt{extern} 声明「变量在别处定义」；\texttt{static} 修饰全局变量 / 函数时把它限制在本文件内。
+\end{keypoint}
+
+\begin{notebox}[编译 vs 链接报错怎么分]
+\texttt{undefined reference to ...} 是\kw{链接错}——声明了但没找到定义，或源文件没一起编译。
+\texttt{'xxx' was not declared} 是\kw{编译错}——没声明、没包含头文件或拼错名字。
+\end{notebox}
+
+% ======================= 第 10 章 =======================
+\section{第 10 章 创建新类型：类与对象}
+\label{sec:ch10}
+
+\begin{keypoint}[主干章节：类]
+类是「数据 + 操作」的封装。\kw{class 默认 private，struct 默认 public}。
+\texttt{public} 对外接口、\texttt{private} 内部实现、\texttt{protected} 供派生类访问。
+\texttt{this} 是指向当前对象的指针；\texttt{const} 成员函数承诺不改对象状态（\texttt{int get() const}）。
+\texttt{static} 成员属于类而非某个对象，所有对象共享，必须在类外初始化一次。
+\end{keypoint}
+
+\begin{keypoint}[构造与析构]
+构造函数：与类同名、无返回值、可重载，对象创建时自动调用。\kw{初始化列表}(\texttt{: a(1), b(2)}) 在进入函数体前初始化成员，\texttt{const} 成员和引用成员\kw{必须}用它。
+析构函数：\texttt{$\sim$ClassName()}，无参数无返回值，对象销毁时自动调用，用来释放资源。
+拷贝构造：\texttt{ClassName(const ClassName\& other)}；不写时编译器自动生成\kw{浅拷贝}——含指针成员时会造成两个对象指向同一块内存（双重释放 / 悬垂）。
+\end{keypoint}
+
+\subsection{必会手写代码：一个完整的类}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+class Counter {
+private:
+    int value_;
+    static int total_;          // 所有对象共享
+public:
+    Counter(int v = 0) : value_(v) { ++total_; }  // 初始化列表
+    Counter(const Counter& o) : value_(o.value_) { ++total_; }
+    ~Counter() { --total_; }
+    int get() const { return value_; }            // const 成员
+    void set(int v) { value_ = v; }
+    static int total() { return total_; }
+};
+int Counter::total_ = 0;         // 类外初始化，不能再加 static
+int main() {
+    Counter a(5), b(a);          // b 由拷贝构造生成
+    b.set(9);
+    cout << a.get() << " " << b.get() << '\n';  // 5 9
+    cout << Counter::total() << '\n';           // 2
+    return 0;
+}
+\end{verbatim}
+
+\begin{warnbox}[易错点]
+成员初始化顺序按\kw{声明顺序}，不是初始化列表里的书写顺序——写反了值是错的。
+析构函数即使不写，编译器也会生成一个空的；但含裸指针时必须自己写（Rule of Three：析构 / 拷贝构造 / 拷贝赋值三者通常一起定义）。
+\texttt{const} 对象只能调用 \texttt{const} 成员函数。
+\end{warnbox}
+
+% ======================= 第 11 章 =======================
+\section{第 11 章 运算符重载}
+\label{sec:ch11}
+
+\begin{notebox}[范围线索·待确认]
+2024 春划重点：本章标题被整行划掉，下标与函数调用运算符被划，批注「要求掌握概念，不予编程」。
+【推断】本学期可能只考\kw{概念与读程序}，不考手写重载编程。
+【待确认】以本学期大纲为准；本讲义按「概念 + 能读懂」组织，不设手写编程题。
+\end{notebox}
+
+\begin{keypoint}[概念骨架]
+重载就是给运算符赋予自定义类型的含义，本质是函数。\kw{不能重载}的运算符：\texttt{.}、\texttt{::}、\texttt{?:}、\texttt{sizeof}。
+重载后\kw{优先级、结合性、操作数个数不变}。
+\texttt{=}、\texttt{[]}、\texttt{()}、\texttt{->} 只能作为成员函数重载；流插入 \texttt{<<} / 提取 \texttt{>>} 通常作为友元函数重载。
+\texttt{++a}（前缀）返回引用 \texttt{T\&}，\texttt{a++}（后缀）返回值 \texttt{T}，靠一个哑元 \texttt{int} 区分。
+\end{keypoint}
+
+\subsection{读懂这段重载代码}
+\begin{verbatim}
+class Complex {
+private:
+    double re, im;
+public:
+    Complex(double r, double i) : re(r), im(i) {}
+    Complex operator+(const Complex& o) const {
+        return Complex(re + o.re, im + o.im);
+    }
+    friend ostream& operator<<(ostream& os, const Complex& c) {
+        return os << '(' << c.re << ',' << c.im << ')';
+    }
+};
+// 读程序：Complex a(1,2), b(3,4); cout << a + b;
+// 输出 (4,6)
+\end{verbatim}
+
+% ======================= 第 12 章 =======================
+\section{第 12 章 组合与继承、多态}
+\label{sec:ch12}
+
+\begin{keypoint}[组合 vs 继承]
+\kw{组合}：has-a，一个类的对象作为另一个类的成员（如 Car 有 Engine）。
+\kw{继承}：is-a，派生类复用并扩展基类（如 Dog 继承 Animal）。
+继承方式 \texttt{public / protected / private} 决定基类成员在派生类中的访问级别，最常用 \texttt{public}。
+构造顺序：\kw{先基类、再成员、后派生类}；析构顺序\kw{完全相反}。
+\end{keypoint}
+
+\begin{keypoint}[多态]
+虚函数：基类 \texttt{virtual} 成员函数，派生类可重写（override）。
+\kw{多态成立三条件}：① 继承关系 ② 虚函数重写 ③ \kw{基类指针或引用}指向派生类对象。
+纯虚函数 \texttt{virtual void f() = 0;} 含纯虚函数的类是\kw{抽象类}，不能实例化，用于定义接口。
+\kw{基类析构函数应声明为虚函数}，否则用基类指针删除派生类对象时派生部分不被析构（资源泄漏）。
+\end{keypoint}
+
+\subsection{必会手写代码：虚函数多态}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+class Shape {
+public:
+    virtual double area() const = 0;      // 纯虚函数
+    virtual ~Shape() {}                   // 虚析构
+};
+class Circle : public Shape {
+    double r;
+public:
+    explicit Circle(double r) : r(r) {}
+    double area() const override { return 3.14 * r * r; }
+};
+int main() {
+    Shape* p = new Circle(2.0);           // 基类指针指派生对象
+    cout << p->area() << '\n';            // 12.56，动态绑定
+    delete p;                             // 虚析构保证完整释放
+    return 0;
+}
+\end{verbatim}
+
+\begin{warnbox}[易错点]
+\texttt{using namespace std} 下的 \texttt{override} 建议显式写：签名写错时编译器会报错，不写则悄悄变成新函数、多态失效。
+通过\kw{对象}调用虚函数是静态绑定（看对象类型），只有指针 / 引用才动态绑定。
+构造函数\kw{不能}是虚函数；析构函数常是虚函数。
+\end{warnbox}
+
+% ======================= 第 13 章 =======================
+\section{第 13 章 泛型机制：模板}
+\label{sec:ch13}
+
+\begin{keypoint}[核心考点]
+模板把类型参数化，一份代码适配多种类型。分\kw{函数模板}与\kw{类模板}。
+函数模板：\texttt{template $<$typename T$>$ T max(T a, T b)}，编译器按实参\kw{推导} T。
+类模板：\texttt{template $<$class T, int N$>$ class Array}，使用时必须显式给类型 \texttt{Array$<$int, 10$>$ a;}。
+模板定义（含实现）通常\kw{放在头文件}——编译期实例化需要看到完整定义。
+\end{keypoint}
+
+\subsection{必会手写代码：函数模板与类模板}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+template <typename T>
+T maximum(const T& a, const T& b) {
+    return a > b ? a : b;
+}
+template <typename T, int N>
+class Array {
+    T data[N];
+public:
+    T& operator[](int i) { return data[i]; }
+    int size() const { return N; }
+};
+int main() {
+    cout << maximum(3, 7) << '\n';        // 7，T 推导为 int
+    cout << maximum(1.5, 0.5) << '\n';    // 1.5，T 为 double
+    Array<int, 5> a;
+    a[0] = 42;
+    cout << a[0] << " " << a.size() << '\n';
+    return 0;
+}
+\end{verbatim}
+
+\begin{warnbox}[易错点]
+模板参数 \texttt{N} 是编译期常量，不能运行时传变量。
+\texttt{typename} 与 \texttt{class} 在模板参数列表中等价。
+模板里的类型错误在\kw{实例化时}才报，错误信息长——先看第一行。
+\end{warnbox}
+
+% ======================= 第 14 章 =======================
+\section{第 14 章 输入与输出}
+\label{sec:ch14}
+
+\begin{notebox}[范围线索·待确认]
+2024 春划重点：14.3.2 格式化输入输出、14.5 基于字符串输入输出被划掉。
+【推断】本学期主要考\kw{基本流操作与文件读写}；【待确认】以本学期大纲为准。
+\end{notebox}
+
+\begin{keypoint}[核心考点]
+\texttt{iostream}：\texttt{cin $\gg$} 提取、\texttt{cout $\ll$} 插入、\texttt{cerr} 标准错误。
+流状态：\texttt{good()} / \texttt{eof()} / \texttt{fail()} / \texttt{bad()}；读到文件末尾后 \texttt{eof()} 为真。
+文件流：\texttt{ifstream}（读）、\texttt{ofstream}（写）、\texttt{fstream}（读写）；打开模式 \texttt{ios::in/out/app/binary}。
+\texttt{$\gg$} 默认跳过空白字符；读整行用 \texttt{getline(cin, s)}。
+\end{keypoint}
+
+\subsection{必会手写代码：文件读写}
+\begin{verbatim}
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+int main() {
+    ofstream out("data.txt");            // 写文件
+    out << 100 << " hello" << '\n';
+    out.close();
+
+    ifstream in("data.txt");             // 读文件
+    int n;  string s;
+    in >> n >> s;                        // n=100, s="hello"
+    cout << n << " " << s << '\n';
+    in.close();
+    return 0;
+}
+\end{verbatim}
+
+% ======================= 第 15 章 =======================
+\section{第 15 章 异常处理}
+\label{sec:ch15}
+
+\begin{keypoint}[核心考点]
+机制三件套：\texttt{throw}（抛异常）、\texttt{try}（监控代码块）、\texttt{catch}（捕获并处理）。
+匹配规则：按\kw{类型}匹配，找第一个匹配的 \texttt{catch}；\texttt{catch(...)} 捕获所有异常。
+异常抛出后，从 try 块开始逐层\kw{栈展开}，调用栈上已构造的局部对象会被析构（RAII 的价值）。
+标准异常：\texttt{std::exception} 为基类，\texttt{what()} 返回描述；派生如 \texttt{runtime\_error}、\texttt{out\_of\_range}。
+\end{keypoint}
+
+\subsection{必会手写代码：除零异常}
+\begin{verbatim}
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+double divide(double a, double b) {
+    if (b == 0) throw runtime_error("divide by zero");
+    return a / b;
+}
+int main() {
+    try {
+        cout << divide(10, 0) << '\n';
+    } catch (const runtime_error& e) {
+        cerr << "Error: " << e.what() << '\n';
+    } catch (...) {
+        cerr << "unknown error\n";
+    }
+    return 0;
+}
+\end{verbatim}
+
+\begin{warnbox}[易错点]
+\texttt{catch} 按书写顺序匹配，\texttt{catch(...)} 必须放最后，否则后面的catch永远不执行。
+捕获基类异常（如 \texttt{const exception\&}）可以接住派生类异常——用引用避免切片。
+异常未被捕获会调用 \texttt{terminate}，程序终止。
+\end{warnbox}
+
+% ======================= 第 16 章 =======================
+\section{第 16 章 容器和迭代器}
+\label{sec:ch16}
+
+\begin{notebox}[范围线索·待确认]
+2024 春划重点：本章标题被划掉。
+【推断】STL 容器迭代器可能不考或弱要求；【待确认】以本学期大纲为准。
+即便不考，\texttt{vector} / \texttt{string} 作为基础工具仍建议会用。
+\end{notebox}
+
+\begin{keypoint}[核心考点]
+顺序容器：\texttt{vector}（动态数组，随机访问快）、\texttt{list}（双向链表，插入删除快）、\texttt{deque}。
+关联容器：\texttt{set}（键即值、去重有序）、\texttt{map}（键值对，\texttt{m[k]} 访问）。
+迭代器：\texttt{begin()} / \texttt{end()}（\texttt{end()} 是尾后位置，不指向元素）；范围 for \texttt{for (auto x : v)}。
+常用算法：\texttt{sort}、\texttt{find}、\texttt{reverse}（需 \texttt{$<$algorithm$>$}）。
+\end{keypoint}
+
+\begin{verbatim}
+#include <iostream>
+#include <vector>
+#include <map>
+#include <algorithm>
+using namespace std;
+int main() {
+    vector<int> v{3, 1, 2};
+    sort(v.begin(), v.end());            // 1 2 3
+    for (int x : v) cout << x << " ";
+    cout << '\n';
+    map<string, int> score;
+    score["Alice"] = 90;
+    cout << score["Alice"] << '\n';      // 90
+    return 0;
+}
+\end{verbatim}
+
+% ======================= 速查卡 =======================
+\section{考前速查卡}
+\label{sec:cheatsheet}
+
+\begin{notebox}[用法]
+本卡只放判据与语法要点，不放例题、不标必考。考前 30 分钟通读一遍；具体章回看前文。
+\end{notebox}
+
+\subsection{语法判据速查（按教材章序 CP-01..CP-16）}
+\begin{center}
+\begin{tabular}{p{0.10\linewidth}p{0.24\linewidth}p{0.58\linewidth}}
+\toprule
+码 & 主题 & 一句话判据 \\
+\midrule
+CP-01 & 绪论 & 编译 $\ne$ 链接 $\ne$ 运行；算法五特征 \\
+CP-02 & 类型表达式 & 整数除法截断；\texttt{++i} 先加；\texttt{\&\&} 短路 \\
+CP-03 & 分支 & \texttt{switch} 整型/字符；漏 \texttt{break} 会贯穿 \\
+CP-04 & 循环 & \texttt{break} 出循环、\texttt{continue} 进下一轮 \\
+CP-05 & 数组 & 下标从 0；数组名退化；\texttt{sizeof(数组名)} 例外 \\
+CP-06 & 函数 & 值传副本 / 指针改地址 / 引用是别名 \\
+CP-07 & 指针 & \texttt{\&} 取址 \texttt{*} 解引用；二级指针 \texttt{**pp} \\
+CP-08 & 结构体 & \texttt{p->m} 等价 \texttt{(*p).m}；链表先连后 \\
+CP-09 & 模块化 & 头声明源定义；\texttt{undefined reference} 是链接错 \\
+CP-10 & 类 & class 默认 private；初始化列表；const/static 成员 \\
+CP-11 & 运算符重载 & 不改优先级；\texttt{= [] ()} 仅成员；前缀返回引用 \\
+CP-12 & 继承多态 & 三条件；虚析构；构造先基类析构反 \\
+CP-13 & 模板 & 编译期实例化；定义放头文件 \\
+CP-14 & 输入输出 & \texttt{$\gg$} 跳空白；\texttt{eof()} 判末尾 \\
+CP-15 & 异常 & 按类型匹配；\texttt{catch(...)} 放最后 \\
+CP-16 & 容器迭代器 & \texttt{end()} 是尾后；范围 for \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{读程序题四步法}
+\begin{enumerate}
+\item \kw{定类型}：先看变量声明与初值，尤其整数 / 浮点、const、引用。
+\item \kw{按顺序走}：逐句模拟，循环写出前两轮和中途值，别心算跳步。
+\item \kw{盯副作用}：\texttt{i++} / \texttt{++i}、\texttt{a=b} 的返回值、函数对引用 / 指针参数的修改。
+\item \kw{查动态绑定}：基类指针指派生对象 + 虚函数 $\Rightarrow$ 调派生版本；析构看是否 virtual。
+\end{enumerate}
+
+\subsection{隐私 / 越界 / 未定义行为清单}
+\begin{itemize}
+\item 数组越界、字符串缺 \texttt{$\backslash$0}、野指针 / 悬垂指针解引用 $\Rightarrow$ 未定义行为。
+\item \texttt{new[]} 配 \texttt{delete}（漏中括号）、浅拷贝双重释放 $\Rightarrow$ 崩在运行时。
+\item 返回局部变量的引用 / 地址 $\Rightarrow$ 函数返回后已失效。
+\end{itemize}
+
+% ======================= 往届真题证据 =======================
+\section{往届真题证据补充（2026-11-17 新增）}
+\label{sec:past-papers}
+
+\begin{notebox}[证据来源与效力]
+本节来自新解压资料包 `c++资料整合 (2).zip` 中的两份\kw{往届}卷面，均为【事实·文本可提取】，但\kw{不是本学期考纲或本学期试卷}。
+\begin{itemize}
+\item 工科平台期末考卷 A（2016--2017 学年第一学期，含答案）——文本层完整，题型分值可直接读出。
+\item 考试样卷（备注写明「仅涉及过程化设计部分内容，仅供理解考试题型」）——覆盖到函数 / 数组，不含类。
+\end{itemize}
+\key{本节只描述「这两份往届卷长什么样」，不推断本学期必考什么、不据此出模拟卷。}
+\end{notebox}
+
+\subsection{往届题型结构（两份卷对照）}
+\begin{center}
+\begin{tabular}{p{0.24\linewidth}p{0.34\linewidth}p{0.34\linewidth}}
+\toprule
+题型 & 工科平台卷 A（16--17-1） & 考试样卷（过程化部分） \\
+\midrule
+选择填空 & 每题 1 分，共 20 分 & 每题 1 分，共 10 分 \\
+读程序写结果 & 每题 5 分，共 30 分 & 程序理解每题 3 分，共 30 分 \\
+程序填空 & 每空 2 分，共 20 分 & 每空 2 分，共 24 分 \\
+编程题 & 共 30 分（递归 10 + 综合 20） & 共 20 分（5 + 5 + 10） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keypoint}[对复习的启示（描述往届，不承诺本学期）]
+两份卷题型高度一致：\kw{选择填空 + 读程序写结果 + 程序填空 + 编程题}。
+\begin{enumerate}
+\item \kw{读程序写结果占比高}（往届 30 分）——对应本讲义「读程序题四步法」与每章易错点，优先练。
+\item \kw{程序填空考细节}——初始化列表、指针操作、循环边界是高频填空位。
+\item \kw{编程题含递归}——往届卷 A 明确有 10 分递归编程；讲义第 6 章递归标了「可能弱要求」，此处矛盾：\kw{以本学期大纲为准}，保险起见递归要会写。
+\item 工科平台卷覆盖到\kw{类 / 构造 / 重载 / 文件}（文本命中），样卷只到过程化——两份卷范围不同，印证「卷类混杂、不能跨卷类套用」。
+\end{enumerate}
+\end{keypoint}
+
+\begin{notebox}[包内其余新增材料（已解压，未逐份核对）]
+教材 PDF（翁惠玉第 3 版慕课版）可作定义对照；吴鹏老师 educoder 实训参考答案（第 2--10 章）可作编程题对拍；2022 年 A/B 卷可作额外卷面样本。这些\kw{尚未建表 A / 未逐题统计}——需要时再启动索引轨。
+\end{notebox}
+
+% ======================= 收口 =======================
+\section{证据边界与收口}
+\label{sec:closing}
+
+\begin{warnbox}[不利结果（照实写，一条不省）]
+\begin{enumerate}
+\item 往年卷 28 份卷类混杂（第一/第二学期、A 卷、讲评版混排），年份断裂（缺 2013、2023）。
+\item 答案类 18 份多为扫描件 / 公式丢失，真正可直接核对的偏少；4 份 \texttt{.doc} 无法直接提取。
+\item 2007-2008-1、2012-2013-2、2020-2021-1 三份卷面未见配套答案。
+\item 2016-2017 两份 PDF 文本层字符数相同，疑为重复副本，建索引时只计一次。
+\item 考试范围手划来自 2024 春往届学生，非本学期官方去除大纲；划掉的章「可能不考」$\ne$「不考」。
+\item 本学期考纲、题型分值、确切考期、课堂进度均【待确认】，本讲义不据此排倒计时。
+\end{enumerate}
+\end{warnbox}
+
+\begin{ver}
+xelatex 两遍编译；覆盖教材 16 章主干；含手写代码 13 段、速查卡 1 节；不含模拟卷 / 难度对标 / 倒计时。
+\end{ver}
+
+\begin{notebox}[配套材料（2026-11-17 同目录，仿高数五层体系）]
+\texttt{真题考点索引\_往届5套.md}（规格层）$\to$ \texttt{薄弱点诊断\_2026-11-17.md} + \texttt{C++诊断卷}（诊断层）$\to$ 本讲义（知识层）$\to$ \texttt{题型专题卡\_2026-11-17.md}（训练层）$\to$ \texttt{执行卡\_2026-11-17.md}（调度层）。先做诊断卷填回执，再按实测顺序用专题卡。
+\end{notebox}
+
+\tagline{下一步：拿到本学期考纲后重算表 B、切单轨，才排倒计时与模拟卷；在那之前只做诊断与专题。}
+
+\end{document}

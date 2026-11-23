@@ -1,0 +1,124 @@
+\noindent\textbf{一、A / B 简单在哪（逐条核实）}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{2.2cm}p{6.2cm}p{6.0cm}@{}}
+\toprule
+\textbf{卷} & \textbf{实际情况} & \textbf{为什么偏轻} \\
+\midrule
+A（真题重组） & 18 题全部照搬 2008--2019 真题原貌，每题标注出处学年 & 选的是\textbf{老年份}。2023 年之后的新题型（泰勒大题、抽象压轴、分段可导求参）一道都没有 \\
+B（原创） & 结构对齐 100 分 / 18 题；第 18 题是「Lagrange 证 arctan 不等式」 & 压轴形态\textbf{已退场}：考点索引明写 2024-25 改成抽象函数方程 / 迭代连续性，没有中值定理；泰勒只用于求极限，未考 $f^{(n)}(0)$ \\
+共同缺口 & 选择填空偏常规，计算块少「前提漏 / 分左右 / 展错阶」的复合陷阱 & 真题近年分值在往导数块（16 $\to$ 20）与泰勒大题移，A/B 没跟上 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent{\footnotesize 依据：《真题考点索引 2008--2025》§1 骨架、§3 高频且在升值、§4 在降权但要保底、§5 第 11 题三种形式轮换。}
+
+\noindent\textbf{二、近年「正常难度」的四条硬指标}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{4.4cm}p{2.0cm}p{2.0cm}p{2.0cm}p{4.0cm}@{}}
+\toprule
+\textbf{近年题型} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{本卡补题} \\
+\midrule
+泰勒大题：展开 + 求 $f^{(n)}(0)$（2023-24 起稳定 8 分） & 无 & 无 & 仅填空考高阶导 & \textbf{D1} \\
+极坐标切线 / 分左右极限（近 3 年连出） & 有（老年份） & 有（基础） & 无 & \textbf{D2} \\
+分段可导求参数、条件书写（导数块升到 20 分） & 无 & 无 & 无 & \textbf{D3} \\
+抽象函数方程 / 迭代连续性压轴（2024-25 改题型） & 无 & 无（旧中值定理） & \textbf{有（第 18 题）} & \textbf{D4} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keypoint}[结论：今晚换卷，不加卷]
+\textbf{段 1 的 120 min 仍只做一套整卷}，把《模拟卷 B》换成 \texttt{模拟卷C.pdf}（2 页 / 18 题 / 100 分，答案册 4 页含建议给分点、错因回炉与建议用时，93 项 sympy 复核）。C 卷按 2008--2025 十七套骨架编排，第 18 题就是抽象函数方程 + 介值定理。\textbf{题量仍 24，时段不变，23:00 停笔不变}。
+\par\vspace{3pt}
+本卡四题是\textbf{可选加难}：想让 C 卷完全达到近年上限，用 D1--D4 分别替换 C 卷第 6 / 8 / 14 / 18 题；\textbf{不做也不影响今晚主线}。四题全部经 sympy 复核（42 项 PASS / 0 FAIL）。
+\end{keypoint}
+
+\begin{warnbox}[分数解读要跟着换]
+C 卷压轴从真题的 8 分\textbf{加强为 10 分}，且题型比 A/B 更新；《水平自检卡》§4 的三档阈值是按 B 卷（中偏难）标定的。在 C 卷上判读时，把「$\ge 80$ / 60」两条线各\textbf{下移约 10 分}，或直接按失分四类归类判读（更可靠）。低分不是能力判决，是这套卷本来更难。
+\end{warnbox}
+
+\newpage
+\noindent\textbf{三、四道近年新题型（先做，答案在下页）}
+
+\begin{keypoint}[D1 · 泰勒大题（8 分，对标 2023-24 第 15 题）]
+设 $f(x)=\sqrt{1+x}\,\ln(1+x)$。\\
+(1) 写出 $f(x)$ 的麦克劳林展开到 $x^{5}$；\\
+(2) 由此求 $f^{(5)}(0)$。
+\par\vspace{4pt}{\footnotesize\color{gray} 提示：两个母函数分别展开后\textbf{逐项卷积}；只写 $x^3$ 会漏掉 $x^5$ 的交叉项。$f^{(n)}(0)=n!\,[x^n]$。}
+\end{keypoint}
+
+\vspace{4pt}
+\noindent{\footnotesize 作答：\blank[13.6cm]}
+\par\vspace{4pt}\noindent{\footnotesize\blank[14.4cm]}
+\par\vspace{4pt}\noindent{\footnotesize\blank[14.4cm]}
+
+\vspace{8pt}
+\begin{keypoint}[D2 · 极坐标切线（3 分，近 3 年连出）]
+曲线 $\rho=2+\sin 2\theta$，求 $\theta=\dfrac{\pi}{4}$ 对应点处的切线斜率。
+\par\vspace{4pt}{\footnotesize\color{gray} 提示：$k=\dfrac{\rho'\sin\theta+\rho\cos\theta}{\rho'\cos\theta-\rho\sin\theta}$，先确认分母非零。}
+\end{keypoint}
+
+\vspace{4pt}
+\noindent{\footnotesize 作答：\blank[13.6cm]}
+\par\vspace{4pt}\noindent{\footnotesize\blank[14.4cm]}
+
+\vspace{8pt}
+\begin{keypoint}[D3 · 分段可导求参数（8 分，导数块升到 20 分）]
+设 $f(x)=\begin{cases}x^{\alpha}\sin\dfrac1x, & x>0,\\[3pt] ax+b, & x\le 0,\end{cases}$ 其中 $\alpha>0$。\\
+(1) 求 $\alpha,a,b$ 应满足的条件，使 $f'(0)$ 存在；\\
+(2) 进一步使 $f'$ 在 $x=0$ 连续，$\alpha$ 还需满足什么？
+\par\vspace{4pt}{\footnotesize\color{gray} 提示：连续性、右导数差商、$f'(x)$ 在 $0^+$ 的极限是\textbf{三个不同条件}，别合并成一个。}
+\end{keypoint}
+
+\vspace{4pt}
+\noindent{\footnotesize 作答：\blank[13.6cm]}
+\par\vspace{4pt}\noindent{\footnotesize\blank[14.4cm]}
+
+\vspace{8pt}
+\begin{keypoint}[D4 · 迭代连续性压轴（8 分，对标 2024-25 新压轴）]
+设 $f$ 在 $[0,1]$ 上连续，$f([0,1])\subseteq[0,1]$，$f(0)=0$，且对 $x\in(0,1)$ 有 $0\le f(x)<x$。取 $x_{1}\in(0,1)$，令 $x_{n+1}=f(x_{n})$。\\
+(1) 证明 $\{x_{n}\}$ 收敛并求 $\lim\limits_{n\to\infty}x_{n}$；\\
+(2) 若把条件减弱为 $f(x)\le x$，结论是否仍成立？成立则证明，不成立则给出反例。
+\par\vspace{4pt}{\footnotesize\color{gray} 提示：单调有界 $\to$ 设极限 $A$ $\to$ \textbf{用连续性}得 $A=f(A)$ $\to$ 由 $f(x)<x$ 定出 $A$。第 (2) 问只需一个具体 $f$。}
+\end{keypoint}
+
+\vspace{4pt}
+\noindent{\footnotesize 作答：\blank[13.6cm]}
+\par\vspace{4pt}\noindent{\footnotesize\blank[14.4cm]}
+\par\vspace{4pt}\noindent{\footnotesize\blank[14.4cm]}
+
+\newpage
+\noindent\textbf{四、参考答案（做完再折开）}
+
+\noindent{\footnotesize 全部数值与符号结论由 \texttt{Source/\_verify\_paper\_calibration.py} 用 sympy 独立复核（\textbf{42 项 PASS / 0 FAIL}）。}
+
+\begin{keypoint}[D1]
+$\sqrt{1+x}=1+\frac x2-\frac{x^{2}}{8}+\frac{x^{3}}{16}-\frac{5x^{4}}{128}+\frac{7x^{5}}{256}+\cdots$，
+$\ln(1+x)=x-\frac{x^{2}}2+\frac{x^{3}}3-\frac{x^{4}}4+\frac{x^{5}}5+\cdots$。\\
+卷积得
+$f(x)=x+0\cdot x^{2}-\frac{x^{3}}{24}+\frac{x^{4}}{24}-\frac{71x^{5}}{1920}+\cdots$。\\
+故 $f^{(5)}(0)=5!\cdot\left(-\frac{71}{1920}\right)=-\frac{71}{16}$。
+\par\vspace{3pt}{\footnotesize 建议给分点：两个母函数各 2 分、卷积到 $x^5$ 得 3 分、$f^{(5)}(0)=n![x^n]$ 得 1 分。常见错：只乘到 $x^3$，或漏乘 $n!$。}
+\end{keypoint}
+
+\begin{keypoint}[D2]
+$\theta=\frac\pi4$ 时 $\rho=3$、$\rho'=2\cos2\theta=0$；分子 $=\rho\cos\theta=\frac{3\sqrt2}{2}$，分母 $=-\rho\sin\theta=-\frac{3\sqrt2}{2}\ne0$，故 $k=-1$。
+\par\vspace{3pt}{\footnotesize 用直角坐标参数式独立验算：$\D y/\D\theta$ 除以 $\D x/\D\theta$ 代入 $\theta=\frac\pi4$ 同样得 $-1$。常见错：把 $\rho'=0$ 误判成「切线不存在」，或漏掉分母里的 $-\rho\sin\theta$。}
+\end{keypoint}
+
+\begin{keypoint}[D3]
+(1) 连续：$x^{\alpha}\sin\frac1x\to0$ 需 $\alpha>0$，且 $f(0)=b=0$；右导数差商 $x^{\alpha-1}\sin\frac1x\to0$ 需 $\alpha>1$，左导数 $=a$ 故 $a=0$。即 \textbf{$\alpha>1,\ a=b=0$}，此时 $f'(0)=0$。\\
+(2) $f'(x)=\alpha x^{\alpha-1}\sin\frac1x-x^{\alpha-2}\cos\frac1x$；要 $f'(x)\to0=f'(0)$ 需 $\alpha>2$。即 \textbf{$\alpha>2,\ a=b=0$}。
+\par\vspace{3pt}{\footnotesize sympy 实测：$\alpha=1$ 时差商为 $\mathrm{AccumBounds}(-1,1)$ 不收敛；$\alpha=\frac32$ 起差商为 0；$\alpha=2$ 时 $f'(0^+)$ 振荡不收敛、$\alpha=3$ 时趋于 0。常见错：把「可导」与「导函数连续」当成同一个 $\alpha$ 条件。}
+\end{keypoint}
+
+\begin{keypoint}[D4]
+(1) 由 $0\le f(x)<x$ 得 $0\le x_{n+1}<x_{n}$，单调递减有下界 $\Rightarrow$ 收敛，设 $\lim x_{n}=A\ge0$。$f$ 连续 $\Rightarrow A=f(A)$；若 $A>0$ 则与 $f(A)<A$ 矛盾，故 \textbf{$A=0$}。\\
+(2) \textbf{不成立}。取 $f(x)=x$（满足连续、映 $[0,1]$ 入自身、$f(0)=0$、$f(x)\le x$），则 $x_{n}\equiv x_{1}$，$\lim x_{n}=x_{1}\ne0$。
+\par\vspace{3pt}{\footnotesize 数值旁证：$f(x)=\frac{x}{1+x}$ 时 $\frac1{x_{n+1}}=\frac1{x_n}+1$，故 $x_{n}=\frac1{n+1}\to0$（脚本迭代 200 次得 $x_{201}=\frac1{202}$，与闭式一致）。常见错：不用连续性就写 $A=f(A)$，或漏证 $A$ 落在 $(0,1)$ 内。}
+\end{keypoint}
+
+\vspace{6pt}
+\noindent{\footnotesize\color{gray} 本卡零新增时段、不改动任何既有讲义 / 合订本 / 阅读包绝对页码；四题与库内既有 301 题不重复，仅作难度校准用，不排进今晚必做。}

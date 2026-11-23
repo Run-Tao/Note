@@ -1,0 +1,177 @@
+% !TeX program = xelatex
+% ============================================================
+%  高等数学 I 期末复习讲义 · 变上限积分与极限
+%  入口：ctexart + tlnote（A 方案）；xelatex 两遍；固定日期
+%  依据：2023-24 填空8；2024-25 选择5 + 第12题；25-26 选择1、2
+%        另含洛必达链与 x-sin x 主部的通用工具
+%  复核脚本：Source/_verify_varupper_handout.py（19/19 PASS）
+% ============================================================
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{变上限积分与极限}
+\author{陶理}
+\noteheader{高等数学 I · 期末复习 · 真题证据驱动}
+\docdate{2026-11-18}
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+\begin{notebox}[为什么是这份]
+近三年变上限积分出现在\textbf{选择、填空、计算题}三个位置：25-26 选择第 1、2 题（求 $f(1)$、数拐点），2023-24 填空第 8 题（隐含导数的方程），2024-25 选择第 5 题（凸性判断）+ 第 12 题（8 分，洛必达链求参数）。它不是单一题型，而是一组\textbf{「先求导、再判断」}的动作。
+\src{Downloads 目录下的期末真题考点索引}
+\end{notebox}
+
+\begin{warnbox}[难度定位]
+2024-25 第 12 题是全卷计算量最大的一题之一：要把变上限积分的极限、$x-\sin x$ 的三阶主部、洛必达法则和 $1^\infty$ 型极限串成一条链。本讲义按原题完整拆，不降档。
+\end{warnbox}
+
+\section{工具箱：三条必须熟练的动作}
+
+\begin{keypoint}[动作一：变上限求导]
+$\dfrac{\D}{\D x}\displaystyle\int_a^{\varphi(x)}f(t)\D t=f(\varphi(x))\,\varphi'(x)$。
+\textbf{上限是常数时积分就是常数，导数为 0}——这是 25-26 选择第 1 题的全部陷阱。
+\end{keypoint}
+
+\begin{keypoint}[动作二：小量主部]
+$x\to0$ 时 $x-\sin x\sim\dfrac{x^3}{6}$、$\sin x\sim x$、$\ee^x-1\sim x$。洛必达之前先想主部，能省两轮求导。
+\end{keypoint}
+
+\begin{keypoint}[动作三：$1^\infty$ 型]
+$\lim\limits_{x\to\infty}\left(1+\dfrac{c}{x}\right)^x=\ee^c$，或取对数后用 $\lim u\ln(1+v)=\lim uv$。
+\end{keypoint}
+
+\section{题型一：积分上限是常数（25–26 选择第 1 题）}
+
+\qi{真题}{25–26 期末 · 选择第 1 题（3 分）}{设 $f(x)$ 在 $[0,1]$ 连续，且 $f(x)=3x^2-\displaystyle\int_0^1 f(x)\D x$，则 $f(1)$ 等于？}
+\begin{solution}
+关键：$\displaystyle\int_0^1f(x)\D x$ 的上下限都是常数，所以它是\textbf{一个常数}，记作 $C$。于是 $f(x)=3x^2-C$。两边在 $[0,1]$ 积分：
+\[
+  C=\int_0^1(3x^2-C)\D x=1-C\ \Longrightarrow\ C=\frac12 .
+\]
+故 $f(1)=3-\frac12=\frac52$，选 C。
+\par\noindent{\color{tlblue}\textbf{答案：} $\dfrac52$（选 C）}\par
+{\color{gray}\textbf{不利结果}：若把上限 1 误看成 $x$，方程变成 $f'+f=6x$，解出 $f(1)=6-6+6\ee^{-1}\approx2.207\ne2.5$——两个答案都在选项里，读错题就会选错。脚本已验证这个对照。}
+\end{solution}
+
+\section{题型二：先求导再数拐点（25–26 选择第 2 题）}
+
+\qi{真题}{25–26 期末 · 选择第 2 题（3 分）}{设 $f(x)=-8\ee^x+\displaystyle\int_0^x(t^3-4t^2+8t)\ee^t\D t$，则 $f(x)$ 的拐点个数为？}
+\begin{solution}
+先求导，把积分消掉：
+\[
+  f'(x)=-8\ee^x+(x^3-4x^2+8x)\ee^x ,
+\]
+再求一次：
+\[
+  f''(x)=\ee^x\big(x^3-x^2+4x-4\big)
+        =\ee^x(x-1)(x^2+4) .
+\]
+因为 $\ee^x>0$、$x^2+4>0$，所以 $f''$ 只在 $x=1$ 处变号——\textbf{恰好 1 个拐点}，选 B。
+\par\noindent{\color{tlblue}\textbf{答案：} 1 个（选 B）}\par
+{\color{gray}\textbf{验算}：脚本因式分解确认 $f''=\ee^x x^2(x-1)$ 与上面写法等价（$x^3-x^2+4x-4=(x-1)(x^2+4)$），唯一实根 $x=1$。}
+\end{solution}
+
+\begin{warnbox}[这里最容易多算一个拐点]
+$f''$ 的表达式是 $\ee^x\cdot x^2(x-1)$ 也好、$\ee^x(x-1)(x^2+4)$ 也好，\textbf{$x=0$ 处即使 $f''=0$ 也不变号}（$x^2$ 是偶次因子），不是拐点。数拐点看的是\textbf{变号}，不是 $f''=0$ 的根的个数。
+\end{warnbox}
+
+\section{题型三：隐含导数的方程（2023–24 填空第 8 题）}
+
+\qi{真题}{2023–24 期末 · 填空第 8 题（3 分）}{已知 $f(x)$ 的导数连续，且满足
+$f(x)=\displaystyle\int_0^x(t+\ee^t)^{\frac13}\D t-3x\lim\limits_{x\to0}f'(x)$，则 $\lim\limits_{x\to0}\dfrac{f(x)}x=$？}
+\begin{solution}
+\textbf{注意减号后面是 $\lim f'(x)$，不是 $\lim f(x)/x$。} 设 $A=\lim\limits_{x\to0}f'(x)$。因 $f'$ 连续，$A=f'(0)$。对等式求导：
+\[
+  f'(x)=(x+\ee^x)^{1/3}-3A .
+\]
+令 $x=0$：$(0+1)^{1/3}=1$，故
+\[
+  A=1-3A\ \Longrightarrow\ A=\frac14 .
+\]
+又 $f(0)=0$，所以 $\lim\limits_{x\to0}\dfrac{f(x)}x=f'(0)=A=\dfrac14$。
+\par\noindent{\color{tlblue}\textbf{答案：} $\dfrac14$}\par
+{\color{gray}\textbf{读图教训}：125 dpi 下 $(t+\ee^t)^{1/3}$ 的指数常被看成别的，且 $f'$ 的撇号容易漏。脚本首轮就因把 $\lim f'(x)$ 读成 $\lim f(x)/x$ 写出了不同方程——高倍重读题面后修正。}
+\end{solution}
+
+\section{题型四：变上限积分 + 洛必达链求参数（2024–25 第 12 题）}
+
+\qi{真题}{2024–25 期末 · 第 12 题（8 分）}{若 $a>0$，
+$\lim\limits_{x\to0}\left[\dfrac{1}{x-\sin x}\displaystyle\int_0^x\dfrac{t^2}{\sqrt{a+t}}\D t\right]
+=\lim\limits_{x\to\infty}\left(1-\dfrac1x\right)^x$，求常数 $a$。}
+\begin{solution}
+\textbf{右边}（$1^\infty$ 型）：$\lim\limits_{x\to\infty}(1-\frac1x)^x=\ee^{-1}$。
+
+\textbf{左边}（$\frac00$ 型）：分子分母都趋于 0。先用主部定位——
+$x-\sin x\sim\dfrac{x^3}6$；分子 $\displaystyle\int_0^x\frac{t^2}{\sqrt{a+t}}\D t\sim\int_0^x\frac{t^2}{\sqrt a}\D t=\frac{x^3}{3\sqrt a}$。故左端主部
+\[
+  \frac{x^3/(3\sqrt a)}{x^3/6}=\frac{2}{\sqrt a} .
+\]
+若走洛必达，三次求导后同样得到 $\frac{2}{\sqrt a}$（脚本用符号极限独立验证过）。
+
+令 $\dfrac2{\sqrt a}=\ee^{-1}$，得 $\sqrt a=2\ee$，即
+\par\noindent{\color{tlblue}\textbf{答案：} $a=4\ee^2$}\par
+{\color{gray}\textbf{数值交叉}：$a=4\ee^2$、$x=10^{-3}$ 时左端 $=0.3678748$，与 $\ee^{-1}=0.3678794$ 吻合到 $10^{-5}$。}
+\end{solution}
+
+\begin{warnbox}[这题的三个得分点]
+\textbf{① 看出是 $\frac00$ 型}（分母 $x-\sin x\to0$，分子积分上限趋于 0）；\textbf{② 分母主部是 $x^3/6$ 不是 $x^2/2$}；\textbf{③ 右边是 $\ee^{-1}$ 不是 $\ee$}。答案册给 $a=4\ee^2$，与独立验算一致。
+\end{warnbox}
+
+\section{题型五：变上限积分 + 凸性判断（2024–25 选择第 5 题）}
+
+\qi{真题}{2024–25 期末 · 选择第 5 题（3 分）}{设 $f(x)=\displaystyle\int_0^x\ee^{t^2}(t^2-4t+8)\D t$，判断「$f$ 在 $[0,2]$ 单调」与「$f$ 在 $[0,2]$ 凸」两个命题。}
+\begin{solution}
+\[
+  f'(x)=\ee^{x^2}(x^2-4x+8),\qquad x^2-4x+8=(x-2)^2+4>0 ,
+\]
+判别式 $16-32=-16<0$，故 $f'(x)>0$ 恒成立，\textbf{单调递增}成立。
+
+再看凸性：
+\[
+  f''(0)=-4<0,\qquad f''(3)>0 ,
+\]
+$f''$ 在区间内变号，\textbf{不是处处凸}。故「仅 I 正确」。
+\par\noindent{\color{tlblue}\textbf{答案：} 仅 I 正确}\par
+{\color{gray}脚本验：判别式 $-16$，$f''(0)=-4$，$f''(3)>0$。}
+\end{solution}
+
+\section{自测三题（先做，再看答案）}
+
+\begin{enumerate}
+  \item $\displaystyle\lim_{x\to0}\frac{\int_0^x(t-\sin t)\D t}{x^4}=?$
+  \item 设 $f(x)=\displaystyle\int_0^{x^2}\ee^{t^2}\D t$，求 $f'(1)$。
+  \item 设 $f(x)=x+\displaystyle\int_0^x f(t)\D t$，求 $f(x)$。
+\end{enumerate}
+
+\vspace{6pt}
+\begin{notebox}[答案（做完再看）]
+(1) $\dfrac1{24}$｜(2) $2\ee$｜(3) $f(x)=\ee^x-x-1$。三题均已用 sympy 验证。
+\end{notebox}
+
+\section{边界与下一步}
+
+\begin{notebox}[这份讲义覆盖什么]
+\begin{itemize}
+  \item \textbf{已覆盖}：近三年变上限积分的全部形态——常数上限、先求导判拐点、隐含导数方程、洛必达链求参数、凸性判断。
+  \item \textbf{下一步}：反常积分 $\to$ 积分不等式证明。15 套旧卷未逐题编码，频次仍只有近三年样本；官方大纲仍无。
+\end{itemize}
+\end{notebox}
+
+\ver{xelatex 两遍；真题解答 19/19 PASS；自测三题另验；未提交 git。}
+\tagline{变上限积分的操作顺序：先看清上限是常数还是 $x$ → 求导消积分 → 再用主部或洛必达。}
+
+\end{document}

@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+\title{高数 I（A 类）期中 · 模拟卷 E（真题对标 · 加难）}
+\author{陶理}
+\noteheader{模拟卷 E · 2024--25 骨架 / 难度高于 D 卷}
+\docdate{2026-11-11}
+
+\fancyfoot[C]{\small\color{gray}模拟 E 卷\quad 第 \thepage{} 页}
+
+\begin{document}
+
+% ============================ 卷头 ============================
+\begin{center}
+{\LARGE\bfseries 上海交通大学试卷（期中卷）}\\[5pt]
+{\large 模拟 E 卷 \quad（2026 至 2027 学年\quad 第一学期）}
+\end{center}
+
+\vspace{2pt}
+\begin{center}\small
+\begin{tabular}{@{}p{2.0cm}p{4.3cm}@{\hspace{0.8cm}}p{1.6cm}p{3.6cm}@{}}
+班级号 & \blank[4.0cm] & 学号 & \blank[3.4cm] \\[10pt]
+课程名称 & 《高等数学》A 类 & 姓名 & \blank[3.4cm] \\
+\end{tabular}
+\end{center}
+
+\vspace{2pt}
+\begin{center}\small
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 \\
+\hline
+得分 & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} \\
+\hline
+评阅人 & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} & \hspace{1.35cm} \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{3pt}
+\noindent{\footnotesize\color{gray}
+\textbf{闭卷，120 分钟，满分 100 分。}本卷按 2024--25 真题骨架编排
+（单选 $5\times3$ ＋ 填空 $5\times3$ ＋ 极限证明 8 ＋ 极限计算 16 ＋ 导数计算 20 ＋ 函数性态 18 ＋ 证明 8 ＝ 100 分 / 18 题）。
+\textbf{相对 D 卷的四处加难}：① 作图题不附 $y',y''$（两套真题均附提示）；② 压轴改为抽象函数方程与迭代（2024--25 新题型）；③ 参数方程内嵌隐函数；④ 数列极限须先提主阶再控误差。
+\textbf{18 题全部原创}，不含真题原题。}
+
+\vspace{6pt}
+
+% ============================ 一、单选 ============================
+\noindent{\bfseries 一、单项选择题（每小题 3 分，共 15 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,itemsep=9pt]
+
+\item 设 $f(x)=\dfrac{x^2-1}{|x-1|}\arctan\dfrac1x$，则 $f(x)$ 的间断点情况是\hfill（\qquad）
+
+\vspace{1pt}
+\begin{tabular}{@{}p{7.7cm}@{\hspace{0.35cm}}p{7.3cm}@{}}
+(A) 仅 1 个，且为第一类； & (B) 2 个，都是第一类； \\
+(C) 1 个第一类、1 个第二类； & (D) 2 个，都是第二类。 \\
+\end{tabular}
+
+\item 设 $f(0)=0$，$f'(0)=\dfrac12$，则 $\lim\limits_{h\to0}\dfrac{f(\sin 2h)-f(\ln(1-h))}{h}=$\hfill（\qquad）
+
+\vspace{1pt}
+\begin{tabular}{@{}p{7.5cm}@{\hspace{0.35cm}}p{7.5cm}@{}}
+(A) $1$； & (B) $\dfrac32$；\\[8pt]
+(C) $2$； & (D) 不存在。\\
+\end{tabular}
+
+\item 曲线 $y=\dfrac{x^2\arctan x}{x-1}$ 的渐近线共有\hfill（\qquad）
+
+\vspace{1pt}
+\begin{tabular}{@{}p{7.3cm}@{\hspace{0.35cm}}p{7.7cm}@{}}
+(A) 1 条； & (B) 2 条；\\[8pt]
+(C) 3 条； & (D) 4 条。\\
+\end{tabular}
+
+\item 设 $f(x)$ 在 $[0,1]$ 上连续，且 $f(0)=f(1)$。下列结论中\textbf{一定成立}的是\hfill（\qquad）
+
+\vspace{1pt}
+\begin{tabular}{@{}p{7.7cm}@{\hspace{0.35cm}}p{7.3cm}@{}}
+(A) 存在 $\xi\in\left[0,\dfrac12\right]$ 使 $f\left(\xi+\dfrac12\right)=f(\xi)$； & (B) $f$ 在 $(0,1)$ 内必有极值； \\[8pt]
+(C) 存在 $\xi\in(0,1)$ 使 $f'(\xi)=0$； & (D) $f$ 必为常数。 \\
+\end{tabular}
+
+\item 设 $f$ 在 $\mathbf{R}$ 上连续，$0<a<1$，$f(ax)=af(x)$，且 $f'(0)$ 存在。则\hfill（\qquad）
+
+\vspace{1pt}
+\begin{tabular}{@{}p{7.7cm}@{\hspace{0.35cm}}p{7.3cm}@{}}
+(A) $f(x)\equiv0$； & (B) $f(x)=cx$（$c$ 为常数）； \\
+(C) $f(x)=c|x|$； & (D) 由所给条件不能确定。 \\
+\end{tabular}
+
+\end{enumerate}
+
+\newpage
+
+% ============================ 二、填空 ============================
+\noindent{\bfseries 二、填空题（每小题 3 分，共 15 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,itemsep=15pt,start=6]
+
+\item $\lim\limits_{x\to-\infty}\left(\sqrt[3]{x^3-3x^2+1}-x\right)=$\blank[4.5cm]。
+
+\item 由 $x^y=y^x$（$x,y>0$，$x\ne y$）确定 $y=y(x)$，则 $\D y\big|_{(2,4)}=$\blank[4.4cm]。
+
+\item 曲线 $r=\theta^2$ 在 $\theta=\dfrac{\pi}{2}$ 处的切线方程为\blank[5.5cm]。
+
+\item 设 $y=x^2\sin x$，则 $y^{(21)}(0)=$\blank[4.5cm]。
+
+\item 若方程 $\ln x=ax$ 恰有两个不同的实根，则常数 $a$ 的取值范围是\blank[4.5cm]。
+
+\end{enumerate}
+
+\vspace{10pt}
+
+% ============================ 三、极限证明 ============================
+\noindent{\bfseries 三、极限证明题（本题 8 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,start=11]
+\item 用极限定义（$M$ 型）证明：$\lim\limits_{x\to1}\dfrac{x+1}{(x-1)^2}=+\infty$。
+\end{enumerate}
+
+\vfill
+
+\newpage
+
+% ============================ 四、极限计算 ============================
+\noindent{\bfseries 四、极限计算题（本大题共 16 分，每小题 8 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,start=12]
+
+\item 求极限 $\lim\limits_{x\to 0}\dfrac{(1+x)^{1/x}-\ee+\dfrac{\ee x}{2}}{x^2}$。
+
+\vspace{7.6cm}
+
+\item 求极限 $\lim\limits_{n\to\infty}\left(\sum\limits_{k=1}^{n}\dfrac{1}{\sqrt{n^2+k}}\right)^{n}$。
+
+\end{enumerate}
+
+\vfill
+
+\newpage
+
+% ============================ 五、导数计算 ============================
+\noindent{\bfseries 五、导数计算题（本大题共 20 分，每小题 10 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,start=14]
+
+\item 设 $f(x)$ 在 $x=0$ 的某邻域内二阶可导，$f(0)>0$，且
+\[
+\lim_{x\to 0}\left[\frac{\sin 3x-3x}{x^3}+\frac{f^2(x)-4}{x^2}\right]=0,
+\]
+求 $f(0)$ 与 $f''(0)$。
+
+\vspace{7.8cm}
+
+\item 设 $y=y(x)$ 由 $\begin{cases}x=t+\ee^{t}-1,\\[2pt] y=1+t\ee^{2y}\end{cases}$ 确定（$t=0$ 对应 $y=1$），
+求 $\left.\dfrac{\D y}{\D x}\right|_{t=0}$ 与 $\left.\dfrac{\D^2 y}{\D t^2}\right|_{t=0}$。
+
+\end{enumerate}
+
+\vfill
+
+\newpage
+
+% ============================ 六、函数性态 ============================
+\noindent{\bfseries 六、函数性态题（本大题共 18 分，第 16 题 8 分，第 17 题 10 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,start=16]
+
+\item 设 $f(x)=\begin{cases}x^2\ln x, & x>0,\\[3pt] 0, & x=0.\end{cases}$
+求 $f(x)$ 在 $[0,1]$ 上的所有极值，以及所有最值。
+
+\vspace{7.4cm}
+
+\item 分析函数 $y=\dfrac{x^3}{(x-1)^2}$ 的性态，列表，并作出简图。
+{\footnotesize\textbf{（本卷不提供 $y'$、$y''$，须自行求导并化简）}}
+
+\end{enumerate}
+
+\vfill
+
+\newpage
+
+% ============================ 七、证明 ============================
+\noindent{\bfseries 七、证明题（本题 8 分）}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em,start=18]
+
+\item 设 $f(x)$ 与 $g(x)$ 均在 $[0,1]$ 上连续。
+
+\vspace{2pt}
+\noindent（1）若对一切 $x\in[0,1]$ 有 $f(x^2)=f(x)$，证明：$f(x)$ 在 $[0,1]$ 上为常数。
+
+\vspace{4pt}
+\noindent（2）设 $g(0)=0$，定义 $g_0(x)=g(x)$，$g_{n+1}(x)=g_n(x^2)$（$n\ge0$）。
+证明：对任意 $x\in[0,1)$ 有 $\lim\limits_{n\to\infty}g_n(x)=0$；并说明在 $x=1$ 处该结论是否仍成立。
+
+\vspace{4pt}
+\noindent（3）若进一步设 $g$ 在 $x=0$ 处可导且 $g'(0)=c$，求 $\lim\limits_{n\to\infty}\dfrac{g_n(x)}{x^{2^{n}}}$（$0<x<1$）。
+
+\end{enumerate}
+
+\vfill
+
+\begin{center}
+{\small\color{gray}—— 试卷结束 · 共 18 题 · 满分 100 分 ——}
+\end{center}
+
+\end{document}

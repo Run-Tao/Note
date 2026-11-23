@@ -1,0 +1,1429 @@
+{
+  "meta": {
+    "created": "2026-11-17",
+    "purpose": "外校线性代数期中真题逐题考点编码（独立于期末表A/表B，不混口径）",
+    "code_table": "沿用 Exam/考点索引.md 表B 的 LA-01..LA-18 编码；复合题 codes[0] 为主考点，统计按主考点计",
+    "scope_rule": "交大教材（蒋启芬/马俊《线性代数》）第1-3章为 in_scope=true；特征值/线性空间等超范围题 in_scope=false 单列",
+    "sources": {
+      "swjtu": "https://swjtuhub.cn/ 课程资料库 → GitHub swjtuhub/SWJTU-Courses main 分支 试卷作业/线性代数/试卷/",
+      "pku": "GitHub lib-pku/libpku master 分支 专业课/线性代数/"
+    },
+    "caveats": [
+      "外校卷≠交大考纲：频次只作练习选题参考，不作押题",
+      "17-18B 试卷 PDF 仅存部分页（页脚 2/6，第11题截断、12题起缺失），exam_complete=false",
+      "22-23 与 14-15 文本层公式缺失（公式为图像/公式对象），抄题前必须渲染 PNG 或 Word 打开视觉核对",
+      "19-20(1) 与 21-22 为扫描件，已渲染 _png/ 视觉读题",
+      "19-20(2) 卷面与答案卷均未标每题分值，points=null，只计题频",
+      "18-19 A/B 与 17-18A 仅答案无试卷，不编码",
+      "所有外校答案用作模拟答案键前必须 sympy 复核",
+      "两份答案PDF页头学年/时长陈旧或与卷面不一致（24-25答案标22-23/100min；22-23答案标100min vs 卷90min）；已按内容逐题配对确认归属，并以 sympy 全题复核（25/25、26/26 PASS）",
+      "文本层公式错序/缺失：24-25 第10/12/13题、22-23 全部公式均以 _png 视觉核对为准；复核脚本内公式即视觉版"
+    ]
+  },
+  "papers": [
+    {
+      "id": "swjtu2425",
+      "school": "西南交通大学",
+      "year": "2024-2025",
+      "title": "线性代数B 半期考试试题",
+      "exam_file": "西南交通大学/24-25线性代数B半期考试试题.pdf",
+      "answer_file": "西南交通大学/24-25线性代数B半期考试答案.pdf",
+      "minutes": 90,
+      "has_answer": true,
+      "exam_complete": true,
+      "questions": [
+        {
+          "q": 1,
+          "points": 5,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "选择：对称/逆矩阵命题"
+        },
+        {
+          "q": 2,
+          "points": 5,
+          "codes": [
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "选择：A³=O ⇒ E±A 可逆"
+        },
+        {
+          "q": 3,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "选择：列向量行列式"
+        },
+        {
+          "q": 4,
+          "points": 5,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "选择：R(AB)"
+        },
+        {
+          "q": 5,
+          "points": 5,
+          "codes": [
+            "LA-05",
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "选择：初等阵 PAQ"
+        },
+        {
+          "q": 6,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "填空：行列式多线性"
+        },
+        {
+          "q": 7,
+          "points": 5,
+          "codes": [
+            "LA-02"
+          ],
+          "in_scope": true,
+          "note": "填空：R(A*)"
+        },
+        {
+          "q": 8,
+          "points": 5,
+          "codes": [
+            "LA-02",
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "填空：|(2A)⁻¹−5A*|，|A|=1/2 → −16（视觉核对）"
+        },
+        {
+          "q": 9,
+          "points": 10,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "计算：矩阵运算与 ABᵀ 型"
+        },
+        {
+          "q": 10,
+          "points": 10,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "计算：−M41+4A42+7M43+6M44 = 27（视觉核对）"
+        },
+        {
+          "q": 11,
+          "points": 10,
+          "codes": [
+            "LA-10",
+            "LA-09"
+          ],
+          "in_scope": true,
+          "note": "计算：解非齐次方程组求通解"
+        },
+        {
+          "q": 12,
+          "points": 12,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "计算：含参秩 A=[[1,−2,3k],[−1,2k,−3],[k,−2,3]]；k=1⇒R1, k=−2⇒R2, 其余R3"
+        },
+        {
+          "q": 13,
+          "points": 12,
+          "codes": [
+            "LA-03",
+            "LA-02"
+          ],
+          "in_scope": true,
+          "note": "计算：A*X=A⁻¹B+2X（B 为 3×2）→ X=¼[[2,1],[1,−1],[1,0]]（视觉核对）"
+        },
+        {
+          "q": 14,
+          "points": 6,
+          "codes": [
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "证明：A^k=O ⇒ E−A 可逆且逆=E+A+…+A^{k−1}"
+        }
+      ],
+      "answer_verified": "2026-11-17 sympy 25/25 PASS（复核_24-25.py）",
+      "header_note": "答案PDF页头陈旧标22-23学年/100min；内容逐题配对确认属24-25卷"
+    },
+    {
+      "id": "swjtu2223",
+      "school": "西南交通大学",
+      "year": "2022-2023",
+      "title": "线性代数B 半期考试试题",
+      "exam_file": "西南交通大学/22-23线性代数B半期考试试题.pdf",
+      "answer_file": "西南交通大学/22-23线性代数B半期考试试题答案.pdf",
+      "minutes": 90,
+      "has_answer": true,
+      "exam_complete": true,
+      "extraction_quality": "公式为图像对象，文本层缺失；抄题需视觉核对",
+      "questions": [
+        {
+          "q": 1,
+          "points": 5,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "选择：矩阵命题"
+        },
+        {
+          "q": 2,
+          "points": 5,
+          "codes": [
+            "LA-05",
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "选择：初等变换"
+        },
+        {
+          "q": 3,
+          "points": 5,
+          "codes": [
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "选择：分块求逆"
+        },
+        {
+          "q": 4,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "选择：n阶副对角行列式 (−1)^{n(n−1)/2}n! 型"
+        },
+        {
+          "q": 5,
+          "points": 5,
+          "codes": [
+            "LA-02",
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "填空：|(3A)⁻¹−2A*|，4阶|A|=1/3 → 1/27"
+        },
+        {
+          "q": 6,
+          "points": 5,
+          "codes": [
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "填空：A²+2A−4E=O ⇒ (A+3E)⁻¹=A−E"
+        },
+        {
+          "q": 7,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "填空：f(x) 中 x⁴ 系数 = −2"
+        },
+        {
+          "q": 8,
+          "points": 5,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "填空：λ 对角 −1 其余，R(A)=n−1 ⇒ λ=n−1"
+        },
+        {
+          "q": 9,
+          "points": 10,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "计算：矩阵运算4小问"
+        },
+        {
+          "q": 10,
+          "points": 10,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "计算：RREF+标准形+秩+最高阶非零子式"
+        },
+        {
+          "q": 11,
+          "points": 10,
+          "codes": [
+            "LA-03",
+            "LA-02"
+          ],
+          "in_scope": true,
+          "note": "计算：伴随矩阵方程"
+        },
+        {
+          "q": 12,
+          "points": 10,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "计算：AP=PΛ ⇒ E+A−A²−A⁵+A⁸ = E"
+        },
+        {
+          "q": 13,
+          "points": 10,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "计算：余子式组合"
+        },
+        {
+          "q": 14,
+          "points": 10,
+          "codes": [
+            "LA-03",
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "证明：对称+秩结论（公式缺，待视觉）"
+        }
+      ],
+      "answer_verified": "2026-11-17 sympy 26/26 PASS（复核_22-23.py）",
+      "header_note": "答案PDF页头100min与卷面90min不一致；内容逐题配对确认属22-23卷"
+    },
+    {
+      "id": "swjtu2021",
+      "school": "西南交通大学",
+      "year": "2020-2021",
+      "title": "线性代数B 期中试卷",
+      "exam_file": "西南交通大学/20-21 线性代数B 期中试卷.pdf",
+      "answer_file": "西南交通大学/20-21 线性代数B 期中参考答案.docx",
+      "minutes": 90,
+      "has_answer": true,
+      "exam_complete": true,
+      "questions": [
+        {
+          "q": 1,
+          "points": 5,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "选择：等价矩阵"
+        },
+        {
+          "q": 2,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "选择：行列式列变换"
+        },
+        {
+          "q": 3,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "选择：行列式多项式常数项"
+        },
+        {
+          "q": 4,
+          "points": 5,
+          "codes": [
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "选择：逆矩阵恒等式"
+        },
+        {
+          "q": 5,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "填空：五阶含 a51a34a13 负号项"
+        },
+        {
+          "q": 6,
+          "points": 5,
+          "codes": [
+            "LA-02"
+          ],
+          "in_scope": true,
+          "note": "填空：|A⁻¹+2A*|，|A|=1/2（已视觉核对 p2）"
+        },
+        {
+          "q": 7,
+          "points": 5,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "填空：A=E+αβᵀ 求 Aⁿ"
+        },
+        {
+          "q": 8,
+          "points": 5,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "填空：[[0,1],[1,0]]⁹·[[a,b],[c,d]]·[[1,0],[1,1]]¹⁰（已视觉核对 p2）"
+        },
+        {
+          "q": 9,
+          "points": 12,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "计算：代数余子式和与余子式组合"
+        },
+        {
+          "q": 10,
+          "points": 12,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "计算：五阶三对角(1−x,x,−1)行列式"
+        },
+        {
+          "q": 11,
+          "points": 12,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "计算：矩阵方程 XB=C"
+        },
+        {
+          "q": 12,
+          "points": 12,
+          "codes": [
+            "LA-09",
+            "LA-10"
+          ],
+          "in_scope": true,
+          "note": "计算：含参方程组唯一/无/无穷+通解"
+        },
+        {
+          "q": 13,
+          "points": 6,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "证明：A=E−2ααᵀ 对称且 A²=E"
+        },
+        {
+          "q": 14,
+          "points": 6,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "证明：AB=O ⇒ R(A)<n 且 R(B)<n"
+        }
+      ]
+    },
+    {
+      "id": "swjtu1920b",
+      "school": "西南交通大学",
+      "year": "2019-2020(2)",
+      "title": "线性代数B 期中试卷（60分钟卷）",
+      "exam_file": "西南交通大学/19-20(2) 线性代数B 期中试卷.pdf",
+      "answer_file": "西南交通大学/19-20(2) 线性代数B 期中答案.pdf",
+      "minutes": 60,
+      "has_answer": true,
+      "exam_complete": true,
+      "points_note": "卷面与答案卷均未标每题分值",
+      "questions": [
+        {
+          "q": 1,
+          "points": null,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "Vandermonde 型四阶"
+        },
+        {
+          "q": 2,
+          "points": null,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "矩阵运算4小问"
+        },
+        {
+          "q": 3,
+          "points": null,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "分块 A²/A²⁰²⁰"
+        },
+        {
+          "q": 4,
+          "points": null,
+          "codes": [
+            "LA-05",
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "PAQ/Q⁵A/AQ³"
+        },
+        {
+          "q": 5,
+          "points": null,
+          "codes": [
+            "LA-04",
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "可逆参数 a + AX=B"
+        },
+        {
+          "q": 6,
+          "points": null,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "秩+最高阶非零子式+RREF"
+        },
+        {
+          "q": 7,
+          "points": null,
+          "codes": [
+            "LA-09",
+            "LA-10"
+          ],
+          "in_scope": true,
+          "note": "含参无穷解+求解"
+        }
+      ]
+    },
+    {
+      "id": "swjtu1718b",
+      "school": "西南交通大学",
+      "year": "2017-2018B",
+      "title": "线性代数B 期中试卷（残卷）",
+      "exam_file": "西南交通大学/17-18 线性代数B 期中试卷.pdf",
+      "answer_file": "西南交通大学/17-18 线性代数B 期中答案.pdf",
+      "minutes": 90,
+      "has_answer": true,
+      "exam_complete": false,
+      "completeness_note": "PDF 仅存部分页（页脚 2/6）：第11题截断、第12题起缺失；答案卷6页完整；卷面带部分批注",
+      "questions": [
+        {
+          "q": 1,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "填空：四阶行列式"
+        },
+        {
+          "q": 2,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "填空：列向量 |B|"
+        },
+        {
+          "q": 3,
+          "points": 5,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "填空：R(A³)"
+        },
+        {
+          "q": 4,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "填空：x³ 系数"
+        },
+        {
+          "q": 5,
+          "points": 5,
+          "codes": [
+            "LA-02"
+          ],
+          "in_scope": true,
+          "note": "选择：行交换后 BA*"
+        },
+        {
+          "q": 6,
+          "points": 5,
+          "codes": [
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "选择：A²+2A−E=O 可逆性"
+        },
+        {
+          "q": 7,
+          "points": 5,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "选择：R(AP) vs R(QA)"
+        },
+        {
+          "q": 8,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "选择：行列式方程根"
+        },
+        {
+          "q": 9,
+          "points": 10,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "计算：n阶 (a_i+1) 型（卷面带部分解）"
+        },
+        {
+          "q": 10,
+          "points": 10,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "计算：分块 A⁸/A⁴"
+        },
+        {
+          "q": 11,
+          "points": 10,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "计算：αβᵀ 幂（文本截断）"
+        }
+      ]
+    },
+    {
+      "id": "swjtu1920a",
+      "school": "西南交通大学",
+      "year": "2019-2020(1)",
+      "title": "线性代数B 期中试卷（扫描）",
+      "exam_file": "西南交通大学/19-20 线性代数B 期中试卷.pdf",
+      "answer_file": null,
+      "minutes": 90,
+      "has_answer": false,
+      "exam_complete": true,
+      "extraction_quality": "扫描件，已渲染 _png/swjtu19-20_p1..3.png 视觉读题",
+      "questions": [
+        {
+          "q": 1,
+          "points": 5,
+          "codes": [
+            "LA-02"
+          ],
+          "in_scope": true,
+          "note": "选择：(A*)*"
+        },
+        {
+          "q": 2,
+          "points": 5,
+          "codes": [
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "选择：A²+2A−15E=O 不一定可逆"
+        },
+        {
+          "q": 3,
+          "points": 5,
+          "codes": [
+            "LA-04",
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "选择：行变换对 A⁻¹ 的列变换效应"
+        },
+        {
+          "q": 4,
+          "points": 5,
+          "codes": [
+            "LA-02"
+          ],
+          "in_scope": true,
+          "note": "选择：A*=Aᵀ 求 a11"
+        },
+        {
+          "q": 5,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "填空：x³ 系数"
+        },
+        {
+          "q": 6,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "填空：分块 D5"
+        },
+        {
+          "q": 7,
+          "points": 5,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "填空：R(A³)"
+        },
+        {
+          "q": 8,
+          "points": 5,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "填空：(ααᵀ)^2019"
+        },
+        {
+          "q": 9,
+          "points": 10,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "解答：含参 xy≠0 行列式"
+        },
+        {
+          "q": 10,
+          "points": 10,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "解答：D5=27 给代数余子式组合"
+        },
+        {
+          "q": 11,
+          "points": 10,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "解答：5×5 秩"
+        },
+        {
+          "q": 12,
+          "points": 10,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "解答：A(E−C⁻¹B)ᵀCᵀ=E"
+        },
+        {
+          "q": 13,
+          "points": 10,
+          "codes": [
+            "LA-09",
+            "LA-10"
+          ],
+          "in_scope": true,
+          "note": "解答：含参无/无穷/唯一+求解"
+        },
+        {
+          "q": 14,
+          "points": 10,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "解答：f(A)=(E−A)(E+A)⁻¹ 证明两问"
+        }
+      ]
+    },
+    {
+      "id": "swjtu2122",
+      "school": "西南交通大学",
+      "year": "2021-2022",
+      "title": "线性代数B 期中试卷（扫描）",
+      "exam_file": "西南交通大学/21-22(1)线性代数B 期中试卷.pdf",
+      "answer_file": null,
+      "minutes": 90,
+      "has_answer": false,
+      "exam_complete": true,
+      "extraction_quality": "扫描件，已渲染 _png/swjtu21-22_p1..2.png 视觉读题",
+      "questions": [
+        {
+          "q": 1,
+          "points": 5,
+          "codes": [
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "选择：可逆等价命题（D错）"
+        },
+        {
+          "q": 2,
+          "points": 5,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "选择：六恒等式 (1)(3)(5)"
+        },
+        {
+          "q": 3,
+          "points": 5,
+          "codes": [
+            "LA-05",
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "选择：PᵀAP=PᵀB=C"
+        },
+        {
+          "q": 4,
+          "points": 5,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "选择：AB=A+B 命题个数"
+        },
+        {
+          "q": 5,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "填空：Σ_j A1j"
+        },
+        {
+          "q": 6,
+          "points": 5,
+          "codes": [
+            "LA-02"
+          ],
+          "in_scope": true,
+          "note": "填空：|(2A)⁻¹−5A*|"
+        },
+        {
+          "q": 7,
+          "points": 5,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "填空：AP=PB ⇒ B²⁰⁰−2A²"
+        },
+        {
+          "q": 8,
+          "points": 5,
+          "codes": [
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "填空：分块 A⁻¹"
+        },
+        {
+          "q": 9,
+          "points": 12,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "计算：三对角 n 阶"
+        },
+        {
+          "q": 10,
+          "points": 12,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "计算：秩+最高阶非零子式"
+        },
+        {
+          "q": 11,
+          "points": 12,
+          "codes": [
+            "LA-03",
+            "LA-02"
+          ],
+          "in_scope": true,
+          "note": "计算：给 A* 解 AXA⁻¹=XA⁻¹+6E"
+        },
+        {
+          "q": 12,
+          "points": 12,
+          "codes": [
+            "LA-09",
+            "LA-10"
+          ],
+          "in_scope": true,
+          "note": "计算：含参 (1+λ) 非齐次讨论"
+        },
+        {
+          "q": 13,
+          "points": 6,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "证明：H=E−2xxᵀ ⇒ HH=E"
+        },
+        {
+          "q": 14,
+          "points": 6,
+          "codes": [
+            "LA-03",
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "证明：AAᵀ=O ⇔ A=O"
+        }
+      ]
+    },
+    {
+      "id": "swjtu2324",
+      "school": "西南交通大学",
+      "year": "2023-2024",
+      "title": "线性代数B 半期试卷",
+      "exam_file": "西南交通大学/23-24线性代数B半期试卷 .pdf",
+      "answer_file": null,
+      "minutes": 90,
+      "has_answer": false,
+      "exam_complete": true,
+      "questions": [
+        {
+          "q": 1,
+          "points": 5,
+          "codes": [
+            "LA-02"
+          ],
+          "in_scope": true,
+          "note": "选择：伴随 (2,1) 元"
+        },
+        {
+          "q": 2,
+          "points": 5,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "选择：命题 (2)(4)"
+        },
+        {
+          "q": 3,
+          "points": 5,
+          "codes": [
+            "LA-05",
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "选择：初等变换逆表示"
+        },
+        {
+          "q": 4,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "选择：分块行列式"
+        },
+        {
+          "q": 5,
+          "points": 5,
+          "codes": [
+            "LA-09"
+          ],
+          "in_scope": true,
+          "note": "选择：齐次仅零解 λ 条件"
+        },
+        {
+          "q": 6,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "填空：列变换行列式"
+        },
+        {
+          "q": 7,
+          "points": 5,
+          "codes": [
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "填空：A³=O ⇒ (E−A)⁻¹"
+        },
+        {
+          "q": 8,
+          "points": 5,
+          "codes": [
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "填空：(B+2E)⁻¹(B²−4E)"
+        },
+        {
+          "q": 9,
+          "points": 10,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "解答：2A−B/ABᵀ/|ABᵀ|"
+        },
+        {
+          "q": 10,
+          "points": 12,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "解答：M41+…+M44 与 ΣΣAij"
+        },
+        {
+          "q": 11,
+          "points": 10,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "解答：RREF+秩"
+        },
+        {
+          "q": 12,
+          "points": 10,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "解答：A²−AX=E 求 X"
+        },
+        {
+          "q": 13,
+          "points": 12,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "解答：P⁻¹AP=Λ 求 f(Λ),f(A)"
+        },
+        {
+          "q": 14,
+          "points": 6,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "证明：奇数阶反对称 |A|=0"
+        }
+      ]
+    },
+    {
+      "id": "swjtu1415",
+      "school": "西南交通大学",
+      "year": "2014-2015",
+      "title": "线性代数 期中（docx，含部分解答）",
+      "exam_file": "西南交通大学/14-15 线性代数 期中.docx",
+      "answer_file": "西南交通大学/14-15 线性代数 期中.docx",
+      "minutes": 90,
+      "has_answer": "partial",
+      "exam_complete": true,
+      "points_note": "逐题分值和=98：证明题大题头写共计20分但逐题标注13+5=18，源文件自身不一致；按逐题标注如实记录",
+      "extraction_quality": "docx 公式对象未抽出，第7/9题考点未知(UNK)；含 §3.2/3.3 向量组题；用前 Word 打开视觉核对",
+      "questions": [
+        {
+          "q": 1,
+          "points": 5,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "选择：矩阵命题"
+        },
+        {
+          "q": 2,
+          "points": 5,
+          "codes": [
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "选择：逆矩阵恒等式"
+        },
+        {
+          "q": 3,
+          "points": 5,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "选择：对称/反对称乘积"
+        },
+        {
+          "q": 4,
+          "points": 5,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "选择：初等变换与行列式"
+        },
+        {
+          "q": 5,
+          "points": 5,
+          "codes": [
+            "LA-05",
+            "LA-06"
+          ],
+          "in_scope": true,
+          "note": "选择：R(A)=m 行无关"
+        },
+        {
+          "q": 6,
+          "points": 5,
+          "codes": [
+            "LA-02"
+          ],
+          "in_scope": true,
+          "note": "填空：伴随"
+        },
+        {
+          "q": 7,
+          "points": 5,
+          "codes": [
+            "UNK"
+          ],
+          "in_scope": true,
+          "note": "填空：公式缺失，考点未知"
+        },
+        {
+          "q": 8,
+          "points": 5,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "填空：分块列行列式"
+        },
+        {
+          "q": 9,
+          "points": 5,
+          "codes": [
+            "UNK"
+          ],
+          "in_scope": true,
+          "note": "填空：公式缺失，考点未知"
+        },
+        {
+          "q": 10,
+          "points": 5,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "填空：矩阵方程"
+        },
+        {
+          "q": 11,
+          "points": 8,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "计算：代数余子式和"
+        },
+        {
+          "q": 12,
+          "points": 12,
+          "codes": [
+            "LA-07",
+            "LA-06"
+          ],
+          "in_scope": true,
+          "note": "计算：向量组秩+极大无关组+线性表示"
+        },
+        {
+          "q": 13,
+          "points": 10,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "计算：矩阵方程"
+        },
+        {
+          "q": 14,
+          "points": 13,
+          "codes": [
+            "LA-06"
+          ],
+          "in_scope": true,
+          "note": "证明：线性无关+等价"
+        },
+        {
+          "q": 15,
+          "points": 5,
+          "codes": [
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "证明：可逆+求逆"
+        }
+      ]
+    },
+    {
+      "id": "pku2016",
+      "school": "北京大学",
+      "year": "2016",
+      "title": "方博汉 线性代数B 期中",
+      "exam_file": "北京大学/方博汉线代B2016期中.pdf",
+      "answer_file": null,
+      "minutes": 110,
+      "has_answer": false,
+      "exam_complete": true,
+      "questions": [
+        {
+          "q": 1,
+          "points": 20,
+          "codes": [
+            "LA-09",
+            "LA-10"
+          ],
+          "in_scope": true,
+          "note": "方程组求解"
+        },
+        {
+          "q": 2,
+          "points": 20,
+          "codes": [
+            "LA-04"
+          ],
+          "in_scope": true,
+          "note": "求逆"
+        },
+        {
+          "q": 3,
+          "points": 20,
+          "codes": [
+            "LA-07"
+          ],
+          "in_scope": true,
+          "note": "向量组秩+极大无关组"
+        },
+        {
+          "q": 4,
+          "points": 20,
+          "codes": [
+            "LA-11"
+          ],
+          "in_scope": false,
+          "note": "特征值+特征子空间：超范围"
+        },
+        {
+          "q": 5,
+          "points": 10,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "CA=B 存在性"
+        },
+        {
+          "q": 6,
+          "points": 10,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "Jordan 块 Aⁿ"
+        }
+      ]
+    },
+    {
+      "id": "pku2017",
+      "school": "北京大学",
+      "year": "2017",
+      "title": "方博汉 线性代数B 期中",
+      "exam_file": "北京大学/方博汉线代B2017期中.pdf",
+      "answer_file": null,
+      "minutes": 110,
+      "has_answer": false,
+      "exam_complete": true,
+      "questions": [
+        {
+          "q": 1,
+          "points": 20,
+          "codes": [
+            "LA-10"
+          ],
+          "in_scope": true,
+          "note": "齐次非零解+基础解系"
+        },
+        {
+          "q": 2,
+          "points": 20,
+          "codes": [
+            "LA-01"
+          ],
+          "in_scope": true,
+          "note": "三阶循环行列式"
+        },
+        {
+          "q": 3,
+          "points": 20,
+          "codes": [
+            "LA-07"
+          ],
+          "in_scope": true,
+          "note": "向量组秩+极大无关组"
+        },
+        {
+          "q": 4,
+          "points": 20,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "AB/AB−BA/(AB)ᵗ"
+        },
+        {
+          "q": 5,
+          "points": 10,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "偶数 n 构造 A²=−I"
+        },
+        {
+          "q": 6,
+          "points": 10,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "与 diag(λi) 交换的矩阵"
+        }
+      ]
+    },
+    {
+      "id": "pku2018",
+      "school": "北京大学",
+      "year": "2018秋",
+      "title": "物理学院 线性代数 期中",
+      "exam_file": "北京大学/方博汉线代B物院2018秋期中.pdf",
+      "answer_file": null,
+      "minutes": 110,
+      "has_answer": false,
+      "exam_complete": true,
+      "questions": [
+        {
+          "q": 1,
+          "points": 20,
+          "codes": [
+            "LA-10"
+          ],
+          "in_scope": true,
+          "note": "非齐次通解"
+        },
+        {
+          "q": 2,
+          "points": 20,
+          "codes": [
+            "LA-03"
+          ],
+          "in_scope": true,
+          "note": "AJ/JA 交换条件"
+        },
+        {
+          "q": 3,
+          "points": 20,
+          "codes": [
+            "LA-07"
+          ],
+          "in_scope": true,
+          "note": "向量组秩+极大无关组"
+        },
+        {
+          "q": 4,
+          "points": 10,
+          "codes": [
+            "LA-05"
+          ],
+          "in_scope": true,
+          "note": "AB=0 ⇒ rank和≤n"
+        },
+        {
+          "q": 5,
+          "points": 20,
+          "codes": [
+            "LA-16"
+          ],
+          "in_scope": false,
+          "note": "对偶基：超范围"
+        },
+        {
+          "q": 6,
+          "points": 10,
+          "codes": [
+            "LA-16"
+          ],
+          "in_scope": false,
+          "note": "对偶映射单/满：超范围"
+        }
+      ]
+    }
+  ]
+}
