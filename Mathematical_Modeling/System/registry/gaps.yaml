@@ -5,7 +5,7 @@
 # status: open | in_progress | fixed | regressed | wontfix
 
 version: 4
-updated: 2026-11-28
+updated: 2026-12-01
 source: benchmark-2026-11-B1 + weekly-2026-W45
 
 items:
@@ -18,8 +18,9 @@ items:
     evidence: "环形+弦结构 rho=0.4 的最小特征值为负, np.linalg.cholesky 抛 LinAlgError"
     impact: 多元相关随机模拟会直接崩溃或静默使用错误相关性
     plan: 已完成 weekly-2026-W45-g-001 专项实验(真实数据 + 四种修复 + 风险偏差量化)
-    due: 2026-11-30
+    due: 2026-12-31
     status: in_progress
+    due_note: "2026-12-01 改期：原 due 2026-11-30 已过期 1 天（连续 4 期日报点名，含 11-30 当日到期零动作）。改期理由：retest 判据是『B2 必须含 >=15 维相关需求』，而 B2 月度基准尚未排期、仓库内无 B2 任务定义（见 registry/monthly 台账），retest 无法在本仓库内独立执行 —— 与 G-002/G-003 同因。改期不是完成，只是把『假装到期』改为『已知待办』。真正前置动作：在 benchmarks/ 下新建 B2 骨架（含 15 维相关需求用例），否则此条永远不会靠自己关闭"
     fixed_evidence: "experiments/2026-W45_math_g-001/report.md：rho 上限 n=10 为 0.366 / 修复致组合风险差 1.74 倍 / 半正定不够必须 eps>0"
     retest: "B2 必须含 >=15 维相关需求，评审检查 PSD 前置断言；通过则 status=fixed"
 
