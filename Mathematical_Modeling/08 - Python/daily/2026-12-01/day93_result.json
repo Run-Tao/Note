@@ -1,0 +1,2292 @@
+{
+  "gate1_max_abs_diff": {
+    "熵权": 4.2642820962446315e-05,
+    "主观权": 3.2820302135860846e-05,
+    "组合权": 4.211960742783738e-05
+  },
+  "gate1_day91_match": true,
+  "top5_comb_rank": [
+    "西塘",
+    "黄泥",
+    "河湾",
+    "石桥",
+    "联星"
+  ],
+  "closeness_comb": {
+    "西塘": 0.6062,
+    "新坝": 0.1487,
+    "联星": 0.4604,
+    "高岭": 0.4587,
+    "桐子": 0.3705,
+    "河湾": 0.5069,
+    "石桥": 0.4824,
+    "黄泥": 0.517
+  },
+  "best_unconstrained": {
+    "熵权": {
+      "combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "total": 2.5567
+    },
+    "主观权": {
+      "combo": [
+        "西塘",
+        "联星",
+        "高岭",
+        "石桥",
+        "黄泥"
+      ],
+      "total": 2.795
+    },
+    "组合权": {
+      "combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "total": 2.573
+    }
+  },
+  "quota_curve": {
+    "熵权": {
+      "1": {
+        "total": 2.3628,
+        "combo": [
+          "西塘",
+          "高岭",
+          "桐子",
+          "河湾",
+          "黄泥"
+        ],
+        "n_feasible": 4
+      },
+      "2": {
+        "total": 2.5039,
+        "combo": [
+          "西塘",
+          "联星",
+          "高岭",
+          "河湾",
+          "黄泥"
+        ],
+        "n_feasible": 24
+      },
+      "3": {
+        "total": 2.5567,
+        "combo": [
+          "西塘",
+          "联星",
+          "河湾",
+          "石桥",
+          "黄泥"
+        ],
+        "n_feasible": 24
+      },
+      "4": {
+        "total": 2.1349,
+        "combo": [
+          "西塘",
+          "新坝",
+          "联星",
+          "河湾",
+          "石桥"
+        ],
+        "n_feasible": 4
+      }
+    },
+    "主观权": {
+      "1": {
+        "total": 2.6158,
+        "combo": [
+          "西塘",
+          "高岭",
+          "桐子",
+          "河湾",
+          "黄泥"
+        ],
+        "n_feasible": 4
+      },
+      "2": {
+        "total": 2.7549,
+        "combo": [
+          "西塘",
+          "高岭",
+          "河湾",
+          "石桥",
+          "黄泥"
+        ],
+        "n_feasible": 24
+      },
+      "3": {
+        "total": 2.795,
+        "combo": [
+          "西塘",
+          "联星",
+          "高岭",
+          "石桥",
+          "黄泥"
+        ],
+        "n_feasible": 24
+      },
+      "4": {
+        "total": 2.448,
+        "combo": [
+          "西塘",
+          "新坝",
+          "联星",
+          "高岭",
+          "石桥"
+        ],
+        "n_feasible": 4
+      }
+    },
+    "组合权": {
+      "1": {
+        "total": 2.4594,
+        "combo": [
+          "西塘",
+          "高岭",
+          "桐子",
+          "河湾",
+          "黄泥"
+        ],
+        "n_feasible": 4
+      },
+      "2": {
+        "total": 2.5712,
+        "combo": [
+          "西塘",
+          "高岭",
+          "河湾",
+          "石桥",
+          "黄泥"
+        ],
+        "n_feasible": 24
+      },
+      "3": {
+        "total": 2.573,
+        "combo": [
+          "西塘",
+          "联星",
+          "河湾",
+          "石桥",
+          "黄泥"
+        ],
+        "n_feasible": 24
+      },
+      "4": {
+        "total": 2.2147,
+        "combo": [
+          "西塘",
+          "新坝",
+          "联星",
+          "石桥",
+          "黄泥"
+        ],
+        "n_feasible": 4
+      }
+    }
+  },
+  "quota_marginal": {
+    "熵权": {
+      "p_min": 1,
+      "p_max": 4,
+      "total_at_pmin": 2.3628,
+      "total_at_pmax": 2.1349,
+      "price_per_plain": -0.0759,
+      "total_at_p1": 2.3628
+    },
+    "主观权": {
+      "p_min": 1,
+      "p_max": 4,
+      "total_at_pmin": 2.6158,
+      "total_at_pmax": 2.448,
+      "price_per_plain": -0.0559,
+      "total_at_p1": 2.6158
+    },
+    "组合权": {
+      "p_min": 1,
+      "p_max": 4,
+      "total_at_pmin": 2.4594,
+      "total_at_pmax": 2.2147,
+      "price_per_plain": -0.0816,
+      "total_at_p1": 2.4594
+    }
+  },
+  "lp_vs_enum": {
+    "熵权": {
+      "lp": 2.556696,
+      "enum": 2.556696
+    },
+    "主观权": {
+      "lp": 2.794969,
+      "enum": 2.794969
+    },
+    "组合权": {
+      "lp": 2.572955,
+      "enum": 2.572955
+    }
+  },
+  "ab_grid": [
+    {
+      "a": 0,
+      "b": 0,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 0,
+      "b": 1,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 0,
+      "b": 2,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 0,
+      "b": 3,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 0,
+      "b": 4,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 0,
+      "b": 5,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 1,
+      "b": 0,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "n_feasible": 4,
+      "best_total": 2.4594,
+      "best_combo": [
+        "西塘",
+        "高岭",
+        "桐子",
+        "河湾",
+        "黄泥"
+      ],
+      "maxmin_min": 0.3705,
+      "maxmin_combo": [
+        "西塘",
+        "高岭",
+        "桐子",
+        "河湾",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 1,
+      "b": 5,
+      "n_feasible": 4,
+      "best_total": 2.4594,
+      "best_combo": [
+        "西塘",
+        "高岭",
+        "桐子",
+        "河湾",
+        "黄泥"
+      ],
+      "maxmin_min": 0.3705,
+      "maxmin_combo": [
+        "西塘",
+        "高岭",
+        "桐子",
+        "河湾",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 2,
+      "b": 0,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "n_feasible": 24,
+      "best_total": 2.5712,
+      "best_combo": [
+        "西塘",
+        "高岭",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4587,
+      "maxmin_combo": [
+        "西塘",
+        "高岭",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "n_feasible": 28,
+      "best_total": 2.5712,
+      "best_combo": [
+        "西塘",
+        "高岭",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4587,
+      "maxmin_combo": [
+        "西塘",
+        "高岭",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 2,
+      "b": 5,
+      "n_feasible": 28,
+      "best_total": 2.5712,
+      "best_combo": [
+        "西塘",
+        "高岭",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4587,
+      "maxmin_combo": [
+        "西塘",
+        "高岭",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 3,
+      "b": 0,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "n_feasible": 24,
+      "best_total": 2.573,
+      "best_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4604,
+      "maxmin_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "n_feasible": 48,
+      "best_total": 2.573,
+      "best_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4604,
+      "maxmin_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "n_feasible": 52,
+      "best_total": 2.573,
+      "best_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4604,
+      "maxmin_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "n_feasible": 52,
+      "best_total": 2.573,
+      "best_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4604,
+      "maxmin_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 4,
+      "b": 0,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 4,
+      "b": 1,
+      "n_feasible": 4,
+      "best_total": 2.2147,
+      "best_combo": [
+        "西塘",
+        "新坝",
+        "联星",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.1487,
+      "maxmin_combo": [
+        "西塘",
+        "新坝",
+        "联星",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "n_feasible": 28,
+      "best_total": 2.573,
+      "best_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4604,
+      "maxmin_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 4,
+      "b": 3,
+      "n_feasible": 52,
+      "best_total": 2.573,
+      "best_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4604,
+      "maxmin_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 4,
+      "b": 4,
+      "n_feasible": 56,
+      "best_total": 2.573,
+      "best_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4604,
+      "maxmin_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "n_feasible": 56,
+      "best_total": 2.573,
+      "best_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4604,
+      "maxmin_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 5,
+      "b": 0,
+      "n_feasible": 0,
+      "best_total": null,
+      "best_combo": null,
+      "maxmin_min": null,
+      "maxmin_combo": null
+    },
+    {
+      "a": 5,
+      "b": 1,
+      "n_feasible": 4,
+      "best_total": 2.2147,
+      "best_combo": [
+        "西塘",
+        "新坝",
+        "联星",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.1487,
+      "maxmin_combo": [
+        "西塘",
+        "新坝",
+        "联星",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 5,
+      "b": 2,
+      "n_feasible": 28,
+      "best_total": 2.573,
+      "best_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4604,
+      "maxmin_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 5,
+      "b": 3,
+      "n_feasible": 52,
+      "best_total": 2.573,
+      "best_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4604,
+      "maxmin_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 5,
+      "b": 4,
+      "n_feasible": 56,
+      "best_total": 2.573,
+      "best_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4604,
+      "maxmin_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    },
+    {
+      "a": 5,
+      "b": 5,
+      "n_feasible": 56,
+      "best_total": 2.573,
+      "best_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "maxmin_min": 0.4604,
+      "maxmin_combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ]
+    }
+  ],
+  "ab_grid_summary": {
+    "cells": 36,
+    "infeasible_cells": 17
+  },
+  "day92_cell": {
+    "a": 3,
+    "b": 2,
+    "n_feasible": 24,
+    "best_total": 2.573,
+    "best_combo": [
+      "西塘",
+      "联星",
+      "河湾",
+      "石桥",
+      "黄泥"
+    ],
+    "maxmin_min": 0.4604,
+    "maxmin_combo": [
+      "西塘",
+      "联星",
+      "河湾",
+      "石桥",
+      "黄泥"
+    ]
+  },
+  "day92_drop_pct": 0.0,
+  "maxmin": {
+    "maxmin_choice": {
+      "combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "total": 2.573,
+      "min": 0.4604,
+      "p": 3
+    },
+    "efficiency_choice": {
+      "combo": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "total": 2.573,
+      "min": 0.4604,
+      "p": 3
+    },
+    "same": true,
+    "min_of_eff": 0.4604,
+    "kth_overall": 0.4604,
+    "min_equals_kth": true,
+    "min_vs_kth_diff": -4.1e-05,
+    "min_spread_choice": {
+      "combo": [
+        "新坝",
+        "联星",
+        "高岭",
+        "桐子",
+        "石桥"
+      ],
+      "total": 1.9208,
+      "min": 0.1487,
+      "p": 3
+    },
+    "min_spread_differs": true,
+    "xinba_in_maxmin": false,
+    "xinba_in_eff": false
+  },
+  "inverse_score": {
+    "cheapest": {
+      "delta": 0.843556,
+      "squeeze": [
+        "桐子",
+        "高岭",
+        "联星"
+      ]
+    },
+    "all_drops": [
+      {
+        "village": "桐子",
+        "drop_needed": 0.2218
+      },
+      {
+        "village": "高岭",
+        "drop_needed": 0.31
+      },
+      {
+        "village": "联星",
+        "drop_needed": 0.3117
+      },
+      {
+        "village": "石桥",
+        "drop_needed": 0.3337
+      },
+      {
+        "village": "河湾",
+        "drop_needed": 0.3582
+      },
+      {
+        "village": "黄泥",
+        "drop_needed": 0.3683
+      },
+      {
+        "village": "西塘",
+        "drop_needed": 0.4575
+      }
+    ],
+    "n_above": 7,
+    "excess": 3,
+    "nb_score": 0.1487,
+    "kth_score": 0.4604,
+    "gap_to_5th": 0.3117,
+    "as_pct_of_5th": 183.21
+  },
+  "inverse_weight_path": [
+    {
+      "share_to_feature": 0.0,
+      "w_feature_sub": 0.1,
+      "nb_rank": 8,
+      "nb_score": 0.1487,
+      "top5": [
+        "西塘",
+        "黄泥",
+        "河湾",
+        "石桥",
+        "联星"
+      ]
+    },
+    {
+      "share_to_feature": 0.01,
+      "w_feature_sub": 0.109,
+      "nb_rank": 8,
+      "nb_score": 0.1477,
+      "top5": [
+        "西塘",
+        "黄泥",
+        "河湾",
+        "石桥",
+        "联星"
+      ]
+    },
+    {
+      "share_to_feature": 0.02,
+      "w_feature_sub": 0.118,
+      "nb_rank": 8,
+      "nb_score": 0.1467,
+      "top5": [
+        "西塘",
+        "黄泥",
+        "河湾",
+        "石桥",
+        "联星"
+      ]
+    },
+    {
+      "share_to_feature": 0.03,
+      "w_feature_sub": 0.127,
+      "nb_rank": 8,
+      "nb_score": 0.1457,
+      "top5": [
+        "西塘",
+        "黄泥",
+        "河湾",
+        "石桥",
+        "联星"
+      ]
+    },
+    {
+      "share_to_feature": 0.04,
+      "w_feature_sub": 0.136,
+      "nb_rank": 8,
+      "nb_score": 0.1447,
+      "top5": [
+        "西塘",
+        "黄泥",
+        "河湾",
+        "石桥",
+        "联星"
+      ]
+    },
+    {
+      "share_to_feature": 0.05,
+      "w_feature_sub": 0.145,
+      "nb_rank": 8,
+      "nb_score": 0.1436,
+      "top5": [
+        "西塘",
+        "黄泥",
+        "河湾",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.06,
+      "w_feature_sub": 0.154,
+      "nb_rank": 8,
+      "nb_score": 0.1425,
+      "top5": [
+        "西塘",
+        "黄泥",
+        "河湾",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.07,
+      "w_feature_sub": 0.163,
+      "nb_rank": 8,
+      "nb_score": 0.1415,
+      "top5": [
+        "西塘",
+        "黄泥",
+        "河湾",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.08,
+      "w_feature_sub": 0.172,
+      "nb_rank": 8,
+      "nb_score": 0.1404,
+      "top5": [
+        "黄泥",
+        "西塘",
+        "河湾",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.09,
+      "w_feature_sub": 0.181,
+      "nb_rank": 8,
+      "nb_score": 0.1393,
+      "top5": [
+        "黄泥",
+        "河湾",
+        "西塘",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.1,
+      "w_feature_sub": 0.19,
+      "nb_rank": 8,
+      "nb_score": 0.1382,
+      "top5": [
+        "黄泥",
+        "河湾",
+        "西塘",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.11,
+      "w_feature_sub": 0.199,
+      "nb_rank": 8,
+      "nb_score": 0.1371,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "西塘",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.12,
+      "w_feature_sub": 0.208,
+      "nb_rank": 8,
+      "nb_score": 0.136,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "西塘",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.13,
+      "w_feature_sub": 0.217,
+      "nb_rank": 8,
+      "nb_score": 0.1349,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "西塘",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.14,
+      "w_feature_sub": 0.226,
+      "nb_rank": 8,
+      "nb_score": 0.1337,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "西塘",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.15,
+      "w_feature_sub": 0.235,
+      "nb_rank": 8,
+      "nb_score": 0.1326,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "西塘",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.16,
+      "w_feature_sub": 0.244,
+      "nb_rank": 8,
+      "nb_score": 0.1315,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "西塘",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.17,
+      "w_feature_sub": 0.253,
+      "nb_rank": 8,
+      "nb_score": 0.1304,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "西塘",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.18,
+      "w_feature_sub": 0.262,
+      "nb_rank": 8,
+      "nb_score": 0.1292,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "西塘",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.19,
+      "w_feature_sub": 0.271,
+      "nb_rank": 8,
+      "nb_score": 0.1281,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "西塘",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.2,
+      "w_feature_sub": 0.28,
+      "nb_rank": 8,
+      "nb_score": 0.127,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "西塘",
+        "联星",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.21,
+      "w_feature_sub": 0.289,
+      "nb_rank": 8,
+      "nb_score": 0.1259,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.22,
+      "w_feature_sub": 0.298,
+      "nb_rank": 8,
+      "nb_score": 0.1247,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.23,
+      "w_feature_sub": 0.307,
+      "nb_rank": 8,
+      "nb_score": 0.1236,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.24,
+      "w_feature_sub": 0.316,
+      "nb_rank": 8,
+      "nb_score": 0.1225,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.25,
+      "w_feature_sub": 0.325,
+      "nb_rank": 8,
+      "nb_score": 0.1214,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.26,
+      "w_feature_sub": 0.334,
+      "nb_rank": 8,
+      "nb_score": 0.1203,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.27,
+      "w_feature_sub": 0.343,
+      "nb_rank": 8,
+      "nb_score": 0.1192,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.28,
+      "w_feature_sub": 0.352,
+      "nb_rank": 8,
+      "nb_score": 0.1181,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.29,
+      "w_feature_sub": 0.361,
+      "nb_rank": 8,
+      "nb_score": 0.117,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.3,
+      "w_feature_sub": 0.37,
+      "nb_rank": 8,
+      "nb_score": 0.116,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.31,
+      "w_feature_sub": 0.379,
+      "nb_rank": 8,
+      "nb_score": 0.1149,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.32,
+      "w_feature_sub": 0.388,
+      "nb_rank": 8,
+      "nb_score": 0.1138,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.33,
+      "w_feature_sub": 0.397,
+      "nb_rank": 8,
+      "nb_score": 0.1128,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.34,
+      "w_feature_sub": 0.406,
+      "nb_rank": 8,
+      "nb_score": 0.1118,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.35,
+      "w_feature_sub": 0.415,
+      "nb_rank": 8,
+      "nb_score": 0.1107,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.36,
+      "w_feature_sub": 0.424,
+      "nb_rank": 8,
+      "nb_score": 0.1097,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.37,
+      "w_feature_sub": 0.433,
+      "nb_rank": 8,
+      "nb_score": 0.1087,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.38,
+      "w_feature_sub": 0.442,
+      "nb_rank": 8,
+      "nb_score": 0.1077,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "桐子"
+      ]
+    },
+    {
+      "share_to_feature": 0.39,
+      "w_feature_sub": 0.451,
+      "nb_rank": 8,
+      "nb_score": 0.1067,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "桐子"
+      ]
+    },
+    {
+      "share_to_feature": 0.4,
+      "w_feature_sub": 0.46,
+      "nb_rank": 8,
+      "nb_score": 0.1057,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "桐子"
+      ]
+    },
+    {
+      "share_to_feature": 0.41,
+      "w_feature_sub": 0.469,
+      "nb_rank": 8,
+      "nb_score": 0.1048,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "桐子"
+      ]
+    },
+    {
+      "share_to_feature": 0.42,
+      "w_feature_sub": 0.478,
+      "nb_rank": 8,
+      "nb_score": 0.1038,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "桐子"
+      ]
+    },
+    {
+      "share_to_feature": 0.43,
+      "w_feature_sub": 0.487,
+      "nb_rank": 8,
+      "nb_score": 0.1029,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "桐子"
+      ]
+    },
+    {
+      "share_to_feature": 0.44,
+      "w_feature_sub": 0.496,
+      "nb_rank": 8,
+      "nb_score": 0.1019,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "桐子"
+      ]
+    },
+    {
+      "share_to_feature": 0.45,
+      "w_feature_sub": 0.505,
+      "nb_rank": 8,
+      "nb_score": 0.101,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "桐子"
+      ]
+    },
+    {
+      "share_to_feature": 0.46,
+      "w_feature_sub": 0.514,
+      "nb_rank": 8,
+      "nb_score": 0.1001,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "桐子"
+      ]
+    },
+    {
+      "share_to_feature": 0.47,
+      "w_feature_sub": 0.523,
+      "nb_rank": 8,
+      "nb_score": 0.0992,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "桐子"
+      ]
+    },
+    {
+      "share_to_feature": 0.48,
+      "w_feature_sub": 0.532,
+      "nb_rank": 8,
+      "nb_score": 0.0983,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "西塘",
+        "桐子"
+      ]
+    },
+    {
+      "share_to_feature": 0.49,
+      "w_feature_sub": 0.541,
+      "nb_rank": 8,
+      "nb_score": 0.0975,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.5,
+      "w_feature_sub": 0.55,
+      "nb_rank": 8,
+      "nb_score": 0.0966,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.51,
+      "w_feature_sub": 0.559,
+      "nb_rank": 8,
+      "nb_score": 0.0958,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.52,
+      "w_feature_sub": 0.568,
+      "nb_rank": 8,
+      "nb_score": 0.0949,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.53,
+      "w_feature_sub": 0.577,
+      "nb_rank": 8,
+      "nb_score": 0.0941,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.54,
+      "w_feature_sub": 0.586,
+      "nb_rank": 8,
+      "nb_score": 0.0933,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.55,
+      "w_feature_sub": 0.595,
+      "nb_rank": 8,
+      "nb_score": 0.0925,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.56,
+      "w_feature_sub": 0.604,
+      "nb_rank": 8,
+      "nb_score": 0.0917,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.57,
+      "w_feature_sub": 0.613,
+      "nb_rank": 8,
+      "nb_score": 0.0909,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.58,
+      "w_feature_sub": 0.622,
+      "nb_rank": 8,
+      "nb_score": 0.0901,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.59,
+      "w_feature_sub": 0.631,
+      "nb_rank": 8,
+      "nb_score": 0.0894,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.6,
+      "w_feature_sub": 0.64,
+      "nb_rank": 8,
+      "nb_score": 0.0886,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.61,
+      "w_feature_sub": 0.649,
+      "nb_rank": 8,
+      "nb_score": 0.0879,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.62,
+      "w_feature_sub": 0.658,
+      "nb_rank": 8,
+      "nb_score": 0.0872,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.63,
+      "w_feature_sub": 0.667,
+      "nb_rank": 8,
+      "nb_score": 0.0865,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.64,
+      "w_feature_sub": 0.676,
+      "nb_rank": 8,
+      "nb_score": 0.0858,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.65,
+      "w_feature_sub": 0.685,
+      "nb_rank": 8,
+      "nb_score": 0.0851,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.66,
+      "w_feature_sub": 0.694,
+      "nb_rank": 8,
+      "nb_score": 0.0844,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "西塘"
+      ]
+    },
+    {
+      "share_to_feature": 0.67,
+      "w_feature_sub": 0.703,
+      "nb_rank": 8,
+      "nb_score": 0.0838,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.68,
+      "w_feature_sub": 0.712,
+      "nb_rank": 8,
+      "nb_score": 0.0831,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.69,
+      "w_feature_sub": 0.721,
+      "nb_rank": 8,
+      "nb_score": 0.0825,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.7,
+      "w_feature_sub": 0.73,
+      "nb_rank": 8,
+      "nb_score": 0.0818,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.71,
+      "w_feature_sub": 0.739,
+      "nb_rank": 8,
+      "nb_score": 0.0812,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.72,
+      "w_feature_sub": 0.748,
+      "nb_rank": 8,
+      "nb_score": 0.0806,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.73,
+      "w_feature_sub": 0.757,
+      "nb_rank": 8,
+      "nb_score": 0.08,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.74,
+      "w_feature_sub": 0.766,
+      "nb_rank": 8,
+      "nb_score": 0.0794,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.75,
+      "w_feature_sub": 0.775,
+      "nb_rank": 8,
+      "nb_score": 0.0788,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.76,
+      "w_feature_sub": 0.784,
+      "nb_rank": 8,
+      "nb_score": 0.0783,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.77,
+      "w_feature_sub": 0.793,
+      "nb_rank": 8,
+      "nb_score": 0.0777,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.78,
+      "w_feature_sub": 0.802,
+      "nb_rank": 8,
+      "nb_score": 0.0772,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.79,
+      "w_feature_sub": 0.811,
+      "nb_rank": 8,
+      "nb_score": 0.0766,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.8,
+      "w_feature_sub": 0.82,
+      "nb_rank": 8,
+      "nb_score": 0.0761,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.81,
+      "w_feature_sub": 0.829,
+      "nb_rank": 8,
+      "nb_score": 0.0756,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.82,
+      "w_feature_sub": 0.838,
+      "nb_rank": 8,
+      "nb_score": 0.0751,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.83,
+      "w_feature_sub": 0.847,
+      "nb_rank": 8,
+      "nb_score": 0.0746,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.84,
+      "w_feature_sub": 0.856,
+      "nb_rank": 8,
+      "nb_score": 0.0741,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.85,
+      "w_feature_sub": 0.865,
+      "nb_rank": 8,
+      "nb_score": 0.0736,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.86,
+      "w_feature_sub": 0.874,
+      "nb_rank": 8,
+      "nb_score": 0.0731,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.87,
+      "w_feature_sub": 0.883,
+      "nb_rank": 8,
+      "nb_score": 0.0727,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.88,
+      "w_feature_sub": 0.892,
+      "nb_rank": 8,
+      "nb_score": 0.0722,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.89,
+      "w_feature_sub": 0.901,
+      "nb_rank": 8,
+      "nb_score": 0.0717,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.9,
+      "w_feature_sub": 0.91,
+      "nb_rank": 8,
+      "nb_score": 0.0713,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.91,
+      "w_feature_sub": 0.919,
+      "nb_rank": 8,
+      "nb_score": 0.0709,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.92,
+      "w_feature_sub": 0.928,
+      "nb_rank": 8,
+      "nb_score": 0.0705,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.93,
+      "w_feature_sub": 0.937,
+      "nb_rank": 8,
+      "nb_score": 0.07,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.94,
+      "w_feature_sub": 0.946,
+      "nb_rank": 8,
+      "nb_score": 0.0696,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.95,
+      "w_feature_sub": 0.955,
+      "nb_rank": 8,
+      "nb_score": 0.0692,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.96,
+      "w_feature_sub": 0.964,
+      "nb_rank": 8,
+      "nb_score": 0.0688,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.97,
+      "w_feature_sub": 0.973,
+      "nb_rank": 8,
+      "nb_score": 0.0685,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.98,
+      "w_feature_sub": 0.982,
+      "nb_rank": 8,
+      "nb_score": 0.0681,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 0.99,
+      "w_feature_sub": 0.991,
+      "nb_rank": 8,
+      "nb_score": 0.0677,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    },
+    {
+      "share_to_feature": 1.0,
+      "w_feature_sub": 1.0,
+      "nb_rank": 8,
+      "nb_score": 0.0673,
+      "top5": [
+        "河湾",
+        "黄泥",
+        "联星",
+        "桐子",
+        "石桥"
+      ]
+    }
+  ],
+  "inverse_weight": {
+    "min_share_to_feature": null,
+    "at": null,
+    "max_achievable_rank": 8,
+    "note": "把所有权重都给新坝最强的指标也进不了前 5 ⇒ 这不是权重问题，是数据问题"
+  },
+  "single_indicator_rank_feature": 7,
+  "p_award_unconstrained": {
+    "西塘": 1.0,
+    "新坝": 0.0,
+    "联星": 1.0,
+    "高岭": 0.0,
+    "桐子": 0.0,
+    "河湾": 1.0,
+    "石桥": 1.0,
+    "黄泥": 1.0
+  },
+  "p_award_quota32": {
+    "西塘": 1.0,
+    "新坝": 0.0,
+    "联星": 1.0,
+    "高岭": 0.0,
+    "桐子": 0.0,
+    "河湾": 1.0,
+    "石桥": 1.0,
+    "黄泥": 1.0
+  },
+  "p_xinba_award_unconstrained_mc": 0.0,
+  "p_xinba_award_with_quota32": 0.0,
+  "quota_lift_xinba": 0.0,
+  "quota_steal": {
+    "西塘": 0.0,
+    "新坝": 0.0,
+    "联星": 0.0,
+    "高岭": 0.0,
+    "桐子": 0.0,
+    "河湾": 0.0,
+    "石桥": 0.0,
+    "黄泥": 0.0
+  },
+  "worst_case_test": {
+    "base_combo": [
+      "西塘",
+      "联星",
+      "河湾",
+      "石桥",
+      "黄泥"
+    ],
+    "p_same_after_5pct_noise": 1.0,
+    "p_xinba_still_award": 0.0,
+    "p_lianxing_back_in": 1.0,
+    "mean_total_noise": 2.9999,
+    "mean_total_unconstrained": 2.9994,
+    "loss_pct": 0.02,
+    "p_base_combo_survives_indicator_noise": 0.0,
+    "p_xinba_award_indicator_noise": 0.0
+  },
+  "p_award_indicator_noise": {
+    "西塘": 1.0,
+    "新坝": 0.0,
+    "联星": 0.6198,
+    "高岭": 0.4288,
+    "桐子": 0.0,
+    "河湾": 0.9984,
+    "石桥": 0.953,
+    "黄泥": 1.0
+  },
+  "elapsed_s": 2.31
+}
