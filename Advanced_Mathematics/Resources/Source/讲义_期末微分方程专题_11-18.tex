@@ -138,7 +138,7 @@ $\begin{cases}y'-\left(x+\dfrac2x\right)y+\dfrac x2 y^2=0,\\[2pt] y(\sqrt2)=\ee.
   y(2)=\ee^4-1,\qquad y'(2)=2^3\ee^{4/4}=8\ee^4 .
 \]
 
-\textbf{右段}（$x\ge2$）：齐次方程特征根 $\lambda=1$ 二重；非齐次常数项特解设为 $y^*=A$，代入得 $4A+4=0$，$A=-1$。故
+\textbf{右段}（$x\ge2$）：齐次方程特征根 $\lambda=2$ 二重；非齐次常数项特解设为 $y^*=A$，代入得 $4A+4=0$，$A=-1$。故
 \[
   y=C_1\ee^{2x}+C_2x\ee^{2x}-1 .
 \]
@@ -169,10 +169,10 @@ $\begin{cases}y'-\left(x+\dfrac2x\right)y+\dfrac x2 y^2=0,\\[2pt] y(\sqrt2)=\ee.
 \begin{solution}
 右端是零次齐次式。令 $u=\dfrac yx$，即 $y=ux$，则 $y'=u+xu'$，代入
 \[
-  u+xu'=\frac{1+2u^2}{u}=u+\frac1u
-  \ \Longrightarrow\ x\frac{\D u}{\D x}=\frac1u .
+  u+xu'=\frac{1+2u^2}{u}=2u+\frac1u
+  \ \Longrightarrow\ x\frac{\D u}{\D x}=u+\frac1u=\frac{u^2+1}{u} .
 \]
-分离变量：$u\D u=\dfrac{\D x}x$，得 $\dfrac{u^2}2=\ln x+C$，即 $1+\dfrac{y^2}{x^2}=Cx^2$，整理为
+分离变量：$\dfrac{u\D u}{u^2+1}=\dfrac{\D x}x$，得 $\dfrac12\ln(u^2+1)=\ln x+C$，即 $1+\dfrac{y^2}{x^2}=Cx^2$，整理为
 \[
   x^2+y^2=Cx^4 .
 \]
