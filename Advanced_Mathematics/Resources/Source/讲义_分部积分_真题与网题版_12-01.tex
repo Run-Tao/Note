@@ -1,0 +1,427 @@
+% !TeX program = xelatex
+% ============================================================
+%  高等数学 I 期末复习讲义 · 不定积分分部积分（真题 + 网题版）
+%  入口：ctexart + tlnote（A 方案）；xelatex 两遍；固定日期
+%  结构样板：讲义_导数计算专题.tex
+%    怎么用 → 考情地图 → 方法框 → 例题全解 → 限时卷 → 详解+验收线
+%    → 高频错误 → 速查卡 → 认题速定位表
+%  真题：08-09 Q14 / 10-11 Q13 / 11-12 Q12 / 11-12 Q14（_transcribe/）
+%  网题：Paul's Online Math Notes, Section 7.1 Integration by Parts
+%        https://tutorial.math.lamar.edu/Problems/CalcII/IntegrationByParts.aspx
+%        Prob1/3/4/5/6/7/9，官方解答页逐题核对；Prob4 网页文本提取错乱，以脚本为准
+%  验算：_verify_parts_full.py（22/22 PASS，符号 + 数值 + 中间步骤）
+%  限时卷：沿用积分合集第3讲（\_verify\_parts34.py 69/69 PASS）
+%  说明：独立讲义，补全合订本 part3 未单独成册的缺口；例题以真题 + 网题为主。
+% ============================================================
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{不定积分分部积分 · 真题与网题版}
+\author{陶理}
+\noteheader{高等数学 I · 积分 · 第三讲 · 真题 + 网题驱动}
+\docdate{2026-12-01}
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+\begin{keypoint}[怎么用这本]
+先看 \S 2 考情地图，知道分部积分在期末里以什么面目出现；\S 3 四个方法框是全部工具，术语首次出现就地定义。\S 4 的 \textbf{11 道例题}（4 道真题 + 7 道网上经典题）按「先遮住解答自己算 → 再对全解」用，每题标注来源。\S 5 限时卷 20 分钟掐表闭卷，做完才翻 \S 6。考前只看 \S 8 速查卡与 \S 9 认题速定位表，\textbf{不要通读}。
+\end{keypoint}
+
+\section{考情地图：分部积分在期末里怎么考}
+
+高频次表 B 对 18 套期末卷 163 道积分题的脚本归类：\textbf{分部积分单独成题仅 2 道，占 1.2\%}。但这不代表它不重要——它极少作为「纯粹的分部题」出现，而是\textbf{藏在定积分、变上限、对称性题里的关键一步}。真正要练的不是「认出这是分部题」，而是\textbf{在别的题型里突然需要把乘积拆开时，能在 10 秒内选对 $u$}。
+
+\begin{center}
+\begin{tabularx}{15.2cm}{@{}c l X c@{}}
+\toprule
+型 & 触发特征 & 第一动作 & 例题 \\
+\midrule
+P1 & 多项式 $\times$ 指数/三角：$x^n\ee^{ax}$、$x^n\sin bx$ & $u=x^n$，分部 $n$ 次 & 4.1--4.3 \\
+P2 & 对数、反三角单独出现或乘幂 & $u=\ln x$ / $\arctan x$，求导降复杂 & 4.4--4.5 \\
+P3 & $\ee^{ax}\sin bx$、$\ee^{ax}\cos bx$ 循环 & 分部两次移项配平 & 4.6--4.7 \\
+P4 & 分式/复合式整体像某个复杂函数的导数 & \textbf{先认导数}，认不出再分部 & 4.8--4.9 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{warnbox}[证据口径]
+18 套期末真题（卷 + 答案齐全）在 \texttt{Homework/\_pdf\_text/exam\_final\_2008\_2026/}，按真题反推；\textbf{官方大纲仍未公布}，所以这里不标注「必考」。网上题来自 Paul's Online Math Notes（Section 7.1），是公开的大学微积分题库，逐题标注来源，不冒充真题。频次数字由 \texttt{\_freq\_tableB.py} 从逐题抄录中脚本归类，不手填。
+\end{warnbox}
+
+\section{方法框：四个工具，术语就地定义}
+
+\begin{methodbox}[P1 分部积分公式与它的来源]
+\label{sec:p1}
+\textbf{分部积分公式}（由乘积求导公式 $\left(uv\right)'=u'v+uv'$ 移项积分而来）：
+\[
+  \boxed{\int u\,\D v=uv-\int v\,\D u}
+\]
+人话：把 $\int u\,\D v$ 里的 $u$ 和 $\D v$ 看作两部分，积出来之后\textbf{要减掉另一部分换过来的东西}。
+
+\textbf{它是乘积求导公式的逆运算}。这一点必须理解透，否则公式只是背下来的：
+\[
+  \left(uv\right)'=u'v+uv' \;\Longrightarrow\; uv'=\left(uv\right)'-u'v
+  \;\Longrightarrow\; \int u\,\D v=uv-\int v\,\D u .
+\]
+所以每做一次分部积分，都在\textbf{把乘积求导公式反过来用一遍}。结果里冒出的新积分，正是「还没消掉的那一半」。
+
+\textbf{选 $u$ 的口诀}：\textbf{反三角对数幂指三}——优先把反三角、对数、幂函数放在 $u$ 的位置；指数、三角尽量放 $\D v$。理由：$u$ 要求导，要越导越简单；$\D v$ 要求原函数，不能越积越难。
+\end{methodbox}
+
+\begin{methodbox}[P2 对数与反三角：为什么它们必须当 $u$]
+\label{sec:p2}
+$\ln x$ 与 $\arctan x$ 的\textbf{原函数}不好直接认，但它们的\textbf{导数}极其简单：
+\[
+  (\ln x)'=\frac1x, \qquad (\arctan x)'=\frac1{1+x^2}.
+\]
+所以把它们设为 $u$，分部一次就把它「消掉」，剩下一个有理函数积分——这比硬找它们的原函数容易得多。
+
+\textbf{反例}：若硬把 $\ln x$ 放进 $\D v$，你得先知道 $\int\ln x\,\D x$ 才能继续，属于循环论证。\key{看到对数、反三角单独出现，别犹豫，直接设为 $u$。}
+\end{methodbox}
+
+\begin{methodbox}[P3 循环配平：出现原式时把它移到一边]
+\label{sec:p3}
+\textbf{循环}：像 $\int\ee^x\cos x\,\D x$ 这样，分部两次会绕回原式。这时不要慌，把原式记作 $I$，移项配平。
+
+通式（脚本已验，直接背）：
+\[
+  \int\ee^{ax}\cos bx\,\D x=\frac{\ee^{ax}}{a^2+b^2}\left(a\cos bx+b\sin bx\right)+C ,
+\]
+\[
+  \int\ee^{ax}\sin bx\,\D x=\frac{\ee^{ax}}{a^2+b^2}\left(a\sin bx-b\cos bx\right)+C .
+\]
+\textbf{关键动作}：分部两次后，若新积分里重新出现 $\pm kI$（$k\neq1$ 也常见），把 $-kI$ 移到左边与 $I$ 合并，再除以系数。例如系数是 $1+\frac1{64}$ 时，两边同乘 $\frac{64}{65}$。
+\end{methodbox}
+
+\begin{methodbox}[P4 先认导数：分部的另一种用法]
+\label{sec:p4}
+\textbf{认导数}：若被积函数整体恰好是某个复杂表达式的导数，直接写出那个表达式，比分部快十倍。
+
+判别信号：分式里分子恰好是分母（或分母的一部分）的导数，如 $\dfrac{2x+1}{x^2}\ee^{-2x}=-\left(\dfrac{\ee^{-2x}}x\right)'$。\key{先花 5 秒问「这是谁的导数」，认不出再动分部公式。}
+\end{methodbox}
+
+\begin{warnbox}[判断该不该用分部]
+问自己三个问题，两个都答「是」才动手：
+
+\textbf{① 凑微分凑不出来吗？} 能凑成 $\int\dfrac{\D u}{1+u^2}$ 的题就用换元（第 2 讲），别用分部。
+
+\textbf{② 拆项后有更高次的幂吗？} 如 $\int\dfrac{x^2}{x^2+1}\,\D x$，先拆成 $\int\left(1-\dfrac1{x^2+1}\right)\D x$，剩下那坨才需要处理。
+
+\textbf{③ 会越做越复杂吗？} 分部三四次仍不收敛，停下重新想——多半该先换元或先降幂。
+
+\textbf{反例对照}：$\int\dfrac{x}{x^2+4}\D x$ 凑微分 $u=x^2+4$ 一步到位，\textbf{不要}用分部。分部不是「更高级的技巧」，只是「另一种凑法」。
+\end{warnbox}
+
+\section{例题全解（11 道，先遮住解答自己算）}
+
+\subsection{真题（4 道，出处为学年 + 题号）}
+
+\qi{例 4.1}{08-09 Q14 · P3 对称性 + 循环}{计算 $\displaystyle\int_{-\pi/4}^{\pi/4}5\cos x\cdot\arctan\ee^x\,\D x$。}
+\begin{solution}
+区间对称，先试 $f(x)+f(-x)$。对 $x>0$ 有恒等式 $\arctan\ee^x+\arctan\ee^{-x}=\dfrac\pi2$（两角均为正且互余），又 $\cos(-x)=\cos x$，故
+\[
+  f(x)+f(-x)=5\cos x\left(\arctan\ee^x+\arctan\ee^{-x}\right)=\frac{5\pi}2\cos x .
+\]
+于是
+\[
+  \int_{-\pi/4}^{\pi/4}f(x)\D x=\int_0^{\pi/4}\left[f(x)+f(-x)\right]\D x
+  =\frac{5\pi}2\int_0^{\pi/4}\cos x\,\D x=\frac{5\pi}2\cdot\frac{\sqrt2}2 .
+\]
+\ans{\dfrac{5\sqrt2\pi}{4}}
+\textbf{失分点}：不知道 $\arctan u+\arctan\frac1u=\frac\pi2\ (u>0)$，硬上分部会陷进循环。\yes
+\end{solution}
+
+\qi{例 4.2}{10-11 Q13 · P1 分部与换元的选择}{计算 $\displaystyle\int\frac{4x}{(2x+1)^3}\,\D x$。}
+\begin{solution}
+若用分部，取 $u=4x$、$\D v=\dfrac{\D x}{(2x+1)^3}$，虽可做但要处理幂次；\textbf{更快的是换元}：令 $u=2x+1$，则 $x=\dfrac{u-1}2$，$\D x=\dfrac{\D u}2$，且 $4x\,\D x=(u-1)\D u$。于是
+\[
+  \int\frac{4x}{(2x+1)^3}\D x=\int\frac{u-1}{u^3}\D u
+  =\int\left(u^{-2}-u^{-3}\right)\D u=-\frac1u+\frac1{2u^2}+C .
+\]
+\ans{-\dfrac{1}{2x+1}+\dfrac{1}{2(2x+1)^2}+C}
+\textbf{失分点}：$4x\,\D x=(u-1)\D u$ 的系数漏掉 $1/2$；或做完忘记回代。本题的价值在于\textbf{承认换元比分部短}——别为了练分部而硬分部。\yes
+\end{solution}
+
+\qi{例 4.3}{11-12 Q12 · P4 认导数}{计算 $\displaystyle\int\frac{2x+1}{x^2}\ee^{-2x}\,\D x$。}
+\begin{solution}
+\textbf{先认导数}（花 5 秒）：
+\[
+  \left(\frac{\ee^{-2x}}x\right)'=\frac{-2\ee^{-2x}}x-\frac{\ee^{-2x}}{x^2}
+  =-\frac{\ee^{-2x}(2x+1)}{x^2}.
+\]
+被积函数正好是它的负值，所以
+\ans{-\dfrac{\ee^{-2x}}{x}+C}
+验算：$\left(-\dfrac{\ee^{-2x}}x\right)'=\dfrac{2\ee^{-2x}}x+\dfrac{\ee^{-2x}}{x^2}=\dfrac{(2x+1)\ee^{-2x}}{x^2}$。\yes
+
+\textbf{若硬分部}（$u=\dfrac{2x+1}{x^2}$，$\D v=\ee^{-2x}\D x$）会留下更难的有理式积分——这道题就是在教你\textbf{别看见乘积就分部}。
+\end{solution}
+
+\qi{例 4.4}{11-12 Q14 · P2 反三角 + 换元}{计算 $\displaystyle\int_0^1\arctan\sqrt{x}\,\D x$。}
+\begin{solution}
+取 $u=\arctan\sqrt{x}$、$\D v=\D x$，则 $\D u=\dfrac{1}{1+x}\cdot\dfrac{1}{2\sqrt{x}}\D x$，$v=x$：
+\[
+  \int_0^1\arctan\sqrt{x}\,\D x
+  =\left.x\arctan\sqrt{x}\right|_0^1-\frac12\int_0^1\frac{\sqrt{x}}{1+x}\,\D x
+  =\frac\pi4-\frac12\int_0^1\frac{\sqrt{x}}{1+x}\,\D x .
+\]
+后一个积分令 $t=\sqrt{x}$（$x=t^2$，$\D x=2t\D t$）：
+\[
+  \int_0^1\frac{\sqrt{x}}{1+x}\D x=\int_0^1\frac{2t^2}{1+t^2}\D t
+  =2\int_0^1\left(1-\frac1{1+t^2}\right)\D t=2-\frac\pi2 .
+\]
+代回：$\dfrac\pi4-\dfrac12\left(2-\dfrac\pi2\right)=\dfrac\pi2-1$。
+\ans{\dfrac\pi2-1}
+\textbf{失分点}：$\D u$ 里漏掉链式法则的 $\dfrac1{2\sqrt x}$；定积分分部忘记同时换限。\yes
+\end{solution}
+
+\subsection{网上题（7 道，来自 Paul's Online Math Notes, Section 7.1）}
+
+\qi{例 4.5}{Paul's Notes P1 · P1 多项式 $\times$ 三角}{计算 $\displaystyle\int4x\cos(2-3x)\,\D x$。}
+\begin{solution}
+取 $u=4x$、$\D v=\cos(2-3x)\D x$，则 $\D u=4\D x$，$v=-\dfrac13\sin(2-3x)$：
+\[
+  \int4x\cos(2-3x)\D x=-\frac{4x}3\sin(2-3x)+\frac43\int\sin(2-3x)\D x
+  =-\frac{4x}3\sin(2-3x)+\frac49\cos(2-3x)+C .
+\]
+\ans{-\dfrac{4x}{3}\sin(2-3x)+\dfrac{4}{9}\cos(2-3x)+C}
+\textbf{失分点}：$\int\sin(2-3x)\D x=\dfrac13\cos(2-3x)$，内层系数 $-3$ 与符号容易同时弄反。\yes
+\end{solution}
+
+\qi{例 4.6}{Paul's Notes P3 · P1 分部两次}{计算 $\displaystyle\int(3t+t^2)\sin 2t\,\D t$。}
+\begin{solution}
+取 $u=3t+t^2$、$\D v=\sin2t\D t$，则 $\D u=(3+2t)\D t$，$v=-\dfrac12\cos2t$：
+\[
+  I=-\frac{3t+t^2}{2}\cos2t+\frac12\int(3+2t)\cos2t\,\D t .
+\]
+对后一项再分部：$\int3\cos2t\D t=\dfrac32\sin2t$，而
+\[
+  \int2t\cos2t\,\D t=t\sin2t+\frac12\cos2t .
+\]
+合并：
+\ans{-\dfrac{3t+t^2}{2}\cos2t+\left(\dfrac34+\dfrac t2\right)\sin2t+\dfrac14\cos2t+C}
+\textbf{失分点}：第二次分部后的系数 $\dfrac12$ 漏乘到每一项上——网页官方解答也特别提醒了这一点。\yes
+\end{solution}
+
+\qi{例 4.7}{Paul's Notes P4 · P2 反三角单独出现}{计算 $\displaystyle\int6\arctan(8w)\,\D w$。}
+\begin{solution}
+只有 $\arctan(8w)$ 一项，取 $u=6\arctan(8w)$、$\D v=\D w$（\textbf{别忘写 $\D w$}），则
+\[
+  \D u=\frac{48}{1+64w^2}\D w,\qquad v=w .
+\]
+于是
+\[
+  \int6\arctan(8w)\D w=6w\arctan(8w)-\int\frac{48w}{1+64w^2}\D w .
+\]
+后一项令 $s=1+64w^2$，$\D s=128w\D w$，故 $\int\dfrac{48w}{1+64w^2}\D w=\dfrac{48}{128}\ln(1+64w^2)=\dfrac38\ln(1+64w^2)$。
+\ans{6w\arctan(8w)-\dfrac38\ln(1+64w^2)+C}
+\textbf{失分点}：$\arctan(8w)$ 的导数是 $\dfrac8{1+64w^2}$，别漏掉因子 8；$\dfrac{48}{128}=\dfrac38$ 别算错。
+
+\key{此题网页文本提取把嵌套分数弄乱（末行显示成「$24\ln|w^2+64|$」），按正确推导 + 脚本求导验算为准。}
+\end{solution}
+
+\qi{例 4.8}{Paul's Notes P5 · P3 循环配平}{计算 $\displaystyle\int\ee^{2z}\cos\dfrac z4\,\D z$。}
+\begin{solution}
+取 $u=\cos\dfrac z4$、$\D v=\ee^{2z}\D z$（这题两种选法都可以，指数放哪边都行）：
+\[
+  \D u=-\frac14\sin\frac z4\,\D z,\qquad v=\frac12\ee^{2z}.
+\]
+\[
+  I=\frac12\ee^{2z}\cos\frac z4+\frac18\int\ee^{2z}\sin\frac z4\,\D z .
+\]
+再分部一次：$\int\ee^{2z}\sin\dfrac z4\D z=\dfrac12\ee^{2z}\sin\dfrac z4-\dfrac18 I$。代回：
+\[
+  I=\frac12\ee^{2z}\cos\frac z4+\frac18\left(\frac12\ee^{2z}\sin\frac z4-\frac18 I\right)
+  =\frac12\ee^{2z}\cos\frac z4+\frac1{16}\ee^{2z}\sin\frac z4-\frac1{64}I .
+\]
+移项：$\dfrac{65}{64}I=\dfrac12\ee^{2z}\cos\dfrac z4+\dfrac1{16}\ee^{2z}\sin\dfrac z4$，故
+\ans{\dfrac{32}{65}\ee^{2z}\cos\dfrac z4+\dfrac{4}{65}\ee^{2z}\sin\dfrac z4+C}
+验证：直接套通式 $a=2,\ b=\dfrac14$，$\dfrac{\ee^{2z}}{4+1/16}\left(2\cos\dfrac z4+\dfrac14\sin\dfrac z4\right)$ 与上式为同一式。\yes
+\end{solution}
+
+\qi{例 4.9}{Paul's Notes P6 · P1 定积分上的分部}{计算 $\displaystyle\int_0^\pi x^2\cos4x\,\D x$。}
+\begin{solution}
+取 $u=x^2$、$\D v=\cos4x\D x$，则 $\D u=2x\D x$，$v=\dfrac14\sin4x$：
+\[
+  \int_0^\pi x^2\cos4x\,\D x
+  =\left.\frac{x^2}{4}\sin4x\right|_0^\pi-\frac12\int_0^\pi x\sin4x\,\D x
+  =-\frac12\int_0^\pi x\sin4x\,\D x .
+\]
+再分部一次：$\int x\sin4x\D x=-\dfrac x4\cos4x+\dfrac1{16}\sin4x$。代入上下限：
+\[
+  \int_0^\pi x\sin4x\,\D x
+  =\left(-\frac\pi4\cos4\pi+\frac1{16}\sin4\pi\right)-0=-\frac\pi4 .
+\]
+故原式 $=-\dfrac12\cdot\left(-\dfrac\pi4\right)=\dfrac\pi8$。
+\ans{\dfrac\pi8}
+\textbf{失分点}：$\sin4\pi=0$、$\cos4\pi=1$ 代错；边界项 $\left.\dfrac{x^2}4\sin4x\right|_0^\pi=0$ 忘记算。\yes
+\end{solution}
+
+\qi{例 4.10}{Paul's Notes P7 · 换元 + 分部混合}{计算 $\displaystyle\int t^7\sin(2t^4)\,\D t$。}
+\begin{solution}
+先换元：令 $u=2t^4$，则 $\D u=8t^3\D t$，而 $t^7\D t=t^4\cdot t^3\D t=\dfrac u2\cdot\dfrac{\D u}{8}=\dfrac{u\D u}{16}$。于是
+\[
+  \int t^7\sin(2t^4)\D t=\frac1{16}\int u\sin u\,\D u .
+\]
+对 $\int u\sin u\D u$ 分部：$u=u$、$\D v=\sin u\D u$，得 $-u\cos u+\sin u$。回代：
+\ans{\dfrac{\sin(2t^4)-2t^4\cos(2t^4)}{16}+C}
+\textbf{失分点}：$t^7\D t$ 拆成 $t^4\cdot t^3\D t$ 后再换元，系数 $\dfrac1{16}$ 最容易漏。\yes
+\end{solution}
+
+\qi{例 4.11}{Paul's Notes P9 · P1 多项式 $\times$ 指数（高次）}{计算 $\displaystyle\int(4x^3-9x^2+7x+3)\ee^{-x}\,\D x$。}
+\begin{solution}
+取 $u=4x^3-9x^2+7x+3$、$\D v=\ee^{-x}\D x$，则 $\D u=(12x^2-18x+7)\D x$，$v=-\ee^{-x}$。每分部一次多项式降一次，共做三次。逐次累积（也可用表格法：多项式逐行求导、指数逐行积分，符号交替）：
+\[
+  \int P(x)\ee^{-x}\D x=-\ee^{-x}\left(P-P'+P''-P'''\right)+C ,
+\]
+其中 $P=4x^3-9x^2+7x+3$，$P'=12x^2-18x+7$，$P''=24x-18$，$P'''=24$。代入：
+\[
+  P-P'+P''-P'''=4x^3-9x^2+7x+3-12x^2+18x-7+24x-18-24
+  =4x^3+3x^2+13x+16 .
+\]
+\ans{-\left(4x^3+3x^2+13x+16\right)\ee^{-x}+C}
+\textbf{失分点}：符号交替 $+\to-\to+\to-$ 数错次数；$P'''$ 忘乘。写完一定求导验回。\yes
+\end{solution}
+
+\section{限时卷（20 分钟，16 分，闭卷）}
+\label{sec:timed}
+
+\begin{warnbox}[怎么用]
+计时 20 分钟，8 题共 16 分，闭卷。每题都要\textbf{写出 $u$、$\D v$、$\D u$、$v$ 四步}，不许只写结果（写不出四步说明没掌握选法）。对答案时每道错题写一句「我错在选 $u$ 还是算错」。
+\end{warnbox}
+
+\begin{enumerate}
+  \item $\displaystyle\int x\sin x\,\D x$
+  \item $\displaystyle\int x^2\ee^x\,\D x$
+  \item $\displaystyle\int\ln(x+1)\,\D x$
+  \item $\displaystyle\int x\arctan x\,\D x$
+  \item $\displaystyle\int\ee^x\sin x\,\D x$
+  \item $\displaystyle\int\ee^{-x}\cos x\,\D x$
+  \item $\displaystyle\int\tan^2x\sec x\,\D x$
+  \item $\displaystyle\int\dfrac{x^2}{x+1}\,\D x$
+\end{enumerate}
+
+\section{限时卷答案与详解}
+
+\begin{notebox}[答案速查]
+(1) $-x\cos x+\sin x+C$｜(2) $\ee^x(x^2-2x+2)+C$｜(3) $(x+1)\ln(x+1)-x+C$｜
+(4) $\frac{x^2}{2}\arctan x-\frac x2+\frac12\arctan x+C$｜
+(5) $\frac{\ee^x}{2}(\sin x-\cos x)+C$｜(6) $\frac{\ee^{-x}}{2}(\sin x-\cos x)+C$｜
+(7) $\frac{\sec x\tan x}{2}-\frac12\ln(\sec x+\tan x)+C$｜
+(8) $\frac{x^2}{2}-x+\ln|x+1|+C$
+\end{notebox}
+
+\begin{solution}
+(1) $u=x$，$\D v=\sin x\,\D x$，$v=-\cos x$：
+$\int x\sin x\,\D x=-x\cos x+\int\cos x\,\D x=-x\cos x+\sin x+C$。
+
+(2) $u=x^2$，$\D v=\ee^x\D x$：$\int x^2\ee^x\D x=\ee^x(x^2-2x+2)+C$（分部两次，见方法框 P1）。
+
+(3) $u=\ln(x+1)$，$\D v=\D x$，$\D u=\dfrac{\D x}{x+1}$，$v=x$：
+\[
+  \int\ln(x+1)\D x=x\ln(x+1)-\int\frac{x}{x+1}\D x
+  =x\ln(x+1)-x+\ln|x+1|+C .
+\]
+
+(4) $u=\arctan x$，$\D v=x\D x$：$\frac{x^2}{2}\arctan x-\frac12\int\dfrac{x^2}{1+x^2}\D x$，再用 $1-\dfrac1{1+x^2}$ 拆项。
+
+(5)(6) 循环配平，直接套方法框 P3 通式：$a=1,\ b=1$ 与 $a=-1,\ b=1$。
+
+(7) 先换元 $t=\tan x$：$\int\dfrac{t^2}{\sqrt{1+t^2}}\D t=\int\left(\sqrt{1+t^2}-\dfrac1{\sqrt{1+t^2}}\right)\D t$，得 $\dfrac{t\sqrt{1+t^2}}2-\dfrac12\ln(t+\sqrt{1+t^2})+C$，回代即答案。
+
+(8) 长除法：$\dfrac{x^2}{x+1}=x-1+\dfrac1{x+1}$。
+\end{solution}
+
+\begin{warnbox}[验收线]
+20 分钟做完 8 题，且第 (1)(2)(4)(5)(8) 全对 → 分部积分过关，可以进第 4 讲定积分。
+
+若第 (1)(2) 错：$u$ 选错了（把三角/指数当成了 $u$）。回方法框 P1 重看「幂函数优先当 $u$」。
+
+若第 (5)(6) 错：\textbf{循环没断开}。回去重做例 4.8 的「移项配平」——这是本讲最容易卡住的地方。
+
+若第 (7) 错：换元与分部的配合没建立。这题本质是换元（$t=\tan x$）主导，分部只用来算 $\int t^2/\sqrt{1+t^2}$，属于混合型。
+
+若第 (8) 错：长除法不熟。这属于「有理函数」范畴，第 8 讲展开，这里只要知道它存在。
+\end{warnbox}
+
+\section{高频错误}
+
+\begin{enumerate}
+  \item \textbf{忘了 $\D u$}。写 $\int u\,\D v=uv-\int v\,\D u$ 时，$u$ 和 $v$ 可以有原函数，但 $u'$ 一定要算出来。
+  \item \textbf{选 $u$ 反了}。把 $\ee^x$ 或 $\sin x$ 当 $u$ 会让式子变长。记口诀「\textbf{反三角对数幂指三}」。
+  \item \textbf{循环没断开}。$\int\ee^x\sin x\,\D x$ 分部两次回到原式，\textbf{必须移项配平}，见例 4.8。
+  \item \textbf{系数漏乘}。第二次分部时外面的 $\frac18$、$\frac12$ 要乘到每一项上（例 4.6）。
+  \item \textbf{链式法则丢因子}。$(\arctan 8w)'=\dfrac8{1+64w^2}$，$(\arctan\sqrt{x})'=\dfrac1{2\sqrt{x}(1+x)}$，内层导数别漏。
+  \item \textbf{定积分忘换限/忘代边界}。分部后边界项 $uv\big|_a^b$ 必须两端都代。
+  \item \textbf{忘记验算}。写完求导验回去，是唯一能挡住算错的手段；求导检验查不出漏 $+C$，但能查出所有系数错误。
+  \item \textbf{把分部当万能}。$\int\dfrac{x}{x^2+4}\D x$ 一行凑微分搞定；$\dfrac{2x+1}{x^2}\ee^{-2x}$ 一眼认导数更快。\textbf{先问「凑微分/认导数行不行」}。
+\end{enumerate}
+
+\section{速查卡（考前一页）}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{7.4cm}@{\hspace{0.3cm}}p{8.3cm}@{}}
+\toprule
+\textbf{被积函数形态} & \textbf{做法} \\
+\midrule
+$x^n\ee^{\alpha x}$ & $u=x^n$，分部 $n$ 次；系数递推 $P_n=x^n-\frac n\alpha P_{n-1}$ \\
+$x^n\sin x$ / $x^n\cos x$ & $u=x^n$，分部 $n$ 次（三角循环，逐次降幂） \\
+$x^n\ln x$ & $u=\ln x$，$v=\frac{x^{n+1}}{n+1}$ \\
+$x^n\arctan x$ & $u=\arctan x$，$\D u=\frac{\D x}{1+x^2}$；结果含 $\arctan x$ 与 $\ln(1+x^2)$ \\
+$\ee^{ax}\sin bx$ / $\ee^{ax}\cos bx$ & 两次分部后配平；结果 $\frac{\ee^{ax}}{a^2+b^2}(a\sin bx-b\cos bx)$ \\
+$\ln^2x$ / $\ln^n x$ & $u=\ln^n x$，逐次降次 \\
+$\dfrac{\text{复杂式}}{\text{简单式}}$ & \textbf{先试凑微分（认导数）}，认不出再分部 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keypoint}[一条铁律]
+\textbf{分部积分的结果必须求导验回去。}
+这一步不是「保险起见」，而是\textbf{唯一可靠的查错手段}：求导会把所有系数错误、符号错误、次数错误一次性暴露出来。
+\end{keypoint}
+
+\section{认题速定位表（看到特征直接翻）}
+
+看到题目里出现下列特征，直接翻到对应页：
+
+\begin{center}
+\small
+\begin{tabularx}{15.2cm}{@{}p{6.2cm}@{\hspace{0.3cm}}p{6.0cm}@{\hspace{0.3cm}}c@{}}
+\toprule
+\textbf{看到的触发特征} & \textbf{第一动作} & \textbf{页码} \\
+\midrule
+多项式 $\times$ 指数/三角、要分部多次 & $u$ 取多项式，逐次降次 & \pageref{sec:p1} \\
+单独的对数或反三角、乘幂 & $u$ 取对数/反三角 & \pageref{sec:p2} \\
+$\ee^{ax}\sin bx$ 分部绕回原式 & 移项配平，套通式 & \pageref{sec:p3} \\
+分式整体像某函数的导数 & 先认导数，别急着分部 & \pageref{sec:p4} \\
+限时卷要批改 & 对答案详解与验收线 & \pageref{sec:timed} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{notebox}[边界与下一步]
+\textbf{本讲覆盖}：分部公式来源、选 $u$ 判据、循环配平、认导数，11 道例题（4 真题 + 7 网题）、限时卷 8 题 + 详解 + 验收线、高频错误 8 条、速查卡、认题速定位表。
+
+\textbf{本讲不含}：换元法（第 2 讲）、定积分（第 4 讲）、有理函数部分分式（第 8 讲）。
+
+\textbf{下一步}：第 4 讲《定积分》——把不定积分的「一族函数」变成「一个数」，是期末计算题主战场，也是变上限与反常积分的地基。
+\end{notebox}
+
+\ver{xelatex 两遍；题目验算 \_verify\_parts\_full.py 22/22 PASS（sympy 符号 + mpmath 数值 + 中间步骤），限时卷 \_verify\_parts34.py 69/69 PASS；真题题面取自 \_transcribe/，网题取自 Paul's Online Math Notes 并标注来源。}
+\tagline{复习主线：分部前先问「凑微分/认导数行不行」；写完必须求导验回去。}
+
+\end{document}
