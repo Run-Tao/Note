@@ -1,0 +1,371 @@
+% !TeX program = xelatex
+% ============================================================
+%  高等数学 I 期末复习讲义 · 微分方程专题（完整版）
+%  入口：ctexart + tlnote（A 方案）；xelatex 两遍；固定日期
+%  结构样板：讲义_导数计算专题.tex
+%    怎么用 → 考情地图 → 方法框 → 例题全解 → 限时卷 → 详解+验收线
+%    → 高频错误 → 速查卡 → 认题速定位表
+%  依据：近三年期末真题（23-24 第17题、24-25 第16/17题、25-26 第16/17题）
+%        两年选择第4题（特解形式设定，2/3）
+%  验算脚本：_verify_ode_full.py（79/79 PASS，含中间推导步骤）
+%  注意：25-26 压轴的 sympy dsolve 级数解在本方程上不成立，用降阶法独立求得
+% ============================================================
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{微分方程专题 · 完整版}
+\author{陶理}
+\noteheader{高等数学 I · 期末复习 · 真题证据驱动}
+\docdate{2026-12-01}
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+\begin{keypoint}[怎么用这本]
+本讲义是\textbf{题面 + 完整解答}，按 \S 3 的例题顺序做，\textbf{先遮住解答自己算}；\S 4 限时卷 20 分钟掐表，做完再翻 \S 5。方法口诀与错因回炉看 \S 7 高频错误，考前只看 \S 8 速查卡与 \S 9 认题速定位表，\textbf{不要在考前通读本讲义}。
+\end{keypoint}
+
+\section{考情与知识地图}
+
+期末三年里微分方程的覆盖面：选择题第 4 题两年考\textbf{特解形式设定}；第 16、17 题大题 3/3 都考，共 \textbf{18 分}。题型逐年升级——2023--24 伯努利方程、2024--25 可降阶 + 分段衔接、2025--26 齐次方程 + 已知特解反求方程。本讲义只讲这六种真题形态，不扩展到考纲未确认的类型。
+
+\begin{center}
+\begin{tabularx}{15.2cm}{@{}c l X c@{}}
+\toprule
+型 & 触发特征 & 第一动作 & 例题 \\
+\midrule
+S0 & 选择第 4 题，问特解应设为 & 查特征根重数，只设待定系数 & 3.1 \\
+S1 & $y''=f(x,y')$，缺 $y$ & 令 $t=y'$ 降为一阶 & 3.2 \\
+S2 & $y'+P(x)y=Q(x)y^n$ & 令 $z=y^{1-n}$ 化线性 & 3.3 \\
+S3 & 分段给出两段方程 + 光滑 & 两段各解，用两个衔接条件定常数 & 3.4 \\
+S4 & $y'=f(y/x)$，右端零次齐次 & 令 $u=y/x$ 分离变量 & 3.5 \\
+S5 & 已知一个特解 $y_1$，求通解 & 先反求 $p(x)$，再降阶找 $y_2$ & 3.6 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{methodbox}[动笔前三问：六型通用]
+\textbf{(1) 判类型}：右端缺 $y$？是 $y^n$？是 $y/x$ 的函数？\quad \textbf{(2) 设变换}：$t=y'$ / $z=y^{1-n}$ / $u=y/x$ / $y=u y_1$。\quad \textbf{(3) 代回验残差}：把解代进原方程，残差必须为 0。\\
+这三句写在答题纸第一行，既是给分点，也是防错闸门。变系数方程尤其不能跳过第 (3) 步。
+\end{methodbox}
+
+\begin{warnbox}[难度定位]
+这不是「套公式」的 8 分。2024--25 第 17 题要先解一阶方程、再解二阶常系数、再用两个衔接条件联立定常数；2025--26 第 17 题要先由已知特解反求 $p(x)$，再用降阶法找第二个基解。按真题实际难度写，不降档。
+\end{warnbox}
+
+\section{六型方法框}
+
+\begin{keypoint}[S0 特解形式设定（选择题）]
+\label{sec:s0}
+\textbf{待定系数法}：设特解时只写\textbf{待定系数}，绝不写任意常数。对 $y''+py'+qy=f(x)$，先解特征方程 $\lambda^2+p\lambda+q=0$，再按 $f(x)$ 查重数 $k$：
+\begin{center}\small
+\begin{tabular}{p{4.6cm}p{10.2cm}}
+\toprule
+$f(x)$ & 设 $y^*$ \\
+\midrule
+$P_n(x)\ee^{\alpha x}$ & $x^k Q_n(x)\ee^{\alpha x}$，$k=\alpha$ 作为特征根的重数 \\
+$\ee^{\alpha x}(P_l\cos\beta x+P_m\sin\beta x)$ & $x^k\ee^{\alpha x}(A\cos\beta x+B\sin\beta x)$，$k=\alpha\pm\beta\mathrm{i}$ 的重数 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{keypoint}
+
+\begin{keypoint}[S1 可降阶 $y''=f(x,y')$]
+\label{sec:s1}
+方程\textbf{缺 $y$}，令 $t=y'$，则 $t'=f(x,t)$ 降为一阶方程。解出 $t$ 后再积分一次得 $y$。两次积分各出一个常数，第二次的常数要重新命名。
+\end{keypoint}
+
+\begin{keypoint}[S2 伯努利方程]
+\label{sec:s2}
+形如 $y'+P(x)y=Q(x)y^n$（$n\ne0,1$）。\textbf{伯努利方程}的标准化变换是令 $z=y^{1-n}$，则 $z'=(1-n)y^{-n}y'$，原式除以 $y^n$ 后化为 $z'$ 的一阶线性方程。$n=2$ 时就是 $z=1/y$。
+\end{keypoint}
+
+\begin{keypoint}[S3 分段微分方程的光滑衔接]
+\label{sec:s3}
+「\textbf{光滑曲线}」= 函数连续 \textbf{且} 导数连续，所以在分段点有\textbf{两个}衔接条件，恰好定出两个常数。若题目只说「连续」，只能得到一个方程，这时要回头看是否有别的条件。
+\end{keypoint}
+
+\begin{keypoint}[S4 齐次方程]
+\label{sec:s4}
+若右端可写成 $f(y/x)$（即 $y,x$ 的零次齐次式），令 $u=y/x$，即 $y=ux$，则 $y'=u+xu'$，代入后通常可分离变量。注意\textbf{齐次}在这里指「零次齐次函数」，与线性方程的「齐次/非齐次」是不同语境。
+\end{keypoint}
+
+\begin{keypoint}[S5 已知特解反求与降阶法]
+\label{sec:s5}
+已知一个基解 $y_1$，求第二个用\textbf{降阶法}：令 $y=u(x)\,y_1$，代入原方程后 $u$ 不出现（只剩 $u',u''$），于是令 $w=u'$ 化为一阶方程解出 $w$，再积分得 $u$，最后 $y_2=u y_1$。
+\end{keypoint}
+
+\section{例题六道（真题原型，先做再看解）}
+
+\begin{exa}[S0 \quad 选择第 4 题（24--25、25--26 同构）]
+方程 $y''-4y'+4y=(x^2+1)\ee^{2x}$ 的特解应设为？
+\end{exa}
+\begin{solution}
+特征方程 $\lambda^2-4\lambda+4=0$，$\lambda=2$ 为\textbf{二重根}。右端 $\alpha=2$ 恰是二重根，$P_2(x)=x^2+1$ 为二次，故
+\[
+  y^*=x^2(Ax^2+Bx+C)\ee^{2x} .
+\]
+\textbf{常见错项}：漏 $x^2$（没查重根）、把 $Q_2$ 设成一次、或设成 $Ax^2+Bx+C$ 不带 $\ee^{2x}$。
+\end{solution}
+
+\begin{exa}[S1 \quad 2024--25 期末第 16 题（8 分）]
+求可降阶的微分方程 $y''-\dfrac1x y'-x\sin x=0$ 的通解。
+\end{exa}
+\begin{solution}
+方程缺 $y$，令 $t=y'$，则 $t'-\dfrac1x t=x\sin x$（一阶线性）。积分因子
+\[
+  \ee^{\int-\frac1x\D x}=\ee^{-\ln x}=\frac1x ,
+\]
+两边乘 $\frac1x$：
+\[
+  \left(\frac tx\right)'=\sin x \ \Longrightarrow\ \frac tx=-\cos x+C
+  \ \Longrightarrow\ t=-x\cos x+Cx .
+\]
+再积分一次：
+\[
+  y=\int(-x\cos x+Cx)\D x=-x\sin x-\cos x+\frac C2x^2+C_2 .
+\]
+把 $\frac C2$ 记作 $C_1$：
+\par\noindent{\color{tlblue}\textbf{答案：} $y=-x\sin x-\cos x+C_1x^2+C_2$}
+{\color{gray}\textbf{验算}：$y''=x\sin x-\cos x+2C_1$，$\frac1x y'=-\cos x+2C_1$，相减恰为 $x\sin x\,\checkmark$。脚本残差为 0。}
+\end{solution}
+
+\begin{warnbox}[S1 失分点]
+\textbf{① 积分因子符号}：$\int-\frac1x\D x=-\ln x$，因子是 $\frac1x$ 不是 $x$；\textbf{② 两次积分的常数}：第一次的 $C$ 积分后变成 $\frac C2x^2$，要重新命名为 $C_1$，别写成 $Cx^2$ 又沿用同一个 $C$。
+\end{warnbox}
+
+\begin{exa}[S2 \quad 2023--24 期末第 17 题（10 分）]
+求解初值问题
+$\begin{cases}y'-\left(x+\dfrac2x\right)y+\dfrac x2 y^2=0,\\[2pt] y(\sqrt2)=\ee.\end{cases}$
+\end{exa}
+\begin{solution}
+这是伯努利方程 $y'+P(x)y=Q(x)y^n$（$n=2$）。令 $z=\dfrac1y$，则 $z'=-\dfrac{y'}{y^2}$，原式除以 $y^2$ 得
+\[
+  -\frac{y'}{y^2}+\left(x+\frac2x\right)\frac1y=\frac x2
+  \ \Longrightarrow\ z'+\left(x+\frac2x\right)z=\frac x2 .
+\]
+一阶线性：积分因子 $\ee^{\int(x+\frac2x)\D x}=\ee^{x^2/2}x^2$，于是
+\[
+  \left(z\,x^2\ee^{x^2/2}\right)'=\frac x2\cdot x^2\ee^{x^2/2}
+  =\frac{x^3}{2}\ee^{x^2/2} .
+\]
+令 $u=\dfrac{x^2}{2}$，则 $x^3\D x=2u\D u$，右端积分为 $\int u\ee^u\D u=(u-1)\ee^u+C$。故
+\[
+  z=\frac{(u-1)\ee^u+C}{x^2\ee^{x^2/2}}
+  =\frac{x^2-2}{2x^2}+\frac{C\ee^{-x^2/2}}{x^2} .
+\]
+由 $y(\sqrt2)=\ee$ 得 $z(\sqrt2)=\ee^{-1}$；此时 $u=1$、第一项为 0，故 $\dfrac{C\ee^{-1}}2=\ee^{-1}$，即 $C=2$。回代 $y=1/z$：
+\par\noindent{\color{tlblue}\textbf{答案：}}
+\[ y=\frac{1}{\dfrac{x^2-2}{2x^2}+\dfrac{2\ee^{-x^2/2}}{x^2}}
+=\frac{2x^2}{(x^2-2)+4\ee^{-x^2/2}} \]
+{\color{gray}\textbf{核对答案册}：答案册写 $y=\dfrac1{2\ee^{-x^2/2}/x^2-1/x^2+1/2}$，与上式等价。脚本验残差为 0、初值为 $\ee$。}
+\end{solution}
+
+\begin{exa}[S3 \quad 2024--25 期末第 17 题（10 分）]
+当 $x\le2$ 时 $y(x)$ 满足 $y'=x^3(1+y)$；当 $x\ge2$ 时满足 $y''-4y'+4y+4=0$。若 $y=y(x)$ 为光滑曲线且经过原点，求 $x=4$ 时 $y$ 的值。
+\end{exa}
+\begin{solution}
+\textbf{左段}（$x\le2$）：分离变量
+\[
+  \frac{\D y}{1+y}=x^3\D x\ \Longrightarrow\ \ln(1+y)=\frac{x^4}4+C .
+\]
+过原点 $\Rightarrow C=0$，故 $y=\ee^{x^4/4}-1$。于是
+\[
+  y(2)=\ee^4-1,\qquad y'(2)=2^3\ee^{4/4}=8\ee^4 .
+\]
+\textbf{右段}（$x\ge2$）：齐次方程特征根 $\lambda=2$ 二重；非齐次常数项特解设为 $y^*=A$，代入得 $4A+4=0$，$A=-1$。故
+\[
+  y=C_1\ee^{2x}+C_2x\ee^{2x}-1 .
+\]
+\textbf{光滑衔接}：在 $x=2$ 处函数值与导数连续。
+\[
+  y(2)=C_1\ee^4+2C_2\ee^4-1=\ee^4-1 \ \Longrightarrow\ C_1+2C_2=1 ,
+\]
+\[
+  y'(x)=(2C_1+C_2+2C_2x)\ee^{2x},\quad
+  y'(2)=(2C_1+5C_2)\ee^4=8\ee^4 \ \Longrightarrow\ 2C_1+5C_2=8 .
+\]
+解得 $C_1=-11,\ C_2=6$，故 $y=-11\ee^{2x}+6x\ee^{2x}-1$，
+\[
+  y(4)=-11\ee^8+24\ee^8-1=13\ee^8-1 .
+\]
+\par\noindent{\color{tlblue}\textbf{答案：} $y(4)=13\ee^8-1$}
+{\color{gray}脚本已逐项验证：左段方程、两个衔接值、右段方程残差与最终值，全部为 0。}
+\end{solution}
+
+\begin{exa}[S4 \quad 25--26 期末第 16 题（8 分）]
+求微分方程 $\dfrac{\D y}{\D x}=\dfrac{x^2+2y^2}{xy}$ 满足初值 $y(1)=1$ 的解。
+\end{exa}
+\begin{solution}
+右端是零次齐次式。令 $u=\dfrac yx$，即 $y=ux$，则 $y'=u+xu'$，代入
+\[
+  u+xu'=\frac{1+2u^2}{u}=2u+\frac1u
+  \ \Longrightarrow\ x\frac{\D u}{\D x}=u+\frac1u=\frac{u^2+1}{u} .
+\]
+分离变量：$\dfrac{u\D u}{u^2+1}=\dfrac{\D x}x$，得 $\dfrac12\ln(u^2+1)=\ln x+C$，即 $1+\dfrac{y^2}{x^2}=Cx^2$，整理为
+\[
+  x^2+y^2=Cx^4 .
+\]
+由 $y(1)=1$ 得 $C=2$，故 $y^2=2x^4-x^2$，取正支：
+\par\noindent{\color{tlblue}\textbf{答案：} $y=x\sqrt{2x^2-1}$}
+{\color{gray}脚本验残差为 0、初值为 1，并在 $x=1.3$ 做数值导数交叉验证。注意 $x>1/\sqrt2$ 才有实值，解的定义域要写。}
+\end{solution}
+
+\begin{exa}[S5 \quad 25--26 期末第 17 题（10 分）]
+设 $y=\dfrac1x$ 是微分方程
+$x^2(x+2)y''+p(x)y'-(x^2+4x+2)y=0$ 的解，求该方程的通解。
+\end{exa}
+\begin{solution}
+\textbf{第一步：反求 $p(x)$。} 把 $y=\frac1x,\ y'=-\frac1{x^2},\ y''=\frac2{x^3}$ 代入：
+\[
+  x^2(x+2)\cdot\frac2{x^3}+p(x)\left(-\frac1{x^2}\right)-(x^2+4x+2)\frac1x=0 .
+\]
+整理得 $\dfrac{2(x+2)-(x^2+4x+2)}{x}=\dfrac{-x^2-2x+2}{x}$，故
+\[
+  -\frac{p(x)}{x^2}+\frac{-x^2-2x+2}{x}=0\ \Longrightarrow\ p(x)=-x^3-2x^2+2x .
+\]
+\textbf{第二步：已知一个基解求第二个（降阶法）。} 令 $y=\dfrac ux$，其中 $u=u(x)$。代入原方程化简后得
+\[
+  x(x+2)u''-(x^2+4x+2)u'=0 .
+\]
+令 $w=u'$，则
+\[
+  \frac{w'}w=\frac{x^2+4x+2}{x(x+2)}
+  =1+\frac1x+\frac1{x+2},
+\]
+积分得 $w=\ee^x\,x(x+2)$。再积分：
+\[
+  u=\int \ee^x(x^2+2x)\D x=x^2\ee^x ,
+\]
+故第二个基解 $y_2=\dfrac ux=x\ee^x$。
+\par\noindent{\color{tlblue}\textbf{答案：} $p(x)=-x^3-2x^2+2x$，通解 $y=\dfrac{C_1}{x}+C_2x\ee^x$}
+\end{solution}
+
+\begin{warnbox}[本题最重要的发现]
+符号工具 \texttt{dsolve} 对本题给出级数形式通解 $C_2x+C_1/x$，但把 $y=x$ 代入正确方程，残差是 $-2x^2(x+3)\neq0$——\textbf{这个级数解不成立}。变系数方程不要盲信符号工具的级数输出，要用降阶法独立求基解并代回验证。
+\end{warnbox}
+
+\section{限时卷（20 分钟，20 分，遮住 \S 5）}
+\label{sec:timed}
+
+\begin{enumerate}
+  \item[1.]（2 分）方程 $y''+2y'+5y=\ee^{-x}\cos 2x$ 的特解应设为\rule{2.2cm}{0.4pt}。
+  \item[2.]（3 分）求可降阶方程 $y''-\dfrac1x y'=x^2$ 的通解。
+  \item[3.]（3 分）求伯努利方程 $y'+\dfrac2x y=x^3y^2$ 的通解。
+  \item[4.]（3 分）求 $y'=\dfrac{x^2+y^2}{xy}$ 满足 $y(1)=2$ 的解。
+  \item[5.]（3 分）设 $y=x^2$ 是 $x^2y''+p(x)y'-6y=0$ 的解，求 $p(x)$ 与通解。
+  \item[6.]（2 分）求 $y'+\dfrac1x y=x$ 满足 $y(1)=1$ 的特解。
+  \item[7.]（2 分）求可降阶方程 $y''=1+(y')^2$ 的通解。
+  \item[8.]（2 分）求 $y''-3y'+2y=2\ee^x$ 的通解。
+\end{enumerate}
+
+\section{限时卷答案与详解}
+
+\textbf{1.}\quad 特征方程 $\lambda^2+2\lambda+5=0$，$\lambda=-1\pm2\mathrm{i}$。右端 $\alpha\pm\beta\mathrm{i}=-1\pm2\mathrm{i}$ 恰是单根（$k=1$），故 $y^*=x\ee^{-x}(A\cos2x+B\sin2x)$。
+
+\textbf{2.}\quad 令 $t=y'$，则 $t'-\dfrac1x t=x^2$，乘积分因子 $\frac1x$ 得 $\left(\dfrac tx\right)'=x$，故 $\dfrac tx=\dfrac{x^2}{2}+C_1$，$t=\dfrac{x^3}{2}+C_1x$，再积分
+\[
+  y=\frac{x^4}{8}+\frac{C_1}{2}x^2+C_2 .
+\]
+
+\textbf{3.}\quad $n=2$，令 $z=\dfrac1y$，则 $z'-\dfrac2x z=-x^3$，积分因子 $x^{-2}$：
+\[
+  (z\,x^{-2})'=-x\ \Longrightarrow\ z\,x^{-2}=-\frac{x^2}{2}+C
+  \ \Longrightarrow\ z=Cx^2-\frac{x^4}{2},
+\]
+故 $y=\dfrac1{Cx^2-x^4/2}$。
+
+\textbf{4.}\quad 齐次，令 $u=\dfrac yx$：$u+xu'=\dfrac{1+u^2}{u}=u+\dfrac1u$，故 $xu'=\dfrac1u$，分离变量 $u\D u=\dfrac{\D x}{x}$，得 $\dfrac{u^2}{2}=\ln x+C$，即 $y^2=x^2(2\ln x+2C)$。由 $y(1)=2$ 得 $2C=4$，故 $y=x\sqrt{2\ln x+4}$（$x\ge \ee^{-2}$）。
+
+\textbf{5.}\quad 代入 $y=x^2,\ y'=2x,\ y''=2$：$2x^2+2x\,p(x)-6x^2=0$，得 $p(x)=2x$。方程为欧拉方程 $x^2y''+2xy'-6y=0$，令 $y=x^m$ 得 $m(m-1)+2m-6=0$，即 $(m+3)(m-2)=0$，$m=2,-3$。通解 $y=C_1x^2+C_2x^{-3}$。
+
+\textbf{6.}\quad 积分因子 $x$：$(xy)'=x^2$，$xy=\dfrac{x^3}{3}+C$，由 $y(1)=1$ 得 $C=\dfrac23$，故 $y=\dfrac{x^2}{3}+\dfrac{2}{3x}$。
+
+\textbf{7.}\quad 令 $t=y'$，则 $t'=1+t^2$，分离变量 $\arctan t=x+C_1$，$t=\tan(x+C_1)$，再积分 $y=-\ln\abs{\cos(x+C_1)}+C_2$。
+
+\textbf{8.}\quad 特征根 $1,2$；右端 $\alpha=1$ 是单根，设 $y^*=Axe^x$，代入得 $-A\ee^x=2\ee^x$，$A=-2$。通解 $y=C_1\ee^x+C_2\ee^{2x}-2x\ee^x$。
+
+\begin{warnbox}[验收线]
+限时卷 $\ge 16/20$ 为达标。低于 16 分按题型回炉：第 1 题错回 \S 2 的 S0；第 2、7 题错回例 3.2；第 3 题错回例 3.3；第 4 题错回例 3.5；第 5 题错回例 3.6；第 6、8 题属一阶线性与待定系数的基础，回 \S 2 方法框。\textbf{不要开新卷}，先把错题的解析步骤遮住重做一遍。
+\end{warnbox}
+
+\section{八条高频错误}
+
+\begin{enumerate}
+  \item \textbf{可降阶题的积分因子符号}：$\int-\frac1x\D x=-\ln x$，因子是 $\frac1x$ 不是 $x$（例 3.2）。
+  \item \textbf{两次积分的常数重命名}：第一次的 $C$ 积分后变 $\frac C2x^2$，要记为 $C_1$，别沿用同一个 $C$（例 3.2）。
+  \item \textbf{伯努利漏除 $y^n$}：令 $z=1/y$ 前必须先除以 $y^2$，否则化不出线性方程（例 3.3）。
+  \item \textbf{分段衔接少一个条件}：光滑 = 函数连续 + 导数连续，两个条件；只说连续则只有一个（例 3.4）。
+  \item \textbf{齐次方程化简跳步}：$\frac{1+2u^2}{u}=2u+\frac1u$ 不是 $u+\frac1u$；$\frac{u\D u}{u^2+1}=\frac{\D x}x$ 积出 $\frac12\ln(u^2+1)$ 不是 $\frac{u^2}{2}$（例 3.5，本次修正的正文错误）。
+  \item \textbf{已知特解反求漏验 $y_1$}：反求 $p(x)$ 后必须把 $y_1$ 代回原方程确认残差为 0（例 3.6）。
+  \item \textbf{盲信符号工具的级数解}：变系数方程的 \texttt{dsolve} 级数解可能根本不满足方程，必须代回验残差（例 3.6）。
+  \item \textbf{解的定义域不写}：如 $y=x\sqrt{2x^2-1}$ 只在 $x>1/\sqrt2$ 有实值，答案要注明（例 3.5）。
+\end{enumerate}
+
+\section{速查卡（考前一页）}
+
+\begin{center}\small
+\begin{tabular}{p{3.1cm}p{12.3cm}}
+\toprule
+触发特征 & 第一动作 \\
+\midrule
+问特解形式 & $y''+py'+qy=f(x)$：查 $\lambda$ 重数 $k$，设 $x^k Q\ee^{\alpha x}$ \\
+缺 $y$ 的二阶 & $t=y'$ 降一阶，解出再积分，常数重命名 \\
+$y'+Py=Qy^n$ & $z=y^{1-n}$ 化线性（$n=2$ 时 $z=1/y$） \\
+两段 + 光滑 & 两段各解，$y$ 与 $y'$ 在分段点各一个条件 \\
+$y'=f(y/x)$ & $u=y/x$，分离变量，别漏 $\ln(u^2+1)$ \\
+已知 $y_1$ 求通解 & 反求 $p(x)$ → 降阶 $y=uy_1$ → $w=u'$ → 积分得 $y_2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+\tagline{微分方程的操作顺序：判类型 → 设变换 → 解标准方程 → 回代 → 代回原方程验残差。}
+
+\section{认题速定位表（行为触发，页码自动跟随）}
+
+\begin{center}\small
+\begin{tabularx}{15.2cm}{@{}l X c@{}}
+\toprule
+看到题目里…… & 翻到 & 页码 \\
+\midrule
+「特解应设为」的选择题 & \S 2 S0 方法框 / 例 3.1 & \pageref{sec:s0} \\
+$y''$ 且方程里没有 $y$ & \S 2 S1 / 例 3.2 & \pageref{sec:s1} \\
+出现 $y^2$、$y^n$ 乘在方程里 & \S 2 S2 / 例 3.3 & \pageref{sec:s2} \\
+「当 $x\le a$…当 $x\ge a$…光滑」 & \S 2 S3 / 例 3.4 & \pageref{sec:s3} \\
+右端是 $\dfrac{x^2+y^2}{xy}$ 这类 & \S 2 S4 / 例 3.5 & \pageref{sec:s4} \\
+「已知 $y_1$ 是解，求通解」 & \S 2 S5 / 例 3.6 & \pageref{sec:s5} \\
+限时卷做完对答案 & \S 4 / \S 5 & \pageref{sec:timed} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% 页码锚点已分别置于各方法框与限时卷节内，\pageref 自动跟随实际页码。
+
+\section{边界与下一步}
+
+\begin{notebox}[这份讲义覆盖什么]
+\begin{itemize}
+  \item \textbf{已覆盖}：特解形式设定（选择题）、可降阶、伯努利、分段衔接、齐次方程、已知特解反求——近三年出现过的全部微分方程形态；6 道真题例题 + 8 道限时卷，全部经 sympy 符号与 mpmath 数值双重复核。
+  \item \textbf{难度}：按真题原样，含两处「现场造方法」（分段衔接的联立、已知特解反求 + 降阶），不降档。
+  \item \textbf{下一步}：变上限积分 + 极限 $\to$ 反常积分 $\to$ 积分不等式证明。15 套旧卷的频次方法维度未编码；官方大纲仍无。
+\end{itemize}
+\end{notebox}
+
+\ver{xelatex 两遍；题目与中间步骤验算 79/79 PASS（\_verify\_ode\_full.py）；正文推导已审，修正两处（24-25 特征根、25-26 分离变量链）。}
+\tagline{验算 PASS 只覆盖它验的东西；正文每一步推导都要能独立走通。}
+
+\end{document}
