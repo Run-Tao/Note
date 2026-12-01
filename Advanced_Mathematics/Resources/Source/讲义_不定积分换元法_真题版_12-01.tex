@@ -1,0 +1,339 @@
+% !TeX program = xelatex
+% ============================================================
+%  高等数学 I 期末复习讲义 · 不定积分换元法（真题版）
+%  入口：ctexart + tlnote（A 方案）；xelatex 两遍；固定日期
+%  结构样板：讲义_导数计算专题.tex
+%    怎么用 → 考情地图 → 方法框 → 真题例题全解 → 限时卷 → 详解+验收线
+%    → 高频错误 → 速查卡 → 认题速定位表
+%  例题来源：18 套期末真题，换元法类 8 道（频次表 B）+ 补充
+%    08-09 Q13 / 10-11 Q12 / 16-17 Q12 / 17-18 Q12 / 18-19 Q14 / Q15
+%    20-21 Q14 / 23-24 Q14 / 25-26 Q12，题面逐字取自 _transcribe/
+%  验算脚本：_verify_substitution_full.py（21/21 PASS，含中间步骤）
+%  说明：替换旧版《讲义_不定积分换元法_期末_11-17》——旧版例题全部来自作业 20，
+%        本版以真题为主并加大题量；修正旧版"没有期末真题"的过时断言。
+% ============================================================
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{不定积分换元法 · 真题版}
+\author{陶理}
+\noteheader{高等数学 I · 积分 · 第二讲 · 真题驱动}
+\docdate{2026-12-01}
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+\begin{keypoint}[怎么用这本]
+先看 \S 2 考情地图，知道换元法在期末里以什么面目出现；\S 3 三张方法框是全部工具，术语首次出现就地定义。\S 4 的 \textbf{9 道真题例题}按「先遮住解答自己算 → 再对全解」用，例题出处是学年 + 题号。\S 5 限时卷 20 分钟掐表闭卷，做完才翻 \S 6。考前只看 \S 8 速查卡与 \S 9 认题速定位表，\textbf{不要通读}。
+\end{keypoint}
+
+\section{考情地图：换元法在期末里怎么考}
+
+高频次表 B 对 18 套期末卷 163 道积分题的脚本归类：\textbf{换元法单独成题 8 道，占 4.9\%}；但它极少孤立出现——换元是变上限积分、定积分计算、有理函数题里的\textbf{隐含步骤}。真正要练的不是「认出这是换元题」，而是\textbf{在复合结构里找到内层函数的导数}。
+
+\begin{center}
+\begin{tabularx}{15.2cm}{@{}c l X c@{}}
+\toprule
+型 & 触发特征 & 第一动作 & 例题 \\
+\midrule
+C1 & 复合幂 $g(x)^n$，且 $g'(x)$ 在别处 & 令 $u=g(x)$，补系数 & 4.1--4.3 \\
+C2 & 根式 $\sqrt[n]{g(x)}$、根号套根号 & 令根号（或内层）等于 $t$ & 4.4--4.6 \\
+C3 & 含 $a^2-x^2$ / $x^2\pm a^2$ & 三角代换，回代用直角三角形 & 4.7--4.8 \\
+C4 & 分式里分子是分母导数、或可倒代换 & 认「分子=分母导数」；分母含 $x^2$ 想 $t=1/x$ & 4.9 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{warnbox}[证据口径]
+18 套期末真题（卷 + 答案齐全）在 \texttt{Homework/\_pdf\_text/exam\_final\_2008\_2026/}，按真题反推；\textbf{官方大纲仍未公布}，所以这里只讲真题里出现过的换元形态，不标注「必考」。频次数字由 \texttt{\_freq\_tableB.py} 从逐题抄录中脚本归类，不手填。
+\end{warnbox}
+
+\section{方法框：三类换元，术语就地定义}
+
+\begin{methodbox}[C1 第一换元法（凑微分）：核心工具]
+\label{sec:c1}
+\textbf{第一换元法}：若被积式能写成 $f(g(x))\,g'(x)$，令 $u=g(x)$ 就把 $\int f(g(x))g'(x)\D x$ 化为 $\int f(u)\D u$。\textbf{凑微分}就是把 $g'(x)\D x$ 合写成 $\D u$ 的那一步。
+
+\textbf{三步识别}：(1) 谁求导后以因子形式出现在别处？——找内层 $u=g(x)$；(2) 把 $g'(x)\D x$ 换成 $\D u$，剩下部分必须全部写成 $u$ 的函数；(3) 积完\textbf{回代 + 写 $+C$}，求导验回被积函数。
+
+\key{补系数是错得最多的一步：换元后少乘常数因子，求导就回不去。写完答案立刻求导验。}
+\end{methodbox}
+
+\begin{methodbox}[C2 根式代换：把根号换掉]
+\label{sec:c2}
+\textbf{根式代换}：被积式含根号、又凑不出导数因子时，令\textbf{根号本身}（或根号内的式子）等于新变量 $t$，把根式化为有理式。
+
+要点：换元后 $\D x$ 要一并改写（常产生 $t\D t$ 因子）；若根号里是 $\sqrt[m]{g(x)}$ 而外面还乘着 $x$ 的幂，往往令 $t=g(x)^{1/m}$ 最省事。积完回代别忘 $+C$。
+\end{methodbox}
+
+\begin{methodbox}[C3 三角代换 + C4 倒代换]
+\label{sec:c3}\label{sec:c4}
+\textbf{三角代换}：含 $a^2-x^2$ 令 $x=a\sin t$；含 $x^2+a^2$ 令 $x=a\tan t$；含 $x^2-a^2$ 令 $x=a\sec t$。作用是借 $1-\sin^2=\cos^2$ 等恒等式消掉根号。积完必须\textbf{回代}——用直角三角形把 $t$ 换回 $x$，教材习惯写成 $\arccos\frac ax$ 一类形式。
+
+\textbf{倒代换}：分式分母含 $x^2$ 且根号里是二次式时，令 $t=\dfrac1x$ 常能把 $\dfrac{\D x}{x\sqrt{x^2\pm a^2}}$ 化为 $\mp\dfrac{\D t}{\sqrt{1\pm t^2}}$，收尾用基本表。
+\end{methodbox}
+
+\begin{warnbox}[定义域陷阱：负半轴会改答案]
+$\displaystyle\int\frac{\D x}{x\sqrt{x^2-a^2}}$ 这类题，$x>a$ 与 $x<-a$ 上原函数差一个符号。题目给的积分区间在哪一侧，答案就按哪一侧写；不说明时按 $x>a$ 并注明。讲义例题 4.9 的下限为正，不涉及此陷阱，但自测时要留意。
+\end{warnbox}
+
+\section{真题例题全解（9 道，先遮住解答）}
+
+\qi{例 4.1}{08-09 Q13 · C1 复合幂}{计算 $\displaystyle\int\frac{4x}{(2x+1)^3}\,\D x$。}
+\begin{solution}
+内层取 $u=2x+1$，则 $\D u=2\D x$，且 $4x=2(u-1)$。于是
+\[
+  \int\frac{4x}{(2x+1)^3}\D x=\int\frac{2(u-1)}{u^3}\cdot\frac{\D u}{2}
+  =\int\left(u^{-2}-u^{-3}\right)\D u=-\frac1u+\frac1{2u^2}+C .
+\]
+回代：
+\ans{-\dfrac{1}{2x+1}+\dfrac{1}{2(2x+1)^2}+C}
+验算：求导即得 $\dfrac{4x}{(2x+1)^3}$（脚本 21/21 中的 E1）。
+\end{solution}
+
+\qi{例 4.2}{17-18 Q12 · C1 分子含内层}{计算 $\displaystyle\int\frac{x^9}{\sqrt{1+x^5}}\,\D x$。}
+\begin{solution}
+关键是把 $x^9$ 拆成 $x^5\cdot x^4$：令 $u=1+x^5$，$\D u=5x^4\D x$，而 $x^5=u-1$。于是
+\[
+  \int\frac{x^9}{\sqrt{1+x^5}}\D x=\frac15\int\frac{u-1}{\sqrt u}\D u
+  =\frac15\int\left(u^{1/2}-u^{-1/2}\right)\D u
+  =\frac{2}{15}u^{3/2}-\frac25u^{1/2}+C .
+\]
+\ans{\dfrac{2}{15}(1+x^5)^{3/2}-\dfrac{2}{5}\sqrt{1+x^5}+C}
+\textbf{失分点}：看不出 $x^5=u-1$，或对 $5x^4\D x=\D u$ 的系数 $1/5$ 漏乘。
+\end{solution}
+
+\qi{例 4.3}{20-21 Q14 · C1 三角恒等 + 凑微分}{计算 $\displaystyle\int \ee^{\sin x}\frac{\sin 2x}{(1+\sin x)^2}\,\D x$。}
+\begin{solution}
+先用 $\sin 2x=2\sin x\cos x$ 拆出 $\cos x\D x$：令 $u=1+\sin x$，$\D u=\cos x\D x$，$\sin x=u-1$。于是
+\[
+  \int \ee^{\sin x}\frac{\sin 2x}{(1+\sin x)^2}\D x
+  =\frac{2}{\ee}\int \ee^{u}\frac{u-1}{u^2}\D u .
+\]
+认出 $\left(\dfrac{\ee^u}{u}\right)'=\dfrac{\ee^u(u-1)}{u^2}$（商的导数），故
+\[
+  =\frac{2}{\ee}\cdot\frac{\ee^u}{u}+C
+\]
+\ans{\dfrac{2\ee^{\sin x}}{1+\sin x}+C}
+\textbf{失分点}：这题不靠硬算，靠认出商的导数结构；认不出就会卡在 $\int\ee^u\frac{u-1}{u^2}\D u$。
+\end{solution}
+
+\qi{例 4.4}{16-17 Q12 · C2 根式里的凑微分}{计算 $\displaystyle\int\frac12(1+\sqrt x)^{2017}\,\D x$。}
+\begin{solution}
+内层是 $u=1+\sqrt x$，但 $\D u=\dfrac{\D x}{2\sqrt x}$，所以要把 $\D x=2(u-1)\D u$ 完整换掉：
+\[
+  \int\frac12u^{2017}\cdot 2(u-1)\D u=\int\left(u^{2018}-u^{2017}\right)\D u
+  =\frac{u^{2019}}{2019}-\frac{u^{2018}}{2018}+C .
+\]
+\ans{\dfrac{(1+\sqrt x)^{2019}}{2019}-\dfrac{(1+\sqrt x)^{2018}}{2018}+C}
+\textbf{失分点}：只把 $(1+\sqrt x)$ 换成 $u$，忘了 $\D x$ 里还藏着 $2(u-1)$。
+\end{solution}
+
+\qi{例 4.5}{23-24 Q14 · C2 根号套根号}{计算 $\displaystyle\int\frac{x\,\D x}{\sqrt{1+\sqrt[3]{x^2}}}$。}
+\begin{solution}
+两层根式：先令 $t=\sqrt[3]{x}=x^{1/3}$，则 $x=t^3$，$\D x=3t^2\D t$，$x\D x=3t^5\D t$，而 $\sqrt[3]{x^2}=t^2$。原式化为
+\[
+  \int\frac{3t^5}{\sqrt{1+t^2}}\D t .
+\]
+再令 $u=1+t^2$，$\D u=2t\D t$，$t^4=(u-1)^2$，得
+\[
+  \frac32\int\frac{(u-1)^2}{\sqrt u}\D u
+  =\frac32\int\left(u^{3/2}-2u^{1/2}+u^{-1/2}\right)\D u
+  =\frac35u^{5/2}-2u^{3/2}+3u^{1/2}+C .
+\]
+\ans{\dfrac35(1+x^{2/3})^{5/2}-2(1+x^{2/3})^{3/2}+3(1+x^{2/3})^{1/2}+C}
+\textbf{失分点}：一次换元只消掉外层根号，必须再做第二次；写回时 $\sqrt[3]{x^2}=x^{2/3}$。
+\end{solution}
+
+\qi{例 4.6}{18-19 Q14 · C1+C2 三角展开}{计算 $\displaystyle\int 5(2x+\sin 2x)\cos^2x\,\D x$。}
+\begin{solution}
+拆成两项分别处理：
+\[
+  I=10\int x\cos^2x\,\D x+10\int\sin x\cos^3x\,\D x .
+\]
+第一项用降幂 $\cos^2x=\dfrac{1+\cos2x}{2}$，再对 $\int x\cos2x\D x$ 分部：
+\[
+  10\int x\cos^2x\D x=5\int x(1+\cos2x)\D x=\frac52x^2+\frac52x\sin2x+\frac54\cos2x .
+\]
+第二项凑微分，令 $v=\cos x$：
+\[
+  10\int\sin x\cos^3x\D x=-10\int v^3\D v=-\frac52\cos^4x .
+\]
+合并，用 $\cos2x=2\cos^2x-1$ 化简（常数并入 $C$）：
+\ans{\dfrac52x^2+\dfrac52x\sin2x+\dfrac58\sin^2 2x+C}
+\textbf{失分点}：本题兼用降幂与分部（第 3 讲工具），换元法阶段可只做到「拆成两项、认出各自的换元」。
+\end{solution}
+
+\qi{例 4.7}{10-11 Q12 · C3 三角代换}{计算 $\displaystyle\int\frac{x^2}{\sqrt{4-x^2}}\,\D x$。}
+\begin{solution}
+含 $4-x^2$，令 $x=2\sin t\ (-\frac\pi2<t<\frac\pi2)$，$\D x=2\cos t\D t$，$\sqrt{4-x^2}=2\cos t$。于是
+\[
+  \int\frac{x^2}{\sqrt{4-x^2}}\D x=\int\frac{4\sin^2t}{2\cos t}\cdot2\cos t\D t
+  =4\int\sin^2t\D t=4\left(\frac t2-\frac{\sin2t}{4}\right)=2t-\sin2t+C .
+\]
+回代：$t=\arcsin\dfrac x2$，$\sin2t=2\sin t\cos t=2\cdot\dfrac x2\cdot\dfrac{\sqrt{4-x^2}}2=\dfrac{x\sqrt{4-x^2}}2$。
+\ans{2\arcsin\dfrac x2-\dfrac{x\sqrt{4-x^2}}2+C}
+\textbf{失分点}：忘记回代，答案留在 $t$；或 $\sin2t$ 展开时系数算错。
+\end{solution}
+
+\qi{例 4.8}{18-19 Q15 · C4 倒代换（定积分）}{计算 $\displaystyle\int_1^{\sqrt2}\frac{\D x}{x\sqrt{1+x^2}}$。}
+\begin{solution}
+分母含 $x$ 与 $\sqrt{1+x^2}$，用倒代换 $t=\dfrac1x$，$\D x=-\dfrac{\D t}{t^2}$；$x\sqrt{1+x^2}=\dfrac{\sqrt{1+t^2}}{t^2}$（$x>0$）。于是
+\[
+  \frac{\D x}{x\sqrt{1+x^2}}=-\frac{\D t}{\sqrt{1+t^2}} .
+\]
+换限：$x=1\to t=1$，$x=\sqrt2\to t=\dfrac1{\sqrt2}$。故
+\[
+  I=-\int_1^{1/\sqrt2}\frac{\D t}{\sqrt{1+t^2}}
+   =\int_{1/\sqrt2}^{1}\frac{\D t}{\sqrt{1+t^2}}
+   =\ln\!\left(t+\sqrt{1+t^2}\right)\Big|_{1/\sqrt2}^{1}.
+\]
+\ans{\ln\dfrac{2+\sqrt2}{1+\sqrt3}}
+\textbf{失分点}：倒代换后忘记换积分限；或把 $-\int$ 的上下限交换漏掉。数值 $0.2228946386$（脚本 mpmath 复核）。
+\end{solution}
+
+\qi{例 4.9}{25-26 Q12 · C4 三角换元 + 倒代换（定积分）}{计算 $\displaystyle\int_{\frac{3\sqrt2}{4}}^{\sqrt2}\frac{\D x}{x^2\sqrt{x^2-1}}$。}
+\begin{solution}
+直接用反导数：令 $x=\sec\theta$，可验证
+\[
+  \frac{\D}{\D x}\left(\frac{\sqrt{x^2-1}}{x}\right)=\frac{1}{x^2\sqrt{x^2-1}} .
+\]
+于是
+\[
+  I=\frac{\sqrt{x^2-1}}{x}\Big|_{\frac{3\sqrt2}{4}}^{\sqrt2}
+   =\frac{1}{\sqrt2}-\frac{\sqrt{\frac98-1}}{\frac{3\sqrt2}{4}}
+   =\frac{\sqrt2}{2}-\frac{1}{3}.
+\]
+\ans{\dfrac{\sqrt2}{2}-\dfrac13}
+\textbf{失分点}：下限 $\dfrac{3\sqrt2}{4}<\sqrt2$，但 $\dfrac{3\sqrt2}{4}\approx1.06>1$，根号内为正，合法。这道是 \textbf{25-26 最近一真题}，与 08-09 Q13 首尾呼应——换元法十年反复出现。数值与 mpmath 直接积分一致。
+\end{solution}
+
+\section{限时卷（20 分钟，16 分，闭卷）}
+\label{sec:timed}
+
+\begin{warnbox}[怎么用]
+计时 20 分钟，8 题共 16 分，闭卷，不翻讲义。先把每题动笔写出来再对答案；卡壳超过 2 分钟跳过，最后回头补。对答案时每道错题写一句「我错在第几步、什么触发」。
+\end{warnbox}
+
+\begin{enumerate}
+  \item $\displaystyle\int 2x(1+x^2)^3\,\D x$
+  \item $\displaystyle\int\frac{\D x}{x\ln x}\quad(x>1)$
+  \item $\displaystyle\int\frac{\ee^{2x}}{1+\ee^{2x}}\,\D x$
+  \item $\displaystyle\int\frac{\D x}{\sqrt{9-x^2}}$
+  \item $\displaystyle\int\frac{x}{\sqrt{x^2+3}}\,\D x$
+  \item $\displaystyle\int\frac{\D x}{1+\sqrt x}$
+  \item $\displaystyle\int x^2\sqrt{x^3+1}\,\D x$
+  \item $\displaystyle\int_0^1\frac{x}{(1+x^2)^2}\,\D x$
+\end{enumerate}
+
+\section{限时卷答案详解与验收线}
+
+\begin{notebox}[答案速查]
+(1) $\dfrac{(1+x^2)^4}{4}+C$｜(2) $\ln|\ln x|+C$｜(3) $\dfrac12\ln(1+\ee^{2x})+C$｜(4) $\arcsin\dfrac x3+C$｜
+(5) $\sqrt{x^2+3}+C$｜(6) $2\sqrt x-2\ln(1+\sqrt x)+C$｜(7) $\dfrac29(x^3+1)^{3/2}+C$｜(8) $\dfrac14$
+\end{notebox}
+
+\begin{solution}
+(1) 令 $u=1+x^2$，$\D u=2x\D x$，得 $\int u^3\D u=\dfrac{u^4}{4}$，回代即答案。
+
+(2) 令 $u=\ln x$，$\D u=\dfrac{\D x}{x}$，得 $\int\dfrac{\D u}{u}=\ln|u|$，回代 $\ln|\ln x|$。
+
+(3) 令 $u=1+\ee^{2x}$，$\D u=2\ee^{2x}\D x$，得 $\dfrac12\int\dfrac{\D u}{u}=\dfrac12\ln(1+\ee^{2x})$。
+
+(4) 基本表：$\displaystyle\int\frac{\D x}{\sqrt{a^2-x^2}}=\arcsin\dfrac xa$，取 $a=3$。
+
+(5) 令 $u=x^2+3$，$\D u=2x\D x$，得 $\dfrac12\int u^{-1/2}\D u=u^{1/2}$。
+
+(6) 令 $t=\sqrt x$，$x=t^2$，$\D x=2t\D t$。注意分母是 $1+t$ 不是 $1+t^2$：
+\[
+  \int\frac{2t}{1+t}\D t=2\int\left(1-\frac1{1+t}\right)\D t=2t-2\ln(1+t)+C .
+\]
+回代：\ans{2\sqrt x-2\ln(1+\sqrt x)+C}
+验算：$\left(2\sqrt x-2\ln(1+\sqrt x)\right)'=\dfrac1{\sqrt x}-\dfrac{1}{\sqrt x(1+\sqrt x)}=\dfrac1{1+\sqrt x}$。\yes
+
+(7) 令 $u=x^3+1$，$\D u=3x^2\D x$，得 $\dfrac13\int u^{1/2}\D u=\dfrac13\cdot\dfrac23u^{3/2}=\dfrac29u^{3/2}$。
+
+(8) 令 $u=1+x^2$，$\D u=2x\D x$；换限 $x=0\to u=1$，$x=1\to u=2$：$\dfrac12\int_1^2 u^{-2}\D u=\dfrac12\left(1-\dfrac12\right)=\dfrac14$。
+\end{solution}
+
+\begin{warnbox}[验收线]
+20 分钟内做完 8 题，且 (1)(2)(3)(5)(7) 全对 → 第一换元法（凑微分）过关，可以进第 3 讲分部积分。
+
+若 (6) 错：把 $\dfrac{\D x}{1+\sqrt x}$ 当作「分子是分母导数」硬套，说明还没分清「换元后剩什么」，回看 \S 3 C2 框与例 4.4。
+
+若 (4)(8) 错：(4) 是基本表没记牢（回第 1 讲）；(8) 是定积分换元忘了换限，回例 4.8。
+
+若 (7) 错：多半是 $\D u=3x^2\D x$ 的系数 $\dfrac13$ 漏乘，属补系数环节，回 \S 3 C1 框。
+\end{warnbox}
+
+\section{高频错误八条}
+
+\begin{enumerate}
+  \item \textbf{补系数漏乘}：换元后 $\D u=k\,g'(x)\D x$，要乘 $\dfrac1k$。例 4.2 的 $\dfrac15$、限时卷 (7) 的 $\dfrac13$ 都是这里丢分。
+  \item \textbf{只换函数不换 $\D x$}：例 4.4 里 $\D x=2(u-1)\D u$，漏掉 $u-1$ 就全错。
+  \item \textbf{积完不回代}：答案必须写成 $x$ 的函数；三角代换（例 4.7）要画直角三角形回代。
+  \item \textbf{漏写 $+C$}：不定积分是一族函数，求导检验查不出漏写的常数。
+  \item \textbf{定积分换元忘换限}：例 4.8 的原限 $1,\sqrt2$ 要换成 $1,\dfrac1{\sqrt2}$。
+  \item \textbf{倒代换后符号错}：$t=1/x$ 会带出负号，交换上下限要同步处理。
+  \item \textbf{定义域忽略}：$x>a$ 与 $x<-a$ 上 $\displaystyle\int\frac{\D x}{x\sqrt{x^2-a^2}}$ 差一个符号；下限为负时别照抄正半轴答案。
+  \item \textbf{三角恒等用错方向}：例 4.3 的 $\sin2x=2\sin x\cos x$ 是为了凑出 $\cos x\D x$，不是降幂。
+\end{enumerate}
+
+\section{速查卡（考前一页）}
+
+\begin{center}
+\begin{tabularx}{15.2cm}{@{}l X l@{}}
+\toprule
+看到的形式 & 换元 & 收尾 \\
+\midrule
+$g(x)^n$，有 $g'(x)$ & $u=g(x)$ & 补系数 $1/k$，回代 \\
+根式 $\sqrt[n]{g(x)}$ & $t=g(x)^{1/n}$ & $\D x$ 一并改写 \\
+$a^2-x^2$ & $x=a\sin t$ & $\arccos$ 回代 \\
+$x^2+a^2$ & $x=a\tan t$ & 直角三角形回代 \\
+$x^2-a^2$ & $x=a\sec t$ & 注意定义域 \\
+$\dfrac{\D x}{x\sqrt{x^2\pm a^2}}$ & $t=\dfrac1x$ & 化为 $\pm\int\dfrac{\D t}{\sqrt{1+t^2}}$ \\
+分子=分母导数 & $u=$ 分母 & 得 $\ln|u|$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{keypoint}[口诀]
+找内层 → 换 $\D x$ → 补系数 → 积完回代 + 写 $+C$ → 求导验回。
+\key{求导验回查不出 $+C$，那一条只能靠习惯。}
+\end{keypoint}
+
+\section{认题速定位表（行为触发 → 页码）}
+
+\begin{center}
+\begin{tabularx}{15.2cm}{@{}l X c@{}}
+\toprule
+看到题目里 & 翻到 & 页 \\
+\midrule
+$\sqrt[n]{g(x)}$、根号套根号 & \S 3 C2 框 + 例 4.4/4.5 & \pageref{sec:c2} \\
+$a^2-x^2$ / $x^2\pm a^2$ & \S 3 C3 框 + 例 4.7 & \pageref{sec:c3} \\
+分母含 $x\sqrt{x^2\pm a^2}$ & \S 3 C4 框 + 例 4.8/4.9 & \pageref{sec:c4} \\
+复合幂 $g(x)^n$ & \S 3 C1 框 + 例 4.1--4.3 & \pageref{sec:c1} \\
+限时卷答案 / 验收线 & \S 6 & \pageref{sec:timed} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% 页码锚点已分别置于各方法框与限时卷节内；\pageref 自动跟随，插页不失效。
+
+\ver{xelatex 两遍；题目与中间步骤验算 21/21 PASS（\_verify\_substitution\_full.py）；例题全部取自 18 套期末真题逐字抄录；已修正旧版「无期末真题」的过时断言。}
+\tagline{主线：换元不是认题型，是在复合结构里找到内层函数的导数。}
+
+\end{document}
