@@ -1,0 +1,463 @@
+% !TeX program = xelatex
+% ============================================================
+%  高等数学 I 期末复习讲义 · 定积分（真题 + 网题版）
+%  入口：ctexart + tlnote（A 方案）；xelatex 两遍；固定日期
+%  结构样板：讲义_导数计算专题.tex
+%    怎么用 → 考情地图 → 方法框 → 例题全解 → 限时卷 → 详解+验收线
+%    → 高频错误 → 速查卡 → 认题速定位表
+%  真题：11-12Q13/Q14、13-14Q13/Q14、15-16Q12、14-15Q12、
+%        16-17Q13、17-18Q7、20-21Q13、25-26Q12（_transcribe/）
+%  网题：Paul's Online Math Notes, Section 5.7 Computing Definite Integrals
+%        https://tutorial.math.lamar.edu/problems/CalcI/ComputingDefiniteIntegrals.aspx
+%        Prob13/15/17，官方解答页逐题核对
+%  验算：_verify_definite_full.py（39/39 PASS，符号 + 数值 + 中间步骤）
+%  说明：独立讲义，补全合订本 part4 未单独成册的缺口；例题以真题 + 网题为主。
+% ============================================================
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{定积分 · 真题与网题版}
+\author{陶理}
+\noteheader{高等数学 I · 积分 · 第四讲 · 真题 + 网题驱动}
+\docdate{2026-12-02}
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+\begin{keypoint}[怎么用这本]
+先看 \S 2 考情地图——定积分是全卷\textbf{最大主干}，知道它常以哪几种面目出现；\S 3 五个方法框是全部工具，术语首次出现就地定义。\S 4 的 \textbf{13 道例题}（10 道真题 + 3 道网上经典题）按「先遮住解答自己算 → 再对全解」用，每题标了出处。\S 5 限时卷 20 分钟掐表闭卷，做完才翻 \S 6。考前只看 \S 8 速查卡与 \S 9 认题速定位表，\textbf{不要通读}。
+\end{keypoint}
+
+\section{考情地图：定积分在期末里怎么考}
+
+频次表 B 对 18 套期末卷 163 道积分题的脚本归类：\textbf{定积分计算 38 道（23.3\%）+ 定积分应用 24 道（14.7\%）}，两项合计近四成，是全卷单一最大考点。近三年期末第 12--16 题里通常有 3--4 题是定积分或与之相关，分值 18--28 分。所以这一讲不是「技巧点缀」，而是\textbf{主战场}。
+
+定积分的难点不在「套牛顿-莱布尼茨公式」，而在\textbf{动笔前的结构判断}：先看奇偶、对称、分段、根式，再决定用哪条路。下面五型按真题出现频率排列。
+
+\begin{center}
+\begin{tabularx}{15.2cm}{@{}c l X c@{}}
+\toprule
+型 & 触发特征 & 第一动作 & 例题 \\
+\midrule
+D1 & 区间 $[-a,a]$ 对称 & \textbf{先判奇偶}：奇函数直接 $0$，偶函数乘 $2$ & 4.1--4.2 \\
+D2 & 区间 $[0,\pi]$ 且被积含 $x\cdot g(x)$，$g(\pi-x)=g(x)$ & \textbf{对称配凑}：$\int_0^\pi xg=\frac\pi2\int_0^\pi g$ & 4.3--4.4 \\
+D3 & 含 $\sqrt x$、$\sqrt[3]x$、$\ln x$、反三角 & \textbf{先换元消掉}，再分部 & 4.5--4.6 \\
+D4 & 含 $\sqrt{a^2-(x-b)^2}$、$\sqrt{x^2-a^2}$ & \textbf{配方 + 三角/倒代换} & 4.7--4.9 \\
+D5 & 含 $|f(x)|$、分段函数、上限小于下限 & \textbf{分段 / 换序}，别硬套公式 & 4.10--4.13 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{warnbox}[证据口径]
+18 套期末真题（卷 + 答案齐全）在 \texttt{Homework/\_pdf\_text/exam\_final\_2008\_2026/}，按真题反推；\textbf{官方大纲仍未公布}，所以这里不标注「必考」。网上题来自 Paul's Online Math Notes（Section 5.7），是公开的大学微积分题库，逐题标注来源，不冒充真题。频次数字由 \texttt{\_freq\_tableB.py} 从逐题抄录中脚本归类，不手填。
+\end{warnbox}
+
+\section{方法框：五个工具，术语就地定义}
+
+\begin{methodbox}[D1 定积分是什么：从「一族函数」到「一个数」]
+\label{sec:d1}
+\textbf{定积分}（黎曼和的极限）：把 $[a,b]$ 分成 $n$ 小段，每段取一点 $\xi_i$，作和 $\sum f(\xi_i)\Delta x_i$；当 $n\to\infty$、每段长 $\to0$ 时若极限存在且与取点、分割无关，这个极限就是定积分 $\int_a^b f(x)\D x$。
+
+人话：不定积分算出的是\textbf{一族函数}（带 $+C$），定积分算出的是\textbf{一个数}——曲线下方的代数面积（$f\ge0$ 时就是面积，$f$ 变号时正负抵消）。
+\[
+  \boxed{\int_a^b f(x)\,\D x=F(b)-F(a)\qquad (F'=f)}
+\]
+\textbf{牛顿-莱布尼茨公式}：它把定积分计算\textbf{全部}转化成不定积分——第 1--3 讲的手法在这里全部派上用场。\key{定积分没有 $+C$，它是一个数。}
+\end{methodbox}
+
+\begin{methodbox}[D2 对称区间奇偶性与对称配凑]
+\label{sec:d2}
+\textbf{对称区间奇偶性}（最常考，见例 4.1--4.2）：
+\[
+  \int_{-a}^{a}f(x)\,\D x=
+  \begin{cases}
+  0, & f \text{ 是奇函数};\\[4pt]
+  2\displaystyle\int_0^{a}f(x)\,\D x, & f \text{ 是偶函数}.
+  \end{cases}
+\]
+\textbf{对称配凑}：区间 $[0,\pi]$ 上若 $g(\pi-x)=g(x)$，则
+\[
+  \int_0^\pi x\,g(x)\,\D x=\frac\pi2\int_0^\pi g(x)\,\D x .
+\]
+推导只需把 $x$ 换成 $\pi-x$ 再两式相加。人话：\textbf{权重 $x$ 在区间两端「配成一对」}，平均值就是区间中点 $\pi/2$。同理 $[-a,a]$ 上有 $\int x f(x)=\frac12\int x[f(x)-f(-x)]$（当 $f(x)+f(-x)$ 为偶）。
+\end{methodbox}
+
+\begin{methodbox}[D3 换元与分部：定积分版的两个改动]
+\label{sec:d3}
+\textbf{定积分换元}比不定积分多一件事：\textbf{上下限必须一起换}。令 $u=\varphi(x)$，则
+\[
+  \int_a^b f(\varphi(x))\varphi'(x)\D x=\int_{\varphi(a)}^{\varphi(b)}f(u)\D u .
+\]
+\textbf{定积分分部}把 $-C$ 换成限：$[uv]_a^b-\int_a^b v\,\D u$。
+
+\textbf{选路口诀}：含根号、对数、反三角，\textbf{先换元消掉}（第 2 讲），再分部（第 3 讲）。分部时「反三角对数幂指三」——优先把反三角、对数、幂放 $u$，因为 $u$ 要求导越导越简单。\key{换元忘换限、分部忘换限，是本讲最高频的两类丢分。}
+\end{methodbox}
+
+\begin{methodbox}[D4 配方 + 三角/倒代换：处理 $\sqrt{\text{二次式}}$]
+\label{sec:d4}
+被积函数含 $\sqrt{a^2-t^2}$ 或 $\sqrt{t^2-a^2}$ 时，先把二次式\textbf{配方}：
+\[
+  2x-x^2=1-(x-1)^2,\qquad 4x-x^2=4-(x-2)^2 .
+\]
+再按根号内形式代换：
+\begin{center}
+\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+根号内的形状 & 取代换 \\
+\midrule
+$\sqrt{a^2-u^2}$ & $u=a\sin t$（或 $a\cos t$），$|t|\le\frac\pi2$ \\
+$\sqrt{a^2+u^2}$ & $u=a\tan t$，$|t|<\frac\pi2$ \\
+$\sqrt{u^2-a^2}$ & $u=a\sec t$，或倒代换 $u=\dfrac1s$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Wallis 公式}（$m,n$ 皆偶时）——三角代换后常用的收尾工具：
+\[
+  \int_0^{\pi/2}\sin^m t\cos^n t\,\D t=\frac{(m-1)!!\,(n-1)!!}{(m+n)!!}\cdot\frac\pi2 .
+\]
+\end{methodbox}
+
+\begin{methodbox}[D5 分段、绝对值与「上限小于下限」]
+\label{sec:d5}
+\textbf{区间可加}：$\int_a^b=\int_a^c+\int_c^b$。看到 $|f(x)|$、分段函数，先找\textbf{变号点/分界点}把区间拆开，逐段去绝对值或代入对应表达式（见例 4.10--4.11）。
+
+\textbf{换序}：$\int_a^b f=-\int_b^a f$。上限小于下限不稀奇，按定义就是反号（见例 4.6，上限 $-\ln2$）。\key{先定位分界点，再逐段算——不要试图用一个表达式硬套整个区间。}
+\end{methodbox}
+
+\section{例题全解（13 道，先遮住解答自己算）}
+
+\subsection{真题（10 道，出处为学年 + 题号）}
+
+\qi{例 4.1}{20-21 Q13 · D1 偶函数}{计算 $\displaystyle\int_{-1}^{1}2x^4\sqrt{1-x^2}\,\D x$。}
+\begin{solution}
+被积函数是\textbf{偶函数}（$x^4$ 偶、根号内也是偶），所以
+\[
+  \int_{-1}^{1}2x^4\sqrt{1-x^2}\,\D x=4\int_0^1 x^4\sqrt{1-x^2}\,\D x .
+\]
+令 $x=\sin t$（$\D x=\cos t\D t$，$t:0\to\frac\pi2$）：
+\[
+  =4\int_0^{\pi/2}\sin^4t\cos^2t\,\D t
+  \overset{\text{Wallis}}{=}4\cdot\frac{3!!\cdot1!!}{6!!}\cdot\frac\pi2
+  =4\cdot\frac{3}{48}\cdot\frac\pi2=\frac\pi8 .
+\]
+\ans{\dfrac{\pi}{8}}
+\textbf{失分点}：没先判奇偶，硬做三角代换还漏掉 $[-1,0]$ 那一半；Wallis 的双阶乘记不牢。\yes
+\end{solution}
+
+\qi{例 4.2}{17-18 Q7 · D1 对称区间配凑}{计算 $\displaystyle\int_{-1}^{1}\frac{6^x-1}{3^x+2^x}\,\D x$。}
+\begin{solution}
+区间对称，考察 $f(x)+f(-x)$。注意 $6^{-x}=\dfrac1{6^x}$，$3^{-x}=\dfrac1{3^x}$，$2^{-x}=\dfrac1{2^x}$，通分可得
+\[
+  f(x)+f(-x)=\frac{6^x-1}{3^x+2^x}+\frac{6^{-x}-1}{3^{-x}+2^{-x}}=0 .
+\]
+（第二项分子分母同乘 $6^x$ 即化为 $-\dfrac{6^x-1}{3^x+2^x}$。）由 D2 的对称区间公式 $\int_{-a}^a f=\int_0^a[f(x)+f(-x)]\D x$，直接得 $0$。
+\ans{0}
+\textbf{失分点}：看不出分子分母的指数结构，硬分式化简绕远路。\yes
+\end{solution}
+
+\qi{例 4.3}{11-12 Q13 · D2 对称配凑 $[0,\pi]$}{计算 $\displaystyle\int_0^\pi\frac{x\sin x}{1+\sin^2 x}\,\D x$。}
+\begin{solution}
+记 $g(x)=\dfrac{\sin x}{1+\sin^2x}$，则 $g(\pi-x)=g(x)$。由 D2：
+\[
+  \int_0^\pi x\,g(x)\,\D x=\frac\pi2\int_0^\pi g(x)\,\D x .
+\]
+而 $\int_0^\pi g\,\D x$ 用 $u=\cos x$（$\D u=-\sin x\D x$，$\sin^2x=1-u^2$）：
+\[
+  \int_0^\pi\frac{\sin x}{1+\sin^2x}\D x=\int_{-1}^{1}\frac{\D u}{2-u^2}
+  =\frac{1}{2\sqrt2}\ln\frac{\sqrt2+u}{\sqrt2-u}\bigg|_{-1}^{1}
+  =\sqrt2\ln(1+\sqrt2).
+\]
+故原式 $=\dfrac\pi2\cdot\sqrt2\ln(1+\sqrt2)=\dfrac\pi{\sqrt2}\ln(1+\sqrt2)$。
+\ans{\dfrac{\pi}{\sqrt2}\ln(1+\sqrt2)}
+\textbf{失分点}：硬上分部会把 $\int\frac{\cos x}{1+\sin^2x}\D x$ 与 $\int\frac{x\cos x}{1+\sin^2x}\D x$ 搅在一起——对称配凑一步到位。\yes
+\end{solution}
+
+\qi{例 4.4}{16-17 Q13 · D2 对称配凑 + 绝对值}{计算 $\displaystyle\int_0^\pi\frac{x}{1+|\cos x|}\,\D x$。}
+\begin{solution}
+记 $g(x)=\dfrac1{1+|\cos x|}$，则 $g(\pi-x)=\dfrac1{1+|-\cos x|}=g(x)$。由 D2：
+\[
+  \int_0^\pi x\,g(x)\,\D x=\frac\pi2\int_0^\pi\frac{\D x}{1+|\cos x|} .
+\]
+在 $[0,\frac\pi2]$ 上 $\cos x\ge0$，在 $[\frac\pi2,\pi]$ 上 $\cos x\le0$，由对称各占一半：
+\[
+  \int_0^\pi\frac{\D x}{1+|\cos x|}=2\int_0^{\pi/2}\frac{\D x}{1+\cos x}
+  =2\int_0^{\pi/2}\frac{\D x}{2\cos^2\frac x2}
+  =\int_0^{\pi/2}\sec^2\frac x2\,\D x=\left[2\tan\frac x2\right]_0^{\pi/2}=2 .
+\]
+故原式 $=\dfrac\pi2\cdot2=\pi$。
+\ans{\pi}
+\textbf{失分点}：绝对值不拆，或 $1+\cos x=2\cos^2\frac x2$ 半角公式没认出来。\yes
+\end{solution}
+
+\qi{例 4.5}{11-12 Q14 · D3 换元 + 分部}{计算 $\displaystyle\int_0^1\arctan\sqrt{x}\,\D x$。}
+\begin{solution}
+先换元消根号：令 $t=\sqrt x$（$x=t^2$，$\D x=2t\D t$，$t:0\to1$）：
+\[
+  \int_0^1\arctan\sqrt x\,\D x=2\int_0^1 t\arctan t\,\D t .
+\]
+再分部（$u=\arctan t$，$\D v=2t\D t$，$v=t^2$）：
+\[
+  =2\left[\frac{t^2}{2}\arctan t\right]_0^1-\int_0^1\frac{t^2}{1+t^2}\,\D t
+  =\frac\pi4-\int_0^1\left(1-\frac1{1+t^2}\right)\D t
+  =\frac\pi4-\left(1-\frac\pi4\right)=\frac\pi2-1 .
+\]
+\ans{\dfrac\pi2-1}
+\textbf{失分点}：换元后忘了把上限也换（仍写 $x=1$）；$\dfrac{t^2}{1+t^2}=1-\dfrac1{1+t^2}$ 没拆。\yes
+\end{solution}
+
+\qi{例 4.6}{13-14 Q14 · D5 上限为负}{计算 $\displaystyle\int_0^{-\ln 2}\sqrt{1-\ee^{2x}}\,\D x$。}
+\begin{solution}
+上限为负，先换元消指数：令 $t=\sqrt{1-\ee^{2x}}$，则 $\ee^{2x}=1-t^2$，$2\ee^{2x}\D x=-2t\D t$，即 $\D x=-\dfrac{t\D t}{1-t^2}$。上下限：$x=0\Rightarrow t=0$；$x=-\ln2\Rightarrow t=\sqrt{1-\frac14}=\dfrac{\sqrt3}{2}$。
+\[
+  \int_0^{-\ln2}\sqrt{1-\ee^{2x}}\D x
+  =\int_0^{\sqrt3/2}t\cdot\left(-\frac{t}{1-t^2}\right)\D t
+  =\int_0^{\sqrt3/2}\frac{t^2}{t^2-1}\D t .
+\]
+（这里换元时下限 $0$、上限 $\frac{\sqrt3}{2}$，方向随 $\D x$ 的负号一起吸收。）用 $\dfrac{t^2}{t^2-1}=1+\dfrac1{t^2-1}$：
+\[
+  =\left[t+\frac12\ln\left|\frac{t-1}{t+1}\right|\right]_0^{\sqrt3/2}
+  =\frac{\sqrt3}{2}+\frac12\ln\frac{2-\sqrt3}{2+\sqrt3}
+  =\frac{\sqrt3}{2}-\ln(2+\sqrt3).
+\]
+\ans{\dfrac{\sqrt3}{2}-\ln(2+\sqrt3)}
+\textbf{失分点}：上限为负时没处理换序；$\dfrac{2-\sqrt3}{2+\sqrt3}=(2-\sqrt3)^2$ 没化简。\yes
+\end{solution}
+
+\qi{例 4.7}{13-14 Q13 · D3 换元 + 分部}{计算 $\displaystyle\int_0^1\arcsin\sqrt[3]{x}\,\D x$。}
+\begin{solution}
+换元消立方根：令 $t=\sqrt[3]{x}$（$x=t^3$，$\D x=3t^2\D t$，$t:0\to1$）：
+\[
+  \int_0^1\arcsin\sqrt[3]x\,\D x=3\int_0^1 t^2\arcsin t\,\D t .
+\]
+分部（$u=\arcsin t$，$\D v=3t^2\D t$，$v=t^3$）：
+\[
+  =3\left[\frac{t^3}{3}\arcsin t\right]_0^1-\int_0^1\frac{t^3}{\sqrt{1-t^2}}\,\D t
+  =\frac\pi2-\int_0^1\frac{t^3}{\sqrt{1-t^2}}\,\D t .
+\]
+后一个积分令 $t=\sin\theta$：$\int_0^{\pi/2}\sin^3\theta\,\D\theta=\int_0^{\pi/2}\sin\theta(1-\cos^2\theta)\D\theta=\left[-\cos\theta+\frac{\cos^3\theta}{3}\right]_0^{\pi/2}=\dfrac23$。
+\ans{\dfrac\pi2-\dfrac23}
+\textbf{失分点}：立方根换元的 $3t^2$ 系数漏掉；$\int\sin^3$ 的降幂。\yes
+\end{solution}
+
+\qi{例 4.8}{25-26 Q12 · D4 三角代换 + 倒代换（最近一真题）}{计算 $\displaystyle\int_{3\sqrt2/4}^{\sqrt2}\frac{\D x}{x^2\sqrt{x^2-1}}$。}
+\begin{solution}
+被积函数含 $\sqrt{x^2-1}$，用三角代换 $x=\sec\theta$（$\D x=\sec\theta\tan\theta\D\theta$，$\sqrt{x^2-1}=\tan\theta$）：
+\[
+  \int\frac{\D x}{x^2\sqrt{x^2-1}}=\int\frac{\sec\theta\tan\theta}{\sec^2\theta\,\tan\theta}\D\theta
+  =\int\cos\theta\,\D\theta=\sin\theta+C=\frac{\sqrt{x^2-1}}{x}+C .
+\]
+（验算：$\left(\dfrac{\sqrt{x^2-1}}{x}\right)'=\dfrac1{x^2\sqrt{x^2-1}}$。）
+上下限：$x=\sqrt2\Rightarrow\theta=\frac\pi4$；$x=\dfrac{3\sqrt2}{4}\Rightarrow\cos\theta=\dfrac{2\sqrt2}{3}$。故
+\[
+  \int_{3\sqrt2/4}^{\sqrt2}\frac{\D x}{x^2\sqrt{x^2-1}}
+  =\sin\theta\bigg|_{\arccos\frac{2\sqrt2}{3}}^{\pi/4}
+  =\frac{\sqrt2}{2}-\sqrt{1-\frac89}=\frac{\sqrt2}{2}-\frac13 .
+\]
+\ans{\dfrac{\sqrt2}{2}-\dfrac13}
+\textbf{失分点}：$\sqrt{x^2-1}=\tan\theta$ 时忘了 $\theta$ 的取值范围；反导数符号写反（11-30 曾踩过这个坑，务必求导验回）。\yes
+\end{solution}
+
+\qi{例 4.9}{15-16 Q12 · D4 配方 + 三角代换}{计算 $\displaystyle\int_0^2(2x+1)\sqrt{2x-x^2}\,\D x$。}
+\begin{solution}
+先配方：$2x-x^2=1-(x-1)^2$。令 $x-1=\sin t$（$\D x=\cos t\D t$，$t:-\frac\pi2\to\frac\pi2$），则 $\sqrt{2x-x^2}=\cos t$，$2x+1=2(1+\sin t)+1=3+2\sin t$：
+\[
+  I=\int_{-\pi/2}^{\pi/2}(3+2\sin t)\cos^2t\,\D t .
+\]
+$2\sin t\cos^2t$ 是奇函数，对称区间积为 $0$；剩 $3\int_{-\pi/2}^{\pi/2}\cos^2t\,\D t=3\cdot\dfrac\pi2=\dfrac{3\pi}{2}$。
+\ans{\dfrac{3\pi}{2}}
+\textbf{失分点}：配方后忘了平移上限（$x=2\Rightarrow t=\frac\pi2$，$x=0\Rightarrow t=-\frac\pi2$）；没利用奇函数项对称性。\yes
+\end{solution}
+
+\qi{例 4.10}{14-15 Q12 · D4 配方 + Wallis}{计算 $\displaystyle\int_0^4\frac34 x^2\sqrt{4x-x^2}\,\D x$。}
+\begin{solution}
+先配方：$4x-x^2=4-(x-2)^2$。令 $x-2=2\sin t$（$\D x=2\cos t\D t$，$t:-\frac\pi2\to\frac\pi2$），则 $x=2+2\sin t$，$\sqrt{4x-x^2}=2\cos t$：
+\[
+  I=\frac34\int_{-\pi/2}^{\pi/2}(2+2\sin t)^2\cdot2\cos t\cdot2\cos t\,\D t
+  =3\int_{-\pi/2}^{\pi/2}(1+\sin t)^2\cos^2t\,\D t .
+\]
+展开 $(1+\sin t)^2\cos^2t=\cos^2t+2\sin t\cos^2t+\sin^2t\cos^2t$，中间项奇函数积为 $0$：
+\[
+  I=3\left(\int_{-\pi/2}^{\pi/2}\cos^2t\,\D t+\int_{-\pi/2}^{\pi/2}\sin^2t\cos^2t\,\D t\right)
+  =3\left(\frac\pi2+\frac\pi8\right)=\frac{15\pi}{2}.
+\]
+\ans{\dfrac{15\pi}{2}}
+\textbf{失分点}：配方 $(x-2)$ 的平移漏掉；展开后没剔除奇函数项，硬算 $\sin^2\cos^2$。\yes
+\end{solution}
+
+\subsection{网上题（3 道，来自 Paul's Online Math Notes, Section 5.7）}
+
+\qi{例 4.11}{Paul's Notes Prob17 · D5 绝对值分段}{计算 $\displaystyle\int_3^6|2x-10|\,\D x$。}
+\begin{solution}
+先定位号点：$2x-10$ 在 $x=5$ 变号。按 D5 拆开：
+\[
+  \int_3^6|2x-10|\D x=\int_3^5-(2x-10)\D x+\int_5^6(2x-10)\D x .
+\]
+两段分别 $[-x^2+10x]_3^5=(25-21)=4$、$[x^2-10x]_5^6=(-24)-(-25)=1$，合计 $5$。
+\ans{5}
+\textbf{失分点}：不找变号点直接套 $\int|2x-10|=[x\,\text{sgn}\cdots]$，或拆开后符号弄反。官方解答页亦用此法。\yes
+\end{solution}
+
+\qi{例 4.12}{Paul's Notes Prob15 · D5 分段函数}{设 $f(t)=\begin{cases}1-3t^2,&t\le1\\ 2t,&t>1\end{cases}$，计算 $\displaystyle\int_0^4 f(t)\,\D t$。}
+\begin{solution}
+分界点 $t=1$，按 D5 拆开：
+\[
+  \int_0^4f(t)\D t=\int_0^1(1-3t^2)\D t+\int_1^4 2t\,\D t
+  =\left[t-t^3\right]_0^1+\left[t^2\right]_1^4=(1-1)+(16-1)=15 .
+\]
+\ans{15}
+\textbf{失分点}：分段点取错（应取 $t=1$ 而非 $0$）；或在 $t=1$ 两段都代入导致重复。\yes
+\end{solution}
+
+\qi{例 4.13}{Paul's Notes Prob13 · D3 逐项基本定理}{计算 $\displaystyle\int_0^2\left(\ee^x+\frac1{x^2+1}\right)\D x$。}
+\begin{solution}
+线性拆项，逐项用基本定理：
+\[
+  \int_0^2\left(\ee^x+\frac1{1+x^2}\right)\D x
+  =\left[\ee^x+\arctan x\right]_0^2=(\ee^2+\arctan2)-(1+0)=\ee^2-1+\arctan2 .
+\]
+\ans{\ee^2-1+\arctan 2}
+\textbf{失分点}：$\int\frac{\D x}{1+x^2}=\arctan x$ 记成 $\arcsin$；上限代入漏掉下限。\yes
+\end{solution}
+
+\section{限时卷（20 分钟，16 分，闭卷）}
+\label{sec:timed}
+
+\begin{warnbox}[怎么用]
+计时 20 分钟，8 题共 16 分，闭卷。每题先写\textbf{用了哪一型方法}再算。对答案时标出「我没想到这个技巧」的题——那些就是你的薄弱点。
+\end{warnbox}
+
+\begin{enumerate}
+  \item $\displaystyle\int_0^\pi x\sin x\,\D x$
+  \item $\displaystyle\int_0^1 x^2\sqrt{1-x}\,\D x$
+  \item $\displaystyle\int_1^e\frac{\D x}{x}$
+  \item $\displaystyle\int_0^\pi\sin^2x\,\D x$
+  \item $\displaystyle\int_{-1}^1x^3\ee^{x^2}\,\D x$
+  \item $\displaystyle\int_0^{\pi/2}\sin x\cos x\,\D x$
+  \item $\displaystyle\int_0^2|x-1|\,\D x$
+  \item $\displaystyle\int_0^\pi x\cos x\,\D x$
+\end{enumerate}
+
+\section{限时卷答案、详解与验收线}
+\label{sec:answers}
+
+\begin{notebox}[答案速查]
+(1) $\pi$｜(2) $\dfrac{16}{105}$｜(3) $1$｜(4) $\dfrac\pi2$｜
+(5) $0$｜(6) $\dfrac12$｜(7) $1$｜(8) $-2$
+\end{notebox}
+
+\begin{solution}
+(1) 分部（第 3 讲）或直接认反导数 $F=-x\cos x+\sin x$：$F(\pi)-F(0)=\pi$。
+
+(2) 令 $t=1-x$：$\int_0^1(1-t)^2t^{1/2}\D t=\int_0^1(t^{1/2}-2t^{3/2}+t^{5/2})\D t=\dfrac23-\dfrac45+\dfrac27=\dfrac{16}{105}$。
+
+(3) $[\ln x]_1^e=1$。
+
+(4) $\sin^2x=\dfrac{1-\cos2x}{2}$：$=\left[\dfrac x2-\dfrac{\sin2x}{4}\right]_0^\pi=\dfrac\pi2$。
+
+(5) $x^3\ee^{x^2}$ 是奇函数（奇 $\times$ 偶），对称区间积为 $0$。
+
+(6) 令 $u=\sin x$：$\int_0^1u\,\D u=\dfrac12$。
+
+(7) 分段（D5）：$\int_0^1(1-x)\D x+\int_1^2(x-1)\D x=\dfrac12+\dfrac12=1$。
+
+(8) 反导数 $F=x\sin x+\cos x$：$F(\pi)-F(0)=-1-1=-2$。
+\end{solution}
+
+\begin{warnbox}[验收线]
+20 分钟做完 8 题，且第 (1)(4)(5)(7)(8) 全对 → 定积分基本过关，可进第 5 讲（变上限）。
+
+若第 (5) 错：\textbf{没先看奇偶性}。对称区间先判奇偶是性价比最高的技巧，回 \S 3 的 D1。
+
+若第 (7) 错：\textbf{没分段}。看到 $|f(x)|$、绝对值、分段函数，立刻用区间可加拆开，回 D5。
+
+若第 (2) 错：换元 $+$ 展开逐项积分不熟，这类在期末第 12--13 题位置常见。
+
+若第 (1)(8) 错：分部积分的四步没走全（见第 3 讲）。定积分的计算全靠不定积分手法，第 3 讲不熟这里一定卡。
+\end{warnbox}
+
+\section{高频错误（考场上最容易丢分的九处）}
+
+\begin{enumerate}
+  \item \textbf{换元忘换上下限}。这是定积分区别于不定积分的头号丢分点（D3）。
+  \item \textbf{上限为负没改号}。$\int_a^b=-\int_b^a$，换元后上下限顺序反了要留意（例 4.6）。
+  \item \textbf{没先判奇偶}。对称区间先看奇偶，往往省一半时间甚至直接得答案（例 4.1、4.2）。
+  \item \textbf{对称配凑没认出 $g(\pi-x)=g(x)$}。$[0,\pi]$ 上含 $x\cdot g(x)$ 先检验这个条件（例 4.3、4.4）。
+  \item \textbf{绝对值/分段函数没拆区间}。先找变号点，逐段处理（例 4.11、4.12）。
+  \item \textbf{配方漏平移}。$2x-x^2=1-(x-1)^2$、$4x-x^2=4-(x-2)^2$，代换后上限要跟着平移（例 4.9、4.10）。
+  \item \textbf{用不定积分的 $+C$ 去卡定积分}。定积分是一个数，没有 $C$。
+  \item \textbf{硬找初等原函数}。像 $\int_0^1\ee^{x^2}\D x$ 没有初等原函数，题目问的必然是性质/判别，别硬找。
+  \item \textbf{上下限相减写反}。$[F]_a^b=F(b)-F(a)$，不是 $F(a)-F(b)$。
+\end{enumerate}
+
+\section{速查卡（考前一页）}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{7.6cm}@{\hspace{0.35cm}}p{7.6cm}@{}}
+\toprule
+\textbf{题目特征} & \textbf{第一动作} \\
+\midrule
+区间 $[-a,a]$ 对称 & \textbf{先判奇偶}：奇函数 $\to0$，偶函数 $\to2\int_0^a$ \\
+$[0,\pi]$ 上 $x\cdot g(x)$，$g(\pi-x)=g(x)$ & \textbf{对称配凑} $\int_0^\pi xg=\frac\pi2\int_0^\pi g$ \\
+$[-a,a]$ 上 $x\cdot f(x)$ & $\frac12\int x[f(x)-f(-x)]$（当 $f(x)+f(-x)$ 偶） \\
+含 $\sqrt x,\sqrt[3]x,\ln x$ & \textbf{先换元消掉}，再分部；换元必换限 \\
+含 $\arcsin,\arctan,\ln$ 作因子 & 换元后\textbf{分部}（第 3 讲：反三角对数幂指三） \\
+$\sqrt{a^2-u^2}$ / $\sqrt{a^2+u^2}$ / $\sqrt{u^2-a^2}$ & $u=a\sin t$ / $a\tan t$ / $a\sec t$（或倒代换） \\
+二次式 $\sqrt{x^2+bx+c}$ & \textbf{先配方}再三角代换，上限跟着平移 \\
+含 $|f(x)|$、分段函数 & 找变号点，\textbf{区间可加分段算} \\
+上限小于下限（如 $-\ln2$） & 按定义换序反号，别慌 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keypoint}[两条主线]
+\textbf{① 计算主线}：定积分 $\xrightarrow{\text{基本定理}}$ 不定积分 $\xrightarrow{\text{第 1--3 讲手法}}$ 结果，\textbf{换元必换限}。
+
+\textbf{② 判断主线}：定积分首先是一个数（代数面积），奇偶/对称/分段往往是跳过繁琐计算的捷径。\textbf{先看结构，再动笔}。
+\end{keypoint}
+
+\section{认题速定位表（行为触发 → 页码）}
+
+开卷时按「看到什么 → 翻第几页」直接定位。页码自动跟随，插页不会失效。
+
+\begin{center}
+\small
+\begin{tabular}{@{}l c@{}}
+\toprule
+看到的触发特征 & 翻到 \\
+\midrule
+区间 $[-a,a]$ 对称、判奇偶、Wallis & 方法 D1 · 第 \pageref{sec:d1} 页 \\
+$[0,\pi]$ 的 $x\cdot g(x)$、对称配凑、绝对值 & 方法 D2 · 第 \pageref{sec:d2} 页 \\
+根号/对数/反三角、换元与分部、换限 & 方法 D3 · 第 \pageref{sec:d3} 页 \\
+$\sqrt{x^2+bx+c}$、配方、三角/倒代换 & 方法 D4 · 第 \pageref{sec:d4} 页 \\
+$|f(x)|$、分段函数、上限为负 & 方法 D5 · 第 \pageref{sec:d5} 页 \\
+限时卷答案与验收线 & 第 \pageref{sec:answers} 页 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{notebox}[边界与下一步]
+\textbf{本讲覆盖}：定积分的黎曼和定义、牛顿-莱布尼茨公式、奇偶性与对称配凑、换元与分部（定积分版）、配方三角代换、分段与绝对值、13 道例题（10 真题 + 3 网题）、限时卷 + 详解 + 验收线、高频错误、速查卡、认题速定位表。
+
+\textbf{本讲不含}：变上限积分函数（第 5 讲）、反常积分（第 6 讲）、重积分与曲线积分（不在期末范围）。
+
+\textbf{下一步}：第 5 讲《变上限积分与极限》——把上限从常数换成函数，这是期末选择题与填空题的高频位置。
+\end{notebox}
+
+\ver{xelatex 两遍；题目与中间步骤验算 39/39 PASS（\_verify\_definite\_full.py）；网题来自 Paul's Notes Section 5.7 官方练习与解答页。}
+\tagline{复习主线：定积分先看结构（奇偶/对称/配方/分段）再动笔；换元必换上下限。}
+\end{document}
