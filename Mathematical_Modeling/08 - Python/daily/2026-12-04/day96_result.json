@@ -1,0 +1,205 @@
+{
+  "base": {
+    "cost_wan": 49441.74,
+    "avg_price": 3041.82,
+    "active": [
+      "西塘",
+      "联星",
+      "河湾",
+      "黄泥",
+      "桐子",
+      "新坝"
+    ],
+    "partial": {
+      "石桥": 9540.0
+    },
+    "idle": [
+      "高岭"
+    ],
+    "margin_village": "河湾",
+    "next_village": "高岭",
+    "price_gap": 1380.0,
+    "q_tons": 162540.0,
+    "cap_total": 180600.0
+  },
+  "tol": {
+    "pct": {
+      "西塘": 58.6915,
+      "联星": 84.8785,
+      "河湾": 31.0101,
+      "石桥": null,
+      "黄泥": null,
+      "高岭": null,
+      "桐子": 58.0842,
+      "新坝": 16.7214
+    },
+    "bisect_vs_lp_max_abs_err": 8.524e-05,
+    "note": "null = 该村在基准里不被收（或只收一小块），价格与这张单子无关，二分读到的是 hi=3.0 的截断值，不能报",
+    "closed_form": {
+      "西塘": 55.3628,
+      "联星": 80.0646,
+      "河湾": 28.9999,
+      "桐子": 54.1479,
+      "新坝": 15.773
+    },
+    "closed_form_err": 0.04813965,
+    "spend_share": {
+      "西塘": 0.1022,
+      "联星": 0.0707,
+      "河湾": 0.1952,
+      "石桥": 0.087,
+      "黄泥": 0.0816,
+      "高岭": 0.0,
+      "桐子": 0.1045,
+      "新坝": 0.3588
+    }
+  },
+  "box": {
+    "河湾×石桥": {
+      "true_safe_frac": 0.8424,
+      "rule_safe_vs_true_ratio": 0.5936,
+      "rule_says_safe_but_fails": 333,
+      "rule_says_fail_but_safe": 2579,
+      "diag_safe_r": 0.7969
+    },
+    "河湾×高岭": {
+      "true_safe_frac": 0.875,
+      "rule_safe_vs_true_ratio": 0.5715,
+      "rule_says_safe_but_fails": 210,
+      "rule_says_fail_but_safe": 2670,
+      "diag_safe_r": 1.0
+    },
+    "联星×河湾": {
+      "true_safe_frac": 0.7436,
+      "rule_safe_vs_true_ratio": 0.6725,
+      "rule_says_safe_but_fails": 804,
+      "rule_says_fail_but_safe": 2402,
+      "diag_safe_r": 0.4978
+    }
+  },
+  "interval": {
+    "band": [
+      0.9,
+      1.1
+    ],
+    "corners": 256,
+    "max_cost_increase": 49441740.0,
+    "max_cost_increase_pct": 10.0,
+    "budget_slack": 29665044.0,
+    "survives": false
+  },
+  "robust": {
+    "西塘": {
+      "base": 58.692,
+      "median": 58.846,
+      "p05": 44.523,
+      "p95": 81.058,
+      "neg_share": 0.0
+    },
+    "联星": {
+      "base": 84.879,
+      "median": 87.642,
+      "p05": 67.72,
+      "p95": 300.0,
+      "neg_share": 0.0
+    },
+    "河湾": {
+      "base": 31.01,
+      "median": 33.961,
+      "p05": 26.165,
+      "p95": 300.0,
+      "neg_share": 0.0
+    },
+    "石桥": {
+      "base": null,
+      "median": 300.0,
+      "p05": 73.839,
+      "p95": 300.0,
+      "neg_share": 0.0
+    },
+    "黄泥": {
+      "base": null,
+      "median": 300.0,
+      "p05": 79.439,
+      "p95": 300.0,
+      "neg_share": 0.0
+    },
+    "高岭": {
+      "base": null,
+      "median": 300.0,
+      "p05": 39.558,
+      "p95": 300.0,
+      "neg_share": 0.0
+    },
+    "桐子": {
+      "base": 58.084,
+      "median": 88.529,
+      "p05": 50.046,
+      "p95": 300.0,
+      "neg_share": 0.0
+    },
+    "新坝": {
+      "base": 16.721,
+      "median": 16.64,
+      "p05": 13.29,
+      "p95": 22.581,
+      "neg_share": 0.0
+    }
+  },
+  "robust_note": {
+    "share_at_hi_cap": {
+      "西塘": 0.0,
+      "联星": 0.102,
+      "河湾": 0.188,
+      "石桥": 0.8,
+      "黄泥": 0.73,
+      "高岭": 0.585,
+      "桐子": 0.458,
+      "新坝": 0.0
+    },
+    "note": "≥0.9 表示在重抽里多数时候该村根本不在名单，容忍度无意义（是被 hi=3.0 截断的假数）"
+  },
+  "who_first": [
+    {
+      "village": "联星",
+      "spend_share": 0.0596,
+      "tol_pct": 84.879
+    },
+    {
+      "village": "黄泥",
+      "spend_share": 0.0687,
+      "tol_pct": 300.0
+    },
+    {
+      "village": "石桥",
+      "spend_share": 0.0784,
+      "tol_pct": 300.0
+    },
+    {
+      "village": "西塘",
+      "spend_share": 0.0862,
+      "tol_pct": 58.692
+    },
+    {
+      "village": "桐子",
+      "spend_share": 0.0881,
+      "tol_pct": 58.084
+    },
+    {
+      "village": "高岭",
+      "spend_share": 0.1519,
+      "tol_pct": 300.0
+    },
+    {
+      "village": "河湾",
+      "spend_share": 0.1645,
+      "tol_pct": 31.01
+    },
+    {
+      "village": "新坝",
+      "spend_share": 0.3025,
+      "tol_pct": 16.721
+    }
+  ],
+  "elapsed_s": 95.6
+}
