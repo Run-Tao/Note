@@ -1,5 +1,6 @@
 {
   "cssTheme": "Border",
   "accentColor": "",
-  "theme": "obsidian"
+  "theme": "obsidian",
+  "showRibbon": true
 }

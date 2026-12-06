@@ -1,0 +1,540 @@
+% !TeX program = xelatex
+% 自动生成；修改内容请改 _tools/content_l*.py 后重跑 build_all.py
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{C++ 期末练习册（答案册）}
+\author{陶理}
+\noteheader{C++ 程序设计思想与方法 · 讲义全集}
+\docdate{2026-11-29}
+\setlength{\emergencystretch}{6em}
+\tolerance=3000
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+{\small\tableofcontents}
+\begin{keypoint}[用法]
+答案册与空白卷题目一一对应；先闭卷做完空白卷再翻本册，翻书只查漏不查答案。
+\end{keypoint}
+\begin{warnbox}[效力边界]
+这 24 题是讲义内自检，\textbf{不是模拟卷}；分值只作自评刻度。样本仅 5 套往届卷且卷类混杂，不据此排倒计时。
+\end{warnbox}
+\section{第 1 讲 程序基础与表达式（第 1--2 章） · 自检}
+\label{wb1}
+\begin{problem}[5 分 · L11]
+写出三个 sizeof 的输出。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    char c = 'a'; int n = 5; double d = 2.0;
+    cout << sizeof(c) << " " << sizeof(n) << " " << sizeof(d) << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{1 4 8}
+
+本机 g++ 下 char 1 字节、int 4 字节、double 8 字节。sizeof 是编译期运算符，不看变量的值。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L12]
+写出整数除法、取余与强制转换的输出。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int a = 5, b = 2;
+    cout << a / b << " " << a % b << " " << a / (double)b << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{2 1 2.5}
+
+5/2 截断为 2，5\%2 余 1；强转后 5/2.0=2.5。注意截断是向零取整，不是四舍五入。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L13]
+把自增拆成独立语句后，写出 p、q、k 的值。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int k = 3;
+    int p = k++;
+    int q = ++k;
+    cout << p << " " << q << " " << k << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{3 5 5}
+
+k++ 把旧值 3 给 p 后 k=4；++k 先加到 5 再给 q，k=5。拆成独立语句后不再依赖未定序的求值顺序。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L14]
+判断短路是否让 y 自增。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 1, y = 1;
+    bool r = (x == 1) || (y++ == 1);
+    cout << r << " " << y << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{1 1}
+
+x==1 为真，|| 短路，y++ 不执行，y 仍为 1；r=1。
+\end{solution}
+\end{problem}
+\section{第 2 讲 分支、循环与数组（第 3--5 章） · 自检}
+\label{wb2}
+\begin{problem}[5 分 · L21]
+写出 switch 贯穿后的输出。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 4;
+    switch (x) {
+        case 1: cout << "A"; break;
+        default: cout << "D";
+        case 2: cout << "B";
+    }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{DB}
+
+x=4 匹配 default，输出 D；default 末尾没有 break，贯穿到 case 2 输出 B。case 顺序不决定匹配顺序，匹配的是值相等的分支。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L22]
+写出 do-while 执行后 s 与 i。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int i = 0, s = 0;
+    do { s += i; ++i; } while (i < 3);
+    cout << s << " " << i << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{3 3}
+
+do-while 先执行再判断：i=0,1,2 各累加一次得 3，i 增到 3 后条件 i<3 为假退出。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L23]
+写出字符数组 sizeof 与 strlen 的结果。
+\begin{verbatim}
+#include <iostream>
+#include <cstring>
+using namespace std;
+int main() {
+    char s[] = "abc";
+    cout << sizeof(s) << " " << strlen(s) << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{4 3}
+
+字符串字面量末尾自动补 \textbackslash{}0，所以数组长度 4；strlen 遇到 \textbackslash{}0 停止，返回 3。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L24]
+在升序 \{1,3,5,7\} 中求 key=4 的插入位置 lo。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int a[] = {1, 3, 5, 7};
+    int lo = 0, hi = 3, key = 4;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] < key) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    cout << lo << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{2}
+
+mid=1 时 a[1]=3<4，lo=2；mid=2 时 a[2]=5>=4，hi=1；循环结束 lo=2，正是第一个 >=4 的位置。
+\end{solution}
+\end{problem}
+\section{第 3 讲 函数与指针（第 6--7 章） · 自检}
+\label{wb3}
+\begin{problem}[5 分 · L31]
+值传递能否改实参？写出输出。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+void f(int x) { x = 9; }
+int main() {
+    int a = 1;
+    f(a);
+    cout << a << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{1}
+
+形参 x 是 a 的副本，改 x 不影响 a；输出 1。想改实参得用 int\& 或 int*。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L32]
+引用传递能否改实参？写出输出。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+void f(int& x) { x = 9; }
+int main() {
+    int a = 1;
+    f(a);
+    cout << a << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{9}
+
+x 是 a 的别名，改 x 就是改 a；输出 9。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L33]
+数组形参退化后，sizeof 行为如何？写出两个判断值。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+bool f(int a[]) { return sizeof(a) == sizeof(int*); }
+int main() {
+    int arr[4] = {1, 2, 3, 4};
+    cout << f(arr) << " " << sizeof(arr) / sizeof(arr[0]) << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{1 4}
+
+数组作形参退化为指针，sizeof(a)==sizeof(int*) 为真输出 1；在 main 里数组名未退化，元素个数为 4。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L34]
+通过二级指针改写变量，写出 a、*p、**pp。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int a = 5;
+    int* p = &a;
+    int** pp = &p;
+    **pp = 8;
+    cout << a << " " << *p << " " << **pp << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{8 8 8}
+
+pp 指向 p，*pp 就是 p，**pp 就是 a；改写后三者都是 8。
+\end{solution}
+\end{problem}
+\section{第 4 讲 结构体与模块化（第 8--9 章） · 自检}
+\label{wb4}
+\begin{problem}[5 分 · L41]
+写出 p->x 与 (*p).x 的结果。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct P { int x; };
+int main() {
+    P a{5};
+    P* p = &a;
+    cout << p->x << " " << (*p).x << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{5 5}
+
+p 指向 a，p->x 是 (*p).x 的简写，两者都是 5。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L42]
+用头插法插入 1、2，写出遍历结果。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+int main() {
+    Node head(0);
+    for (int v : {1, 2}) {
+        Node* s = new Node(v);
+        s->next = head.next;
+        head.next = s;
+    }
+    Node* p = head.next;
+    while (p) {
+        cout << p->data;
+        p = p->next;
+        if (p) cout << " ";
+    }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{2 1}
+
+头插把新结点放在最前面：插 1 得 1，插 2 得 2 1。先 s->next=head.next 再 head.next=s，顺序反了会丢链。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L43]
+static 局部变量的跨调用累计值。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+void f() { static int n = 0; ++n; cout << n; }
+int main() { f(); f(); cout << '\n'; return 0; }
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{12}
+
+static 局部变量只在第一次进入时初始化，之后跨调用保留；两次输出 1 和 2。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L44]
+extern 声明后使用别处定义的全局变量。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+extern int g;
+int g = 7;
+int main() {
+    cout << g << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{7}
+
+extern int g 是声明，int g=7 是定义；同一文件里两者可以并存，输出 7。跨文件时声明放头文件、定义放一个源文件。
+\end{solution}
+\end{problem}
+\section{第 5 讲 类、对象与多态（第 10--12 章） · 自检}
+\label{wb5}
+\begin{problem}[5 分 · L51]
+const 对象调用 const 成员函数。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+class T {
+    int v;
+public:
+    T(int x) : v(x) {}
+    int get() const { return v; }
+};
+int main() {
+    const T a(3);
+    cout << a.get() << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{3}
+
+const 对象只能调用 const 成员函数；get 声明了 const，合法，输出 3。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L52]
+写出局部对象析构顺序。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct A { ~A() { cout << "A"; } };
+struct B { ~B() { cout << "B"; } };
+int main() {
+    { A a; B b; }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{BA}
+
+构造顺序 a 后 b，析构顺序相反：先 b 后 a，输出 BA。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L53]
+友元函数访问私有成员。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+class X {
+    int v;
+public:
+    X(int x) : v(x) {}
+    friend int get(const X& x) { return x.v; }
+};
+int main() {
+    X x(5);
+    cout << get(x) << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{5}
+
+友元函数不是成员函数，但被授权访问私有成员，输出 5。友元关系不传递、不交换。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L54]
+通过基类引用调用虚函数，再显式调用基类版本。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct B {
+    virtual int f() const { return 1; }
+    virtual ~B() {}
+};
+struct D : B {
+    int f() const override { return 2; }
+};
+int main() {
+    D d;
+    B& r = d;
+    cout << r.f() << " " << d.B::f() << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{2 1}
+
+r 是基类引用指向派生对象，动态绑定调 D::f 返回 2；d.B::f() 用作用域限定符强制调用基类版本返回 1。
+\end{solution}
+\end{problem}
+\section{第 6 讲 模板、I/O、异常与 STL（第 13--16 章） · 自检}
+\label{wb6}
+\begin{problem}[5 分 · L61]
+类模板的非类型参数 N 输出什么？
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+template <class T, int N>
+int total() { return N; }
+int main() {
+    cout << total<int, 4>() << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{4}
+
+N 是编译期常量模板参数，显式给 4，函数返回 4。运行中不能改 N。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L62]
+字符串流二次提取失败后，x 与 fail() 是什么？
+\begin{verbatim}
+#include <iostream>
+#include <sstream>
+using namespace std;
+int main() {
+    istringstream in("5");
+    int x = 0;
+    in >> x;
+    in >> x;
+    cout << x << " " << in.fail() << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{5 1}
+
+第一次提取 x=5；第二次流已在末尾，sentry 直接失败，x 保持原值 5，fail() 为真输出 1。读循环常用 while (in >> x) 避免用 eof() 做前置判断。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L63]
+catch(...) 放在最前面会捕获什么？
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    try { throw 1; }
+    catch (...) { cout << "any"; }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{any}
+
+catch(...) 捕获所有异常，int 异常也被它接住，输出 any。若在它后面再写具体类型的 catch，那个分支永远执行不到，编译器会警告——所以 catch(...) 必须放最后。
+\end{solution}
+\end{problem}
+\begin{problem}[5 分 · L64]
+end() 是否等于 begin()，以及首元素值。
+\begin{verbatim}
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+    vector<int> v{1, 2};
+    auto it = v.end();
+    cout << (it == v.begin()) << " " << *(v.begin()) << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{0 1}
+
+end() 是尾后位置，不等于 begin()，第一个判断为 0；begin() 指向首元素 1，解引用输出 1。
+\end{solution}
+\end{problem}
+\section{回执表}
+\begin{center}\small
+\begin{tabular}{p{0.20\linewidth}p{0.12\linewidth}p{0.12\linewidth}p{0.44\linewidth}}
+\toprule 讲次 & 得分 / 20 & 用时 & 卡壳点（想不起处，做对也记） \\
+\midrule
+  第 1 讲 & & & \\
+  第 2 讲 & & & \\
+  第 3 讲 & & & \\
+  第 4 讲 & & & \\
+  第 5 讲 & & & \\
+  第 6 讲 & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

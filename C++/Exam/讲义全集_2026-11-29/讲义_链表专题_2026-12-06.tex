@@ -1,0 +1,529 @@
+% !TeX program = xelatex
+% 自动生成；修改内容请改 _tools/content_l*.py 后重跑 build_all.py
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{链表专题讲义（第 8 章 · CP-08）}
+\author{陶理}
+\noteheader{C++ 程序设计思想与方法 · 链表专题讲义}
+\docdate{2026-12-06}
+\setlength{\emergencystretch}{6em}
+\tolerance=3000
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+{\small\tableofcontents}
+\section{怎么用这一讲}
+\label{LL:usage}
+\begin{keypoint}[先读这一段]
+这一讲只处理一件事：单链表的指针接线。先记住一句话——插入先接后断、删除先绕后放。按「例题全解」顺序做，先遮住解答在草稿纸上画结点箭头，再决定哪根指针先动。「限时自检」20 分钟是讲义内练手，不是模拟卷；卡壳处写进回执表。
+\end{keypoint}
+\begin{center}\small
+\begin{tabular}{p{0.58\linewidth}p{0.10\linewidth}p{0.20\linewidth}}
+\toprule 认题特征 & 页码 & 直接翻到 \\
+\midrule
+  链表题不知道从哪下手 & \pageref{LL:usage} & 怎么用这一讲 \\
+
+  想知道往届怎么考链表 & \pageref{LL:map} & 考情地图 \\
+
+  插入删除顺序拿不准 & \pageref{LL:method} & 术语与方法框 \\
+
+  要全解、要抄代码框架 & \pageref{LL:examples} & 例题全解 \\
+
+  想闭卷测 20 分钟 & \pageref{LL:quiz} & 限时自检 \\
+
+  做完要对答案和错因 & \pageref{LL:answers} & 答案详解与验收线 \\
+
+  反复在指针接线上栽跟头 & \pageref{LL:errors} & 高频错误清单 \\
+
+  考前 30 分钟只翻一页 & \pageref{LL:cheat} & 本讲速查卡 \\
+
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{warnbox}[效力边界与不利结果]
+1. 表 B 口径 CP-08 结构体 / 链表仅 2/5 卷 3 题 15 分（3.0\%），样本小，不押具体分值。
+2. 全库扫描 51 份 PDF，仅 4 份含链表题；考试样卷 Q10 与最新复习题 Q32 是同一道题，去重后 4 条独立证据。
+3. 订正：exam\_items.json 把 2014-2015-2 第 3 题描述成「稀疏矩阵存储(结构体/数组)」，原始卷实为「带头结点的单链表，按行序再列序有序插入」；本讲义按原始卷措辞。
+4. 本学期考纲、题型分值、考期【待确认】；做题回执仍为 0，本讲义例题排序是考法复发排序，不是正确率排序。
+5. CP-00 / CP-17 兜底码合计 60.6\%，是数据缺口不是考点，已剔除，不据此排优先级。
+\end{warnbox}
+\section{考情地图（往届证据，不是本学期承诺）}
+\label{LL:map}
+全库逐份扫描后，链表证据共 4 条独立题（另 1 条重复）：2007-2008-2 选择第 2 题后插语句（2 分）、2014-2015-2 选择第 5 题循环链表尾结点条件（2 分）、2014-2015-2 编程第 3 题稀疏矩阵三元组有序插入（12 分）、考试样卷选择第 10 题尾结点后接新结点（2 分）。考法高度集中在「指针接线顺序」与「循环链表判尾」，【我的判断】画箭头比背代码更重要。
+\begin{center}\small
+\begin{tabularx}{15.0cm}{@{}c l X c@{}}
+\toprule 型 & 认题特征 & 第一动作 & 本讲位置 \\
+\midrule
+  L1 & 在 S 所指结点后插入 T & 先 T->next=S->next，再 S->next=T & \pageref{LL:examples} \\
+  L2 & rear 指向尾结点，把 p 链到表尾 & rear->next=p; rear=p; 两句不能反 & \pageref{LL:examples} \\
+  L3 & 循环单链表判断 P 是尾结点 & 条件是 P->next==head，不是 NULL & \pageref{LL:examples} \\
+  L4 & 带头结点链表按序插入 & 先找前驱 prev，再接新结点，先接后断 & \pageref{LL:examples} \\
+  L5 & 删除指定值的结点 & prev->next=del->next 后再 delete del & \pageref{LL:examples} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\begin{center}\small
+\begin{tabular}{p{0.44\linewidth}p{0.12\linewidth}p{0.12\linewidth}p{0.16\linewidth}}
+\toprule 表 B 已判考点（5 套口径） & 覆盖 & 分值 & 本讲 \\
+\midrule
+  CP-08 结构体 / 链表（5 套口径） & 2/5 & 15 & \pageref{LL:examples} \\
+  全库扫描独立链表题（去重后） & 4 条 & 18 & \pageref{LL:examples} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\key{分值栏是 5 套往届卷统计，不是本学期命题承诺；CP-00 / CP-17 是兜底码，已剔除。}
+\section{术语就地定义与方法框}
+\label{LL:method}
+\begin{keypoint}[本讲术语（首次出现处给定义）]
+\begin{itemize}
+  \item \textbf{结点}：链表的基本存储单元，含数据域与指向下一个结点的指针域；C++ 里用 struct 定义。 人话：一节火车车厢：前半截装货（数据），后半截有挂钩（next）连下一节。
+  \item \textbf{头结点}：链表最前面不存有效数据的结点，它的 next 指向第一个有效结点；有头结点时插入删除不必特判空表。 人话：队伍最前面站一个不带号码的引导员，后面才是真正排队的人。
+  \item \textbf{尾结点}：单链表中 next 为 nullptr 的结点；循环链表中 next 指回头结点的那个结点。 人话：队伍最后一个人：普通队伍后面没人，圆圈队伍后面又绕回引导员。
+  \item \textbf{前驱 / 后继}：若 p->next == q，则 p 是 q 的前驱，q 是 p 的后继。 人话：排在你前面的人 / 后面的人；要插到 q 前面，必须先找到 q 的前驱。
+  \item \textbf{循环链表}：把尾结点的 next 指回头结点，整条链首尾相接成环；判断尾结点用 p->next==head。 人话：队伍首尾接起来绕圈，所以没有真正的队尾，只有「下一个就回到起点」的那个人。
+  \item \textbf{有序插入}：按给定关键字（如行号、列号）把新结点插到链表中，使全表保持升序。 人话：按号码排队插队：从头走到第一个比自己大的位置前面站定，不能随便站。
+\end{itemize}
+\end{keypoint}
+\begin{methodbox}[插入两步法（先接后断）]
+在 pos 后插入 s：第一步 \texttt{s->next = pos->next}（新结点先接住后半条链）；第二步 \texttt{pos->next = s}（前半条链接到新结点）。\\顺序反过来先写 \texttt{pos->next = s}，后半条链的地址就丢了，后半表永久失联。\\头插是特例：\texttt{s->next = head.next; head.next = s;}；尾插要维护 cur/rear 指向当前最后一个结点。
+\end{methodbox}
+\begin{methodbox}[删除两步法（先绕后放）]
+删除 del：先让前驱绕过它 \texttt{prev->next = del->next}，再 \texttt{delete del} 释放内存。\\只绕不删是内存泄漏；只删不绕会让链表指向已释放的内存。\\找前驱的循环务必写成 \texttt{while (prev->next \&\& prev->next->data != x)}，先判 prev->next 非空再解引用，否则删最后一个结点时会访问空指针。
+\end{methodbox}
+\begin{methodbox}[遍历与判尾]
+普通单链表遍历条件写 \texttt{while (p)}，即 p 非空；不要写 \texttt{while (p->next)}，否则最后一个结点不进循环体。\\循环链表头结点为 head 时，尾结点满足 \texttt{p->next == head}（对应 2014 选择第 5 题答案 C）；遍历一周的终止条件是 \texttt{p != head}，写成 \texttt{while (p)} 会死循环。
+\end{methodbox}
+\begin{methodbox}[有序插入找前驱]
+仍用插入两步法，但要先找到「第一个应该排在新结点之后」的结点 its 前驱：\\\texttt{while (prev->next \&\& prev->next->key < newkey) prev = prev->next;}\\复合关键字（先行后列）用 \texttt{r < R || (r == R \&\& c < C)} 判断，不能只比行号——同行内的列序会乱（对应 2014 编程第 3 题）。
+\end{methodbox}
+\section{例题全解（先遮住解答自己算）}
+\label{LL:examples}
+\begin{exa}[尾插法建表并遍历（2014 编程题的建表步）]
+用带头结点的单链表依次尾插 10、20、30，再遍历输出所有结点。
+\end{exa}
+\begin{analysis}
+维护 cur 指向当前最后一个结点；每次 cur->next = new Node(v) 后 cur 前移。遍历从 head.next 开始，条件写 p（非空）。
+\end{analysis}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+int main() {
+    Node head(0);
+    Node* cur = &head;
+    for (int v : {10, 20, 30}) {
+        cur->next = new Node(v);
+        cur = cur->next;
+    }
+    for (Node* p = head.next; p; p = p->next) {
+        cout << p->data;
+        if (p->next) cout << " ";
+    }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{10 20 30}
+
+尾插保持输入顺序 10 20 30；遍历条件 p 保证最后一个结点被处理，if (p->next) 控制末尾空格。
+
+\key{尾插维护 cur；遍历条件写 p，不写 p->next。}
+\end{solution}
+\begin{exa}[在 S 所指结点后插入 T（2007-2008-2 选择第 2 题）]
+单链表 10 20 30，S 指向 data==20 的结点，在 S 之后插入新结点 T(99)，输出整表。
+\end{exa}
+\begin{analysis}
+原题四个选项里正确的是「T->next = S->next; S->next = T;」。先让 T 接住后半表，再让 S 指向 T；顺序反了 30 就丢了。
+\end{analysis}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+int main() {
+    Node head(0);
+    Node* cur = &head;
+    for (int v : {10, 20, 30}) {
+        cur->next = new Node(v);
+        cur = cur->next;
+    }
+    Node* S = head.next->next;
+    Node* T = new Node(99);
+    T->next = S->next;
+    S->next = T;
+    for (Node* p = head.next; p; p = p->next) {
+        cout << p->data;
+        if (p->next) cout << " ";
+    }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{10 20 99 30}
+
+S 是 20，S->next 原本是 30。第一步 T->next=S->next 让 99 接住 30；第二步 S->next=T 把 20 接到 99。输出 10 20 99 30。
+
+\key{后插两句：先 T->next=S->next，再 S->next=T。}
+\end{solution}
+\begin{exa}[尾结点 rear 后接新结点（考试样卷选择第 10 题）]
+rear 指向当前尾结点，把新结点 p 链入表尾并让 p 成为新的表尾，输出整表。
+\end{exa}
+\begin{analysis}
+原题正确选项是 \texttt{rear->next = p; rear = p;}。第一句把 p 接到尾后，第二句把 rear 移到 p；两句顺序不能反。
+\end{analysis}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+int main() {
+    Node head(0);
+    Node* rear = &head;
+    for (int v : {10, 20, 30}) {
+        Node* p = new Node(v);
+        rear->next = p;
+        rear = p;
+    }
+    for (Node* p = head.next; p; p = p->next) {
+        cout << p->data;
+        if (p->next) cout << " ";
+    }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{10 20 30}
+
+每次 rear 都指向最后一个结点：rear->next=p 接新结点，rear=p 更新表尾。输出 10 20 30，且循环结束后 rear 指向 30。
+
+\key{尾插两步：rear->next=p; rear=p; 不要写成 rear->next=p->next。}
+\end{solution}
+\begin{exa}[循环链表判尾与遍历（2014-2015-2 选择第 5 题）]
+带头结点的循环单链表，head 指向头结点，P 指向某结点：写出 P 为尾结点的条件，并建表 10 20 30 后遍历一周输出。
+\end{exa}
+\begin{analysis}
+原题正确选项是 C：P->next == head。循环链表没有 next 为 nullptr 的结点，尾结点的 next 指回头结点；遍历终止条件是 p != head。
+\end{analysis}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+int main() {
+    Node head(0);
+    head.next = &head;
+    Node* rear = &head;
+    for (int v : {10, 20, 30}) {
+        Node* s = new Node(v);
+        s->next = rear->next;
+        rear->next = s;
+        rear = s;
+    }
+    Node* P = head.next;
+    while (P->next != &head) P = P->next;
+    cout << "tail=" << P->data << " ";
+    for (Node* p = head.next; p != &head; p = p->next) {
+        cout << p->data;
+        if (p->next != &head) cout << " ";
+    }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{tail=30 10 20 30}
+
+循环链表尾结点的 next 是 head，所以 P->next==head 时 P 停在 30；遍历一周用 p != head 结束，输出 tail=30 10 20 30。
+
+\key{判尾 p->next==head；遍历 while (p != head)，别写 while (p)。}
+\end{solution}
+\begin{exa}[删除指定值的结点（先绕后放）]
+带头结点链表 10 20 30，删除 data==20 的结点，输出剩余结点。
+\end{exa}
+\begin{analysis}
+prev 从 head 出发，循环条件先判 prev->next 非空再比较 data，找到后 prev->next=del->next 绕过，再 delete del 释放。
+\end{analysis}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+int main() {
+    Node head(0);
+    Node* cur = &head;
+    for (int v : {10, 20, 30}) {
+        cur->next = new Node(v);
+        cur = cur->next;
+    }
+    Node* prev = &head;
+    while (prev->next && prev->next->data != 20) prev = prev->next;
+    if (prev->next) {
+        Node* del = prev->next;
+        prev->next = del->next;
+        delete del;
+    }
+    for (Node* p = head.next; p; p = p->next) {
+        cout << p->data;
+        if (p->next) cout << " ";
+    }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{10 30}
+
+prev 停在 10，prev->next 是 20；把 prev->next 改为 20 的 next（30），再 delete 掉 20，剩 10 30。循环条件里的 prev->next \&\& 防止空指针解引用。
+
+\key{删除先 prev->next=del->next，再 delete del；顺序反了丢后半表。}
+\end{solution}
+\begin{exa}[稀疏矩阵三元组有序插入（2014-2015-2 编程第 3 题）]
+带头结点单链表，把 (0,3,7)、(0,1,5)、(2,2,6)、(1,0,9) 按先行后列升序插入，输出整表。
+\end{exa}
+\begin{analysis}
+原题要求三元组结点按行序再列序排列。插入时先找前驱：while (prev->next \&\& (prev->next->r < R || (prev->next->r == R \&\& prev->next->c < C))) prev=prev->next；再用插入两步法接入。
+\end{analysis}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct Node {
+    int r, c, v;
+    Node* next;
+    Node(int R, int C, int V) : r(R), c(C), v(V), next(nullptr) {}
+};
+int main() {
+    Node head(0, 0, 0);
+    int data[4][3] = {{0,3,7}, {0,1,5}, {2,2,6}, {1,0,9}};
+    for (int i = 0; i < 4; ++i) {
+        Node* prev = &head;
+        while (prev->next &&
+               (prev->next->r < data[i][0] ||
+                (prev->next->r == data[i][0] && prev->next->c < data[i][1])))
+            prev = prev->next;
+        Node* s = new Node(data[i][0], data[i][1], data[i][2]);
+        s->next = prev->next;
+        prev->next = s;
+    }
+    for (Node* p = head.next; p; p = p->next) {
+        cout << p->r << " " << p->c << " " << p->v;
+        if (p->next) cout << " | ";
+    }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\begin{solution}
+实跑输出：\texttt{0 1 5 | 0 3 7 | 1 0 9 | 2 2 6}
+
+插入顺序打乱也没关系：每插一个都从表头找前驱。最终按 (行,列) 升序为 (0,1,5)、(0,3,7)、(1,0,9)、(2,2,6)。复合比较先比 r 再比 c，只比 r 会让同行内的列序错乱。
+
+\key{有序插入 = 找前驱 + 插入两步法；复合关键字用 r<R || (r==R \&\& c<C)。}
+\end{solution}
+\section{限时自检（20 分 · 不是模拟卷）}
+\label{LL:quiz}
+\begin{notebox}[这是讲义内练手]
+闭卷 20 分钟，4 题 × 5 分。先默写「插入先接后断、删除先绕后放、判尾 p->next==head」，再动笔；卡壳处记入回执表，做对了但想不起来的也要记。这是讲义内练手，不是模拟卷。
+\end{notebox}
+\begin{problem}[5 分]
+用头插法依次插入 1、2、3，写出遍历结果。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+int main() {
+    Node head(0);
+    for (int v : {1, 2, 3}) {
+        Node* s = new Node(v);
+        s->next = head.next;
+        head.next = s;
+    }
+    for (Node* p = head.next; p; p = p->next) {
+        cout << p->data;
+        if (p->next) cout << " ";
+    }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\end{problem}
+\begin{problem}[5 分]
+在链表 10 20 30 的 20 后插入 99，写出遍历结果。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+int main() {
+    Node head(0);
+    Node* cur = &head;
+    for (int v : {10, 20, 30}) {
+        cur->next = new Node(v);
+        cur = cur->next;
+    }
+    Node* S = head.next->next;
+    Node* T = new Node(99);
+    T->next = S->next;
+    S->next = T;
+    for (Node* p = head.next; p; p = p->next) {
+        cout << p->data;
+        if (p->next) cout << " ";
+    }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\end{problem}
+\begin{problem}[5 分]
+循环链表 head->10->20->head，写出尾结点的 data 与遍历一周的结果。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+int main() {
+    Node head(0);
+    head.next = &head;
+    Node* a = new Node(10);
+    Node* b = new Node(20);
+    a->next = b;
+    b->next = &head;
+    head.next = a;
+    Node* P = head.next;
+    while (P->next != &head) P = P->next;
+    cout << P->data << " ";
+    for (Node* p = head.next; p != &head; p = p->next) {
+        cout << p->data;
+        if (p->next != &head) cout << " ";
+    }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\end{problem}
+\begin{problem}[5 分]
+带头结点链表 10 20 30，删除表尾 30，写出剩余结点。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+int main() {
+    Node head(0);
+    Node* cur = &head;
+    for (int v : {10, 20, 30}) {
+        cur->next = new Node(v);
+        cur = cur->next;
+    }
+    Node* prev = &head;
+    while (prev->next && prev->next->data != 30) prev = prev->next;
+    if (prev->next) {
+        Node* del = prev->next;
+        prev->next = del->next;
+        delete del;
+    }
+    for (Node* p = head.next; p; p = p->next) {
+        cout << p->data;
+        if (p->next) cout << " ";
+    }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\end{problem}
+\section{答案详解与验收线}
+\label{LL:answers}
+\q{LLQ1}{实跑输出 \texttt{3 2 1}}
+头插把新结点放在最前：插 1 得 1，插 2 得 2 1，插 3 得 3 2 1。先 s->next=head.next 再 head.next=s；顺序反了会丢链。
+\q{LLQ2}{实跑输出 \texttt{10 20 99 30}}
+先接后断：99 接住 30，20 再接 99，输出 10 20 99 30。若先写 S->next=T，30 的地址就丢了。
+\q{LLQ3}{实跑输出 \texttt{20 10 20}}
+尾结点满足 P->next==head，所以 P 停在 20；遍历一周从 head.next 开始，到 p==head 停止，输出 20 10 20。写 while(p) 会死循环。
+\q{LLQ4}{实跑输出 \texttt{10 20}}
+prev 走到 20，prev->next 是尾结点 30；绕过它（prev->next=nullptr）再 delete，输出 10 20。循环条件里的 prev->next \&\& 保证不会解引用空指针。
+\begin{warnbox}[验收线]
+本讲自检共 20 分（4 题 × 5 分）。\yes\ 得分 \textbf{$\geq$ 15} 才推进下一讲；低于 15 分按错题号回对应例题，重做一遍并写 1 句错因，不开新卷、不推进。每题卡住满 5 min 只看一句提示，合上重写。
+\end{warnbox}
+\section{高频错误清单}
+\label{LL:errors}
+\begin{warnbox}[错因回炉]
+\begin{enumerate}
+  \item 插入时先写 pos->next=s 再写 s->next=pos->next，后半条链丢失。
+  \item 删除时只改 prev->next 忘了 delete，造成内存泄漏；或先 delete 再改指针，访问已释放内存。
+  \item 循环链表判尾写成 p->next==nullptr（正确是 p->next==head）。
+  \item 循环链表遍历写 while(p)，没有终止条件，死循环；应写 while(p != head)。
+  \item 普通链表遍历写 while(p->next)，最后一个结点不进循环体。
+  \item 尾插时 rear->next=p 之后忘了 rear=p，下一个结点覆盖前一个。
+  \item 找前驱的循环里先写 prev->next->data 再判 prev->next，删表尾时空指针解引用。
+  \item 有序插入的复合比较只比行号不比列号，同一行内列序乱掉（2014 编程题的坑）。
+  \item 把 p->m 写成 p.m，或对象误用 ->；p->m 等价 (*p).m。
+  \item 忘记头结点：有头结点时插入删除从 head 找前驱，遍历从 head.next 开始，别把头结点当有效数据输出。
+\end{enumerate}
+\end{warnbox}
+\section{本讲速查卡}
+\label{LL:cheat}
+\begin{center}\small
+\begin{tabular}{p{0.25\linewidth}p{0.65\linewidth}}
+\toprule 主题 & 一句话判据 \\
+\midrule
+  成员访问 & p->m 等价 (*p).m；指针用 ->，对象用 .。 \\
+  后插 & 先 s->next=pos->next，再 pos->next=s。 \\
+  尾插 & rear->next=p; rear=p; 两句顺序固定。 \\
+  头插 & s->next=head.next; head.next=s; 结果逆序。 \\
+  删除 & prev->next=del->next; delete del; 先绕后放。 \\
+  遍历 & while(p) 不写 while(p->next)，否则漏最后一个。 \\
+  循环判尾 & p->next==head，不是 nullptr。 \\
+  循环遍历 & while(p != head)，写 while(p) 会死循环。 \\
+  有序插入 & 先找前驱，再接新结点；复合键 r<R || (r==R \&\& c<C)。 \\
+  头结点 & 插入删除从 head 找前驱，遍历从 head.next 开始。 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\ver{所有例题与自检输出由 g++ -std=c++17 -Wall -Wextra -O2 实跑复核；xelatex 两遍；不含模拟卷 / 难度对标 / 倒计时。}
+\end{document}

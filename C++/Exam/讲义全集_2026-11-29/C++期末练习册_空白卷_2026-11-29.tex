@@ -1,0 +1,444 @@
+% !TeX program = xelatex
+% 自动生成；修改内容请改 _tools/content_l*.py 后重跑 build_all.py
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{C++ 期末练习册（空白卷）}
+\author{陶理}
+\noteheader{C++ 程序设计思想与方法 · 讲义全集}
+\docdate{2026-11-29}
+\setlength{\emergencystretch}{6em}
+\tolerance=3000
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+{\small\tableofcontents}
+\begin{keypoint}[用法]
+从 6 讲讲义中抽出全部 24 道自检题，集中练手。
+\end{keypoint}
+\begin{warnbox}[效力边界]
+这 24 题是讲义内自检，\textbf{不是模拟卷}；分值只作自评刻度。样本仅 5 套往届卷且卷类混杂，不据此排倒计时。
+\end{warnbox}
+\section{第 1 讲 程序基础与表达式（第 1--2 章） · 自检}
+\label{wb1}
+\begin{problem}[5 分 · L11]
+写出三个 sizeof 的输出。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    char c = 'a'; int n = 5; double d = 2.0;
+    cout << sizeof(c) << " " << sizeof(n) << " " << sizeof(d) << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L12]
+写出整数除法、取余与强制转换的输出。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int a = 5, b = 2;
+    cout << a / b << " " << a % b << " " << a / (double)b << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L13]
+把自增拆成独立语句后，写出 p、q、k 的值。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int k = 3;
+    int p = k++;
+    int q = ++k;
+    cout << p << " " << q << " " << k << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L14]
+判断短路是否让 y 自增。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 1, y = 1;
+    bool r = (x == 1) || (y++ == 1);
+    cout << r << " " << y << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\section{第 2 讲 分支、循环与数组（第 3--5 章） · 自检}
+\label{wb2}
+\begin{problem}[5 分 · L21]
+写出 switch 贯穿后的输出。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 4;
+    switch (x) {
+        case 1: cout << "A"; break;
+        default: cout << "D";
+        case 2: cout << "B";
+    }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L22]
+写出 do-while 执行后 s 与 i。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int i = 0, s = 0;
+    do { s += i; ++i; } while (i < 3);
+    cout << s << " " << i << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L23]
+写出字符数组 sizeof 与 strlen 的结果。
+\begin{verbatim}
+#include <iostream>
+#include <cstring>
+using namespace std;
+int main() {
+    char s[] = "abc";
+    cout << sizeof(s) << " " << strlen(s) << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L24]
+在升序 \{1,3,5,7\} 中求 key=4 的插入位置 lo。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int a[] = {1, 3, 5, 7};
+    int lo = 0, hi = 3, key = 4;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] < key) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    cout << lo << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\section{第 3 讲 函数与指针（第 6--7 章） · 自检}
+\label{wb3}
+\begin{problem}[5 分 · L31]
+值传递能否改实参？写出输出。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+void f(int x) { x = 9; }
+int main() {
+    int a = 1;
+    f(a);
+    cout << a << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L32]
+引用传递能否改实参？写出输出。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+void f(int& x) { x = 9; }
+int main() {
+    int a = 1;
+    f(a);
+    cout << a << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L33]
+数组形参退化后，sizeof 行为如何？写出两个判断值。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+bool f(int a[]) { return sizeof(a) == sizeof(int*); }
+int main() {
+    int arr[4] = {1, 2, 3, 4};
+    cout << f(arr) << " " << sizeof(arr) / sizeof(arr[0]) << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L34]
+通过二级指针改写变量，写出 a、*p、**pp。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int a = 5;
+    int* p = &a;
+    int** pp = &p;
+    **pp = 8;
+    cout << a << " " << *p << " " << **pp << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\section{第 4 讲 结构体与模块化（第 8--9 章） · 自检}
+\label{wb4}
+\begin{problem}[5 分 · L41]
+写出 p->x 与 (*p).x 的结果。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct P { int x; };
+int main() {
+    P a{5};
+    P* p = &a;
+    cout << p->x << " " << (*p).x << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L42]
+用头插法插入 1、2，写出遍历结果。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node* next;
+    Node(int d) : data(d), next(nullptr) {}
+};
+int main() {
+    Node head(0);
+    for (int v : {1, 2}) {
+        Node* s = new Node(v);
+        s->next = head.next;
+        head.next = s;
+    }
+    Node* p = head.next;
+    while (p) {
+        cout << p->data;
+        p = p->next;
+        if (p) cout << " ";
+    }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L43]
+static 局部变量的跨调用累计值。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+void f() { static int n = 0; ++n; cout << n; }
+int main() { f(); f(); cout << '\n'; return 0; }
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L44]
+extern 声明后使用别处定义的全局变量。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+extern int g;
+int g = 7;
+int main() {
+    cout << g << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\section{第 5 讲 类、对象与多态（第 10--12 章） · 自检}
+\label{wb5}
+\begin{problem}[5 分 · L51]
+const 对象调用 const 成员函数。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+class T {
+    int v;
+public:
+    T(int x) : v(x) {}
+    int get() const { return v; }
+};
+int main() {
+    const T a(3);
+    cout << a.get() << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L52]
+写出局部对象析构顺序。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct A { ~A() { cout << "A"; } };
+struct B { ~B() { cout << "B"; } };
+int main() {
+    { A a; B b; }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L53]
+友元函数访问私有成员。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+class X {
+    int v;
+public:
+    X(int x) : v(x) {}
+    friend int get(const X& x) { return x.v; }
+};
+int main() {
+    X x(5);
+    cout << get(x) << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L54]
+通过基类引用调用虚函数，再显式调用基类版本。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+struct B {
+    virtual int f() const { return 1; }
+    virtual ~B() {}
+};
+struct D : B {
+    int f() const override { return 2; }
+};
+int main() {
+    D d;
+    B& r = d;
+    cout << r.f() << " " << d.B::f() << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\section{第 6 讲 模板、I/O、异常与 STL（第 13--16 章） · 自检}
+\label{wb6}
+\begin{problem}[5 分 · L61]
+类模板的非类型参数 N 输出什么？
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+template <class T, int N>
+int total() { return N; }
+int main() {
+    cout << total<int, 4>() << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L62]
+字符串流二次提取失败后，x 与 fail() 是什么？
+\begin{verbatim}
+#include <iostream>
+#include <sstream>
+using namespace std;
+int main() {
+    istringstream in("5");
+    int x = 0;
+    in >> x;
+    in >> x;
+    cout << x << " " << in.fail() << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L63]
+catch(...) 放在最前面会捕获什么？
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    try { throw 1; }
+    catch (...) { cout << "any"; }
+    cout << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\begin{problem}[5 分 · L64]
+end() 是否等于 begin()，以及首元素值。
+\begin{verbatim}
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+    vector<int> v{1, 2};
+    auto it = v.end();
+    cout << (it == v.begin()) << " " << *(v.begin()) << '\n';
+    return 0;
+}
+\end{verbatim}
+\vspace{1.1cm}
+\end{problem}
+\section{回执表}
+\begin{center}\small
+\begin{tabular}{p{0.20\linewidth}p{0.12\linewidth}p{0.12\linewidth}p{0.44\linewidth}}
+\toprule 讲次 & 得分 / 20 & 用时 & 卡壳点（想不起处，做对也记） \\
+\midrule
+  第 1 讲 & & & \\
+  第 2 讲 & & & \\
+  第 3 讲 & & & \\
+  第 4 讲 & & & \\
+  第 5 讲 & & & \\
+  第 6 讲 & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

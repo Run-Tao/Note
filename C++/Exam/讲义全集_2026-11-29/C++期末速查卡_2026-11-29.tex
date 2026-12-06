@@ -1,0 +1,69 @@
+% !TeX program = xelatex
+% 自动生成；修改内容请改 _tools/content_l*.py 后重跑 build_all.py
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{C++ 期末 · 16 章速查卡}
+\author{陶理}
+\noteheader{C++ 程序设计思想与方法 · 讲义全集}
+\docdate{2026-11-29}
+\setlength{\emergencystretch}{6em}
+\tolerance=3000
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+\begin{keypoint}[考前 30 分钟只翻这一张]
+本卡只放判据与语法要点，不放例题、不标必考。按教材 CP-01..CP-16 章序列出；具体例题回对应分册。
+\end{keypoint}
+\begin{center}\small
+\begin{tabular}{p{0.12\linewidth}p{0.20\linewidth}p{0.58\linewidth}}
+\toprule 码 & 主题 & 一句话判据 \\
+\midrule
+  CP-01 & 绪论 & 编译 $\neq$ 链接 $\neq$ 运行；算法五特征：有穷、确定、输入、输出、可行。 \\
+  CP-02 & 类型表达式 & 整数除法截断；++i 先加后用；\&\& 短路。 \\
+  CP-03 & 分支与 switch & switch 限整型 / 字符型；case 无 break 会贯穿到 default。 \\
+  CP-04 & 循环控制 & break 出循环、continue 进下一轮；边界差一项要手写核对。 \\
+  CP-05 & 数组 & 下标从 0；部分初始化补 0；数组名退化，sizeof 例外。 \\
+  CP-06 & 函数 & 值传副本 / 指针改地址 / 引用是别名；默认参数右起连续；递归先写出口。 \\
+  CP-07 & 指针 & \& 取址、* 解引用；const 在 * 左管所指、在右管指针；**pp 才是值。 \\
+  CP-08 & 结构体 / 链表 & p->m $\equiv$ (*p).m；链表插入先接后、删除先绕后释放。 \\
+  CP-09 & 模块化 & 头声明源定义；static 限本文件；undefined reference 是链接错。 \\
+  CP-10 & 类 & class 默认 private；初始化列表按声明顺序；const / static / 友元判据。 \\
+  CP-11 & 运算符重载 & 不改优先级；= [] () 仅成员；前缀返回 T\&、后缀哑元 int。 \\
+  CP-12 & 继承多态 & 三条件齐才动态绑定；虚析构；构造先基类、析构反序。 \\
+  CP-13 & 模板 / 泛型 & 编译期实例化；函数模板推导 T，类模板显式给；定义放头文件。 \\
+  CP-14 & 输入输出 & >> 跳空白；getline 读整行；eof() 判末尾；ofstream / ifstream 打开模式。 \\
+  CP-15 & 异常 & 按类型匹配第一个 catch；catch(...) 最后；栈展开局部对象析构。 \\
+  CP-16 & 容器迭代器 & end() 是尾后；范围 for；sort / find / reverse 在 <algorithm>。 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\section{读程序题四步法}
+\begin{enumerate}
+\item \kw{定类型}：整数 / 浮点、\texttt{const}、引用、\texttt{static} 先圈出来。
+\item \kw{逐句走}：循环写前两轮，递归写两层调用栈，别心算跳步。
+\item \kw{盯副作用}：\texttt{i++} / \texttt{++i}、赋值表达式的值、引用 / 指针形参改实参。
+\item \kw{查生命周期}：局部对象逆序析构；按值传参调拷贝构造；\texttt{new} 的对象 \texttt{delete} 才析构。
+\end{enumerate}
+\section{不利结果（照写）}
+\begin{enumerate}
+\item 5 套往届卷跨 2007--2023，卷类混杂，不满足单轨冲刺的 $\geq$8 套同卷类门槛。
+\item CP-00 / CP-17 兜底码合计 60.6%，是数据缺口，不是考点。
+\item 2022 卷无答案；2014 / 2007 答案为扫描件或公式丢失。
+\item 本学期考纲、题型分值、考期、课堂进度均【待确认】；0 做题回执。
+\end{enumerate}
+\end{document}

@@ -1,0 +1,466 @@
+% !TeX program = xelatex
+% ============================================================
+%  C++ 程序设计思想与方法 · 期末复习讲义（整理版）
+%  结构仿高数《讲义_导数计算专题》：
+%    怎么用 → 考情地图 → 方法框 → 例题 6 道全解 → 限时自检 20 分
+%    → 答案详解 + 验收线 → 高频错误 → 速查卡
+%  模板：ctexart + \usepackage[color]{tlnote} v1.0（用户选定 A 方案）
+%  日期：固定 2026-11-29；禁止 \date{\today}
+%  证据边界：
+%   - 双轨并进（课程未闭合 + 考期未公布）：本讲义的「限时自检」
+%     是讲义内练手，**不是模拟卷**，不用于难度对标、不排倒计时。
+%   - 表 B 来自 5 套往届卷（exam_stats.py PASS）；前两名 CP-00/CP-17
+%     是兜底码（占 60.6%），已剔除，不写「必考」。
+%   - 所有代码输出由
+%     Exam/_tools/verify_lecture_2026-11-29.cpp 实跑复核（g++ -std=c++17）。
+% ============================================================
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+
+\title{C++ 程序设计 · 期末复习讲义（整理版）}
+\author{陶理}
+\noteheader{C++ 程序设计思想与方法 · 期末专题整理}
+\docdate{2026-11-29}
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.35em}
+  {\normalsize\showauthor\quad\showdate\par}
+  \vspace{0.2em}
+  {\small 配套：18 页知识底本 \texttt{C++期末复习讲义\_2026-11-17.pdf}（本册只装题面 + 全解）\par}
+\end{center}
+\vspace{-0.3em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+{\small\tableofcontents}
+
+% ======================= 怎么用 =======================
+\begin{keypoint}[怎么用这本]
+本讲义是\textbf{题面 + 完整解答}，按 \S 3 的例题顺序做，\textbf{先遮住解答自己算}。
+\S 5 的 20 分钟自检是讲义内练手，\textbf{不是模拟卷}——分值只是自评刻度，不代表本学期考试分值。
+方法口诀与错因回炉在 \texttt{题型专题卡\_2026-11-17.md}，考前不要通读本讲义，只翻 \S 8 速查卡。
+\end{keypoint}
+
+\begin{warnbox}[效力边界（先读，避免用错）]
+\begin{enumerate}
+\item 课程未闭合、考期未公布 → \textbf{双轨并进}；本册不出模拟卷、不做难度对标、不排倒计时。
+\item 表 B 只来自 5 套往届卷（跨 2007--2023，卷类混杂），只描述「这几套长什么样」，不写「必考」。
+\item 做题回执仍为 0：本册的例题排序是「材料复发 $\times$ 命题权重」的合成排序，不是正确率排序。
+\end{enumerate}
+\end{warnbox}
+
+% ======================= 考情地图 =======================
+\section{考情与知识地图}
+
+往届 5 套（\texttt{exam\_stats.py} 复核 PASS：5 套 / 87 题 / 500 分）里，四段式题型稳定出现：选择填空 $\to$ 读程序写结果 $\to$ 程序填空 $\to$ 编程。
+表 B 前两名 CP-00 / CP-17 合计 60.6\%，是「题干未判 / 编程题未分码」的兜底码，\textbf{不是考点}，下表已剔除。
+
+\begin{center}
+\begin{tabularx}{15.0cm}{@{}c l X c@{}}
+\toprule
+型 & 认题特征 & 第一动作 & 例题 \\
+\midrule
+R1 & 读程序出现对象、拷贝、析构、\texttt{static} & 定类型 $\to$ 逐句走 $\to$ 盯副作用 $\to$ 查构造/析构 & 3.1 \\
+F1 & 形参出现值 / 指针 / 引用 / 默认参数 & 先判「谁改了实参」，再代入默认值 & 3.2 \\
+A1 & 有序数组上查找、边界题 & 先验有序；找首次/末次改边界，不套模板 & 3.3 \\
+P1 & \texttt{const} 出现在 \texttt{*} 两侧、二级指针 & 看清 \texttt{const} 管指针还是管所指 & 3.4 \\
+O1 & \texttt{++} / \texttt{<<} 重载、前缀后缀 & 前缀返回 \texttt{T\&}，后缀哑元 \texttt{int} & 3.5 \\
+E1 & \texttt{try/throw/catch}、局部对象 & 按类型匹配；栈展开时局部对象先析构 & 3.6 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tabular}{p{0.42\linewidth}p{0.12\linewidth}p{0.12\linewidth}p{0.22\linewidth}}
+\toprule
+表 B 已判考点（5 套口径） & 覆盖 & 分值 & 对应例题 \\
+\midrule
+CP-10 类 / 构造 / const / static & 3/5 & 56 & 例 3.1 \\
+CP-06 函数 / 参数传递 / 递归 & 3/5 & 40 & 例 3.2 \\
+CP-05 数组 / 查找排序 & 2/5 & 18 & 例 3.3 \\
+CP-11 运算符重载 & 2/5 & 17 & 例 3.5 \\
+CP-07 指针 / const & 2/5 & 9 & 例 3.4 \\
+CP-15 异常处理 & 1/5 & 5 & 例 3.6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{分值栏是 5 套往届卷的统计，不是本学期命题承诺；第 11 / 16 章是否考仍【待确认】。}
+
+% ======================= 方法框 =======================
+\section{方法框}
+
+\begin{methodbox}[读程序四步法（六型通用）]
+\textbf{(1) 定类型}：整数 / 浮点、\texttt{const}、引用、\texttt{static}，先圈出来。\\
+\textbf{(2) 逐句走}：循环写出前两轮，别心算跳步。\\
+\textbf{(3) 盯副作用}：\texttt{i++} / \texttt{++i}、赋值表达式的值、引用 / 指针形参改实参。\\
+\textbf{(4) 查生命周期}：局部对象逆序析构；按值传参调拷贝构造；\texttt{new} 的对象 \texttt{delete} 才析构。
+\end{methodbox}
+
+\begin{methodbox}[动笔前三问]
+\textbf{前提是什么？}（二分要求有序、\texttt{switch} 表达式为整型/字符型）\quad
+\textbf{谁改了谁？}（值 / 指针 / 引用）\quad
+\textbf{什么时候构造析构？}（对象生命周期）
+这三句写在草稿纸第一行，既是给分点，也是防错闸门。
+\end{methodbox}
+
+\begin{keypoint}[R1 类与对象]
+对象产生方式决定构造调用：\texttt{A a} 调构造、\texttt{A b=a} 调拷贝、\texttt{f(a)} 按值传参调拷贝、\texttt{new A} 调构造、\texttt{delete} 才析构。
+\texttt{static} 成员全对象共享、类外初始化一次；\texttt{const} 对象只能调 \texttt{const} 成员函数；成员初始化顺序按\textbf{声明顺序}。
+\end{keypoint}
+
+\begin{keypoint}[F1 函数]
+形参三选一：值（副本）、指针（改地址内容）、引用（别名）。不改就 \texttt{const T\&}。
+默认参数从右往左连续、只在声明给一次；数组作形参退化为指针，长度必须另传 \texttt{n}。
+\end{keypoint}
+
+\begin{keypoint}[A1 数组与二分]
+\texttt{arr[i]} $\equiv$ \texttt{*(arr+i)}；\texttt{sizeof(数组名)} 是退化例外。
+二分前提\textbf{有序}；\texttt{lo <= hi} 找存在性，找首次出现时相等也继续 \texttt{hi=mid-1}，找末次出现时继续 \texttt{lo=mid+1}。
+\end{keypoint}
+
+\begin{keypoint}[P1 指针]
+\texttt{const int* p} 所指不可改、指向可改；\texttt{int* const q} 指向不可改、所指可改。
+\texttt{int** pp = \&p} 解引用两次才是最终值；\texttt{new} 配 \texttt{delete}、\texttt{new[]} 配 \texttt{delete[]}。
+\end{keypoint}
+
+\begin{keypoint}[O1 重载]
+重载不改优先级与结合性；\texttt{= [] ()} 只能成员，\texttt{<<} / \texttt{>>} 通常友元。
+前缀 \texttt{++a} 返回 \texttt{T\&}，后缀 \texttt{a++} 返回值并用哑元 \texttt{int} 区分。
+\end{keypoint}
+
+\begin{keypoint}[E1 异常]
+按类型匹配第一个 \texttt{catch}；\texttt{catch(...)} 放最后。
+抛异常后从 \texttt{try} 块开始栈展开，已构造的局部对象会被析构；捕获基类请用引用，避免切片。
+\end{keypoint}
+
+% ======================= 例题 =======================
+\section{例题 6 道（先遮住解答）}
+
+\begin{exa}[R1 构造与析构顺序]
+写出程序输出：
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+class Box {
+    static int alive;
+    int id;
+public:
+    Box(int i) : id(i) { ++alive; cout << "C" << id; }
+    Box(const Box& o) : id(o.id) { ++alive; cout << "P" << id; }
+    ~Box() { --alive; cout << "D" << id; }
+    static int count() { return alive; }
+};
+int Box::alive = 0;
+void f(Box b) { (void)b; cout << "-f-"; }
+int main() {
+    Box a(1);
+    { Box b(2); f(b); }
+    cout << "-" << Box::count();
+}
+\end{verbatim}
+\end{exa}
+\begin{solution}
+\texttt{Box a(1)} 调构造 $\Rightarrow$ \texttt{C1}；\texttt{Box b(2)} $\Rightarrow$ \texttt{C2}。
+\texttt{f(b)} 按值传参 $\Rightarrow$ 调拷贝构造 \texttt{P2}；函数内打印 \texttt{-f-}，返回时形参析构 \texttt{D2}。
+内层块结束，\texttt{b} 析构 \texttt{D2}；此时 \texttt{alive=1}，打印 \texttt{-1}；\texttt{main} 结束 \texttt{a} 析构 \texttt{D1}。
+输出：\texttt{C1C2P2-f-D2D2-1D1}。
+\textbf{易错}：按值传参也要调拷贝构造；析构顺序与构造相反。
+\end{solution}
+
+\begin{exa}[F1 三种传参]
+写出程序输出：
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+void change(int v, int* p, int& r, int d = 5) {
+    v += d; *p += d; r += d;
+    cout << v << "," << *p << "," << r << "\n";
+}
+int main() {
+    int a = 1, b = 2;
+    change(a, &b, a);
+    cout << a << "," << b << "\n";
+}
+\end{verbatim}
+\end{exa}
+\begin{solution}
+\texttt{v} 是副本：$1+5=6$；\texttt{*p} 指向 \texttt{b}：$2+5=7$；\texttt{r} 是 \texttt{a} 的别名：$1+5=6$。
+函数内打印 \texttt{6,7,6}；回到 \texttt{main}，\texttt{a} 已被引用改成 6，\texttt{b} 被指针改成 7，打印 \texttt{6,7}。
+输出两行：\texttt{6,7,6} 与 \texttt{6,7}。
+\textbf{易错}：值传递不改实参；引用改的就是原变量本身。
+\end{solution}
+
+\begin{exa}[A1 二分找第一次出现]
+补全并写出输出：有序数组 \texttt{a=\{1,2,2,2,3,4\}}，求 2 的首次位置与 5 的位置。
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int firstPos(const int a[], int n, int key) {
+    int lo = 0, hi = n - 1, ans = -1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] >= key) {
+            if (a[mid] == key) ans = mid;
+            hi = mid - 1;              // 相等也继续往左找
+        } else {
+            lo = mid + 1;
+        }
+    }
+    return ans;
+}
+int main() {
+    int a[] = {1, 2, 2, 2, 3, 4};
+    cout << firstPos(a, 6, 2) << " " << firstPos(a, 6, 5) << "\n";
+}
+\end{verbatim}
+\end{exa}
+\begin{solution}
+找 2：中点先看中间，命中后记下 \texttt{ans} 仍继续左移，最终停在下标 1。
+找 5：所有元素都小于 5，\texttt{lo} 走到 6 退出，\texttt{ans} 保持 $-1$。
+输出：\texttt{1 -1}。
+\textbf{易错}：找首次出现时不能命中就 \texttt{return}；\texttt{lo<=hi} 与 \texttt{lo<hi} 边界不同。
+\end{solution}
+
+\begin{exa}[P1 const 与二级指针]
+写出程序输出：
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 3, y = 9;
+    const int* p = &x;   // 所指不可改，指向可改
+    p = &y;              // 合法
+    int* const q = &x;   // 指向不可改，所指可改
+    *q = 4;              // 合法
+    int* const* pp = &q; // q 的类型是 int* const
+    cout << *p << " " << *q << " " << **pp << "\n";
+}
+\end{verbatim}
+\end{exa}
+\begin{solution}
+\texttt{p} 改指向 \texttt{y} $\Rightarrow$ \texttt{*p=9}；\texttt{q} 改所指 \texttt{x} 为 4；\texttt{pp} 指向 \texttt{q}，\texttt{**pp} 即 \texttt{*q=4}。
+输出：\texttt{9 4 4}。
+\textbf{易错}：\texttt{*p=5} 与 \texttt{q=\&y} 都会编译错；\texttt{\&q} 的类型是 \texttt{int* const*}，不能塞进 \texttt{int**}。
+\end{solution}
+
+\begin{exa}[O1 前缀与后缀自增]
+写出程序输出：
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+class Num {
+    int v;
+public:
+    Num(int x) : v(x) {}
+    Num& operator++() { ++v; return *this; }             // 前缀
+    Num operator++(int) { Num t(*this); ++v; return t; } // 后缀
+    friend ostream& operator<<(ostream& os, const Num& n) {
+        return os << n.v;
+    }
+};
+int main() {
+    Num a(5);
+    cout << a++ << " " << a << " " << ++a << " " << a << "\n";
+}
+\end{verbatim}
+\end{exa}
+\begin{solution}
+\texttt{a++} 返回旧值 5，但 \texttt{a} 已成 6；第二个 \texttt{a} 打印 6；\texttt{++a} 先自增到 7 再返回引用，最后 \texttt{a} 也是 7。
+输出：\texttt{5 6 7 7}。
+\textbf{易错}：后缀不能返回局部变量的引用；前缀返回引用才能支持连续 \texttt{++++a}。
+\end{solution}
+
+\begin{exa}[E1 异常与栈展开]
+写出程序输出：
+\begin{verbatim}
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+struct Trace {
+    int id;
+    Trace(int i) : id(i) { cout << "T" << id; }
+    ~Trace() { cout << "D" << id; }
+};
+double divide(int a, int b) {
+    Trace t(1);
+    if (b == 0) throw runtime_error("zero");
+    return double(a) / b;
+}
+int main() {
+    try { cout << divide(6, 0); }
+    catch (const exception& e) { cout << "!" << e.what(); }
+}
+\end{verbatim}
+\end{exa}
+\begin{solution}
+进入 \texttt{divide} 先构造 \texttt{t}，打印 \texttt{T1}；\texttt{b==0} 抛异常，栈展开先析构 \texttt{t}，打印 \texttt{D1}；基类引用捕获派生异常，打印 \texttt{!zero}。
+输出：\texttt{T1D1!zero}。
+\textbf{易错}：\texttt{catch(...)} 必须放最后；按值捕获基类会切片；未捕获异常会 \texttt{terminate}。
+\end{solution}
+
+% ======================= 限时自检 =======================
+\section{限时自检（20 分钟，20 分，遮住 \S 5）}
+
+\begin{warnbox}[这不是模拟卷]
+课程未闭合 + 考期未公布，禁止用「模拟卷」冒充规格书。本节只是讲义内 20 分钟练手题，分值 \textbf{20 分是自评刻度}，不是本学期考试分值；不据此做难度对标，也不排倒计时。
+\end{warnbox}
+
+\begin{problem}[4 分]
+写出输出（注意按值传参与析构顺序）：
+\begin{verbatim}
+class N {
+    static int c; int v;
+public:
+    N(int x) : v(x) { ++c; cout << "A" << v; }
+    N(const N& o) : v(o.v) { ++c; cout << "B" << v; }
+    ~N() { --c; cout << "X" << v; }
+    static int get() { return c; }
+};
+int N::c = 0;
+void h(N n) { (void)n; cout << "-"; }
+int main() { N a(3); h(a); cout << N::get(); }
+\end{verbatim}
+\end{problem}
+
+\begin{problem}[4 分]
+写出输出：
+\begin{verbatim}
+void f(int x, int& y, int* z) { x++; y++; (*z)++; cout << x << y << *z; }
+int main() { int a=1, b=2, c=3; f(a, b, &c); cout << a << b << c << "\n"; }
+\end{problem}
+
+\begin{problem}[4 分]
+写出输出（有序数组上找最后一次出现）：
+\begin{verbatim}
+int lastPos(const int a[], int n, int key) {
+    int lo = 0, hi = n - 1, ans = -1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] <= key) {
+            if (a[mid] == key) ans = mid;
+            lo = mid + 1;
+        } else hi = mid - 1;
+    }
+    return ans;
+}
+int main() { int a[] = {1,2,2,2,4};
+             cout << lastPos(a,5,2) << " " << lastPos(a,5,3) << "\n"; }
+\end{verbatim}
+\end{problem}
+
+\begin{problem}[4 分]
+判断下列四行哪几行\textbf{编译错}，并说明理由：
+\begin{verbatim}
+int x = 1, y = 2;
+const int* p = &x;
+int* const q = &x;
+p = &y;    // A
+*p = 5;    // B
+*q = 6;    // C
+q = &y;    // D
+\end{verbatim}
+\end{problem}
+
+\begin{problem}[4 分]
+填空：补全前缀与后缀 \texttt{++}，使下面程序输出 \texttt{2 2}。
+\begin{verbatim}
+class C { int n;
+public:
+    C(int x = 0) : n(x) {}
+    C& operator++() { ______; return *this; }      // 前缀
+    C operator++(int) { C t(*this); ______; return t; } // 后缀
+    int get() const { return n; }
+};
+int main() { C a(1), b(1); ++a; b++; cout << a.get() << " " << b.get() << "\n"; }
+\end{verbatim}
+\end{problem}
+
+% ======================= 自检答案 =======================
+\section{限时自检答案与详解}
+
+\q{T1}{\texttt{A3B3-X31X3}。\texttt{N a(3)} $\Rightarrow$ \texttt{A3}；\texttt{h(a)} 按值传参调拷贝 \texttt{B3}，函数内 \texttt{-}，形参析构 \texttt{X3}；\texttt{get()} 为 1；\texttt{main} 结束 \texttt{a} 析构 \texttt{X3}。}
+
+\q{T2}{\texttt{234134}。函数内 \texttt{x=2,y=3,*z=4}；\texttt{a} 按值不变仍为 1，\texttt{b} 被引用改成 3，\texttt{c} 被指针改成 4。}
+
+\q{T3}{\texttt{3 -1}。找 2 时相等仍 \texttt{lo=mid+1}，最终 \texttt{ans=3}；找 3 不存在，\texttt{ans=-1}。}
+
+\q{T4}{\textbf{B、D 编译错}。\texttt{p} 是 \texttt{const int*}，所指不可改，故 \texttt{*p=5} 错；\texttt{q} 是 \texttt{int* const}，指向不可改，故 \texttt{q=\&y} 错。A、C 合法。}
+
+\q{T5}{两空都填 \texttt{++n;}。前缀先自增再返回引用；后缀先存旧值、再自增、返回旧值副本。输出 \texttt{2 2}。}
+
+\begin{warnbox}[验收线]
+自检 \textbf{$\ge 15/20$ 达标}；15 分以下按题回炉，\textbf{不要开新卷}：
+T1 回例 3.1；T2 回例 3.2；T3 回例 3.3；T4 回例 3.4；T5 回例 3.5。
+回炉后再做 \texttt{薄弱点诊断\_2026-11-17.md} 的六行回执——那 6 行仍是本阶段唯一的实测数据入口；写「对/2 + 错的第一步」即可，不写长篇复盘。
+\end{warnbox}
+
+% ======================= 高频错误 =======================
+\section{十二条高频错误}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item \texttt{i++} 返回旧值、\texttt{++i} 返回新值，单独成句才等价。
+\item 值传递想改实参——必须改指针或引用。
+\item 引用形参当成副本：函数里改的就是原变量。
+\item 默认参数在声明和定义里各给一次，重复给会编译错。
+\item 数组形参里用 \texttt{sizeof(a)} 求长度——那是指针大小，必须另传 \texttt{n}。
+\item 二分忘「有序」前提；找首次/末次命中就 \texttt{return}，漏掉同值元素。
+\item \texttt{const} 在 \texttt{*} 哪一侧看反，导致改错对象。
+\item \texttt{new[]} 配 \texttt{delete}（漏中括号），或 \texttt{delete} 后继续用悬垂指针。
+\item 含指针成员的类漏写拷贝构造，浅拷贝导致双重释放。
+\item 成员初始化顺序按声明顺序，不是初始化列表书写顺序。
+\item 前缀 \texttt{++} 返回值、后缀返回引用——写反则链式/语义出错。
+\item \texttt{catch(...)} 放最前，或按值捕获基类异常造成切片。
+\end{enumerate}
+
+% ======================= 速查卡 =======================
+\section{速查卡（考前一页）}
+
+\begin{center}
+\begin{tabularx}{15.0cm}{@{}l X@{}}
+\toprule
+型 & 一句话 \\
+\midrule
+R1 & 构造/拷贝/析构看对象怎么产生；\texttt{static} 共享，成员按声明顺序初始化 \\
+F1 & 值传副本 / 指针改地址 / 引用是别名；默认参数从右连续 \\
+A1 & 二分前提有序；首次 \texttt{hi=mid-1}，末次 \texttt{lo=mid+1}，\texttt{lo<=hi} \\
+P1 & \texttt{const} 在 \texttt{*} 左侧管所指、右侧管指针；\texttt{new[]} 配 \texttt{delete[]} \\
+O1 & 优先级不变；前缀返回 \texttt{T\&}，后缀哑元 \texttt{int}；\texttt{<<} 通常友元 \\
+E1 & 按类型匹配；\texttt{catch(...)} 最后；栈展开先析构局部对象 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{4pt}
+\noindent\textbf{代码复核}：\texttt{Exam/\_tools/verify\_lecture\_2026-11-29.cpp}，\texttt{g++ -std=c++17 -Wall -Wextra -O2} 实跑，6 道例题 + 5 道自检输出一致、0 warning。
+\textbf{知识底本}：\texttt{C++期末复习讲义\_2026-11-17.pdf}（16 章主干 + 13 段必会手写代码）。
+\textbf{规格层}：\texttt{真题考点索引\_往届5套.md} + \texttt{exam\_items.json}（5 套 / 87 题 / 500 分）。
+
+% ======================= 收口 =======================
+\section{证据边界与收口}
+
+\begin{warnbox}[不利结果（照实写）]
+\begin{enumerate}
+\item 样本仅 5 套，跨 2007--2023、卷类混杂，不满足「$\ge 8$ 套同卷类」；本册不写必考。
+\item 表 B 前两名 CP-00 / CP-17 是兜底码，合计 60.6\%，是数据缺口不是考点。
+\item 做题回执为 0：合成排序不等于实测正确率；例题顺序只决定讲练顺序。
+\item 第 11 / 16 章是否考【待确认】；本册保留 O1 / E1 作保底，不投入主时段。
+\item 限时自检 20 分是自评刻度，不是本学期考试分值，也不是模拟卷。
+\end{enumerate}
+\end{warnbox}
+
+\begin{ver}
+XeLaTeX 两遍编译；6 道例题 + 5 道自检的输出均由 g++ 实跑复现；不含模拟卷 / 难度对标 / 倒计时。
+\end{ver}
+
+\tagline{下一步：勾章节门禁表「课堂」列 $\to$ 做诊断卷 12 题 + 填 6 行回执 $\to$ 按实测顺序用专题卡。}
+
+\end{document}
