@@ -162,3 +162,36 @@
 - **Baptiste, P. (1999). Polynomial time algorithms for minimizing the weighted number of late jobs on a single machine with equal processing times.** *Journal of Scheduling* 2:245–252 — 进阶，英文，同工时 $1|p_j=p|\sum w_jU_j$ 可化为区间调度多项式求解，是 Day68 §八「下一步」入口（Springer，**仅在线**）状态：待读
 
 > ⚠️ 说明：2026-11-05 备课时未检索下载（时间全部用于实例校准与静默 bug 定位），上述三条**均仅在线**登记，如实说明。
+
+## 目标系数灵敏度 / Wendell 容忍度（Level 4 · LP 灵敏度，Day79）
+
+- **Wendell, R. E. (1985). The tolerance approach to sensitivity analysis in linear programming.** *Management Science* 31(5):564–578 — 进阶，英文，容忍度法的原始出处（INFORMS，付费）（**仅在线**）状态：待读
+- **Klimova, M., & Rudloff, B. (2015). Robust sensitivity analysis of the optimal value of linear programming.** arXiv:1509.04682 — 进阶，英文，**已下载** PDF（34 页，≈503 KB，`%%EOF` 自检完整），把「允许扰动集合」从盒子推广到一般凸集/范数球，正是 Day79 §八-1「盒子换成加权盒子」的理论出处；也顺带把「参数规划（沿一个方向）」与「容忍度（邻域内所有方向）」的关系讲清 → `Resources/Downloads/Klimova-Rudloff-Robust-Sensitivity-Analysis-Optimal-Value-LP-2015.pdf` 状态：待读
+- **Bradley, S. P., Hax, A. C., & Magnanti, T. L. (1977). *Applied Mathematical Programming*, Ch.3 §3.6.** Addison-Wesley — 入门，英文，100% 法则的标准教科书出处（**仅在线**）状态：待读
+- **Rios, E. Y., et al. (2013). A survey on sensitivity analysis in linear programming.** （**仅在线**）状态：待读
+
+> ⚠️ 说明：2026-11-15 备课时宿主机外网**部分可达**——arXiv PDF 1509.04682 下载成功（**已下载 1 篇**，首次尝试拿到 1 页的 arXiv 元数据缓存版，已丢弃重下并核对 34 页）；INFORMS / Management Science 正文不可达，Wendell (1985) 等**仅在线**。
+
+## 未被索引的已下载 PDF（2026-11-28 对账发现）
+
+> 2026-11-27 报告 §7.2① 提出「README 写『已下载』21 条 vs 实际 19 份 PDF，差 2 条」。
+> **本期逐条对账，结论与昨天的判断相反，必须更正**：
+> - README 里 **带完整路径的 `已下载` 条目 = 16 条**（另 5 处「已下载」是说明性文字，不是条目）；
+> - `Downloads/` 实际 PDF **19 份**（不含 `.gitkeep`）；
+> - ⇒ **不是「登记了却没下」，而是「下了却没登记」**：多出来的 **3 份** 如下，本期补登。
+
+- **Braun, G., Pokutta, S., et al. (2017). *Frank-Wolfe Tutorial*.** arXiv 教程 — 进阶，英文，**已下载**（905 KB，`%%EOF` 自检通过），Frank-Wolfe / 条件梯度法的入门推导，与本库 LP/凸优化系列（Day3/Day5/Day76 附近）互补 → `Resources/Downloads/Braun-Pokutta-2017-Frank-Wolfe-Tutorial.pdf` 状态：待读（**索引创建于 2026-11-13 备课，当日未登记，本期补**）
+- **Braun, G., Pokutta, S., et al. (2022). *Conditional Gradient Methods: A Survey*.** arXiv 综述 — 进阶，英文，**已下载**（995 KB，`%%EOF` 自检通过），条件梯度法的现代综述（含投影自由、线性收敛变体），与上一篇配对 → `Resources/Downloads/Braun-Pokutta-2022-Conditional-Gradient-Methods-Survey.pdf` 状态：待读（**同上，11-13 未登记，本期补**）
+- **Level 0 - Modeling Thinking** — 入门，中文/英文混合讲义，**已下载**（2.0 MB），数学建模思维入门，是 [[Learning_Roadmap]] Level 0 的配套读物（MOC 第 17 行与 `Learning_Roadmap.md` 第 44 行均已引用该笔记，但**本 README 从未登记过这份 PDF**）→ `Resources/Downloads/Level 0 - Modeling Thinking.pdf` 状态：待读
+
+> ⚠️ **对账方法（可复用）**：`grep -o "Downloads/[^\`]*" README.md | sort -u` 与 `ls Downloads/*.pdf | xargs -n1 basename` 做差集，**双向**都比一遍 —— 只看一个方向会把「下了没登记」误判成「登记了没下」。
+
+## 层次聚类定 k / Gap statistic / FCM 隶属度（Level 8 · 聚类，Day88）
+
+- **Tibshirani, R., Walther, G., & Hastie, T. (2001). Estimating the number of clusters in a data set via the gap statistic.** *JRSS-B* 63(2):411–423 — 进阶，英文，Gap statistic 的原始出处，正是 Day88「未做」清单第一条（Gap vs jump 正面比较）的判据来源；官方 PDF 在 Stanford 站点，本轮**不可达（多次 000/超时）**（**仅在线**）状态：待读
+- **Yue, S., Wang, X., & Yue, C. (2011). A comparison of Gap statistic definitions with and without logarithm function.** arXiv:1103.4767 — 进阶，英文，**已下载** PDF（388 KB，`%%EOF` 自检完整），把 Gap 的两种写法（$\log W$ 与 $W$）放一起比较并给出适用条件——**直接回答 Day88 里一个没写的隐患**：「紧致度尺子用 $W$ 还是 $\log W$」会改变 $\mathrm{Gap}(k)$ 的方差齐性假设 → `Resources/Downloads/Yue-Comparison-of-Gap-Statistic-Definitions-With-and-Without-Logarithm-arXiv1103.4767.pdf` 状态：待读
+- **Data-driven estimation of the number of clusters in hierarchical clustering** (arXiv:1608.04700) — 进阶，英文，**已下载** PDF（393 KB，`%%EOF` 自检完整），专讲**层次聚类树上的**定 k（不是平铺划分），对应 Day88 §三「jump 判据只一把尺子」；给出基于整棵 dendrogram 的替代统计量 → `Resources/Downloads/Data-driven-Estimation-of-Number-of-Clusters-in-Hierarchical-Clustering-arXiv1608.04700.pdf` 状态：待读
+- **Hathaway, R. J., & Bezdek, J. C. (1994). NERF c-means: Non-Euclidean relational fuzzy clustering.** *Pattern Recognition* 27(3):429–437 — 进阶，英文，**关系型 FCM 退化陷阱的原始出处**（Day88 踩坑 ① $U\equiv1/c$ 的理论根源）；Elsevier 付费（**仅在线**）状态：待读
+- **Hennig, C. (2007). Cluster-wise assessment of cluster stability.** *Computational Statistics & Data Analysis* 52(1):258–271 — 进阶，英文，Day88 §九 bootstrap 稳定性 0.919/0.829/0.746 的方法学出处，且**正是「按结果筛样本」反模式的对照**（它要求每个簇各自评估，而非全局 ARI）（**仅在线**）状态：待读
+
+> ⚠️ 说明：2026-11-27 补登（本段对应 2026-11-26 的 Day88；当日 `Teaching_Plan.md` 已如实记录「文献本轮未下载 PDF」，本条为事后补做）。arXiv 两篇**下载成功并核对 `%%EOF`**；首次下载两份均为截断文件（有 `%PDF` 头但无 `%%EOF`），已丢弃重下 —— **教训：PDF 下载必须验 `%%EOF`，只看 HTTP=200 与文件大小会被骗**。Tibshirani/Elsevier 正文不可达，均**仅在线**。

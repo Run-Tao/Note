@@ -1,0 +1,454 @@
+{
+  "input_check": {
+    "max_abs_diff_vs_day91": {
+      "entropy": 4.2642820962446315e-05,
+      "subjective": 3.2820302135860846e-05,
+      "combo": 4.211960742783738e-05
+    }
+  },
+  "baseline": {
+    "entropy": {
+      "picked": [
+        "河湾",
+        "黄泥",
+        "西塘",
+        "联星",
+        "石桥"
+      ],
+      "sum_score": 2.5567,
+      "same_as_top_score": true
+    },
+    "subjective": {
+      "picked": [
+        "西塘",
+        "高岭",
+        "石桥",
+        "黄泥",
+        "联星"
+      ],
+      "sum_score": 2.795,
+      "same_as_top_score": true
+    },
+    "combo": {
+      "picked": [
+        "西塘",
+        "黄泥",
+        "河湾",
+        "石桥",
+        "联星"
+      ],
+      "sum_score": 2.573,
+      "same_as_top_score": true
+    }
+  },
+  "optimal": {
+    "entropy": {
+      "picked": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "sum_score": 2.5567,
+      "milp_sum": 2.5567,
+      "hungarian_sum": 2.5567
+    },
+    "subjective": {
+      "picked": [
+        "西塘",
+        "联星",
+        "高岭",
+        "石桥",
+        "黄泥"
+      ],
+      "sum_score": 2.795,
+      "milp_sum": 2.795,
+      "hungarian_sum": 2.795
+    },
+    "combo": {
+      "picked": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "sum_score": 2.573,
+      "milp_sum": 2.573,
+      "hungarian_sum": 2.573
+    }
+  },
+  "compare": {
+    "entropy": {
+      "baseline_picked": [
+        "河湾",
+        "黄泥",
+        "西塘",
+        "联星",
+        "石桥"
+      ],
+      "optimal_picked": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "baseline_sum": 2.5567,
+      "optimal_sum": 2.5567,
+      "gap": 0.0,
+      "gap_pct": 0.0,
+      "only_in_baseline": [],
+      "only_in_optimal": [],
+      "best_excluded": "高岭",
+      "worst_included": "石桥",
+      "one_swap_gain": -0.0528
+    },
+    "subjective": {
+      "baseline_picked": [
+        "西塘",
+        "高岭",
+        "石桥",
+        "黄泥",
+        "联星"
+      ],
+      "optimal_picked": [
+        "西塘",
+        "联星",
+        "高岭",
+        "石桥",
+        "黄泥"
+      ],
+      "baseline_sum": 2.795,
+      "optimal_sum": 2.795,
+      "gap": 0.0,
+      "gap_pct": 0.0,
+      "only_in_baseline": [],
+      "only_in_optimal": [],
+      "best_excluded": "河湾",
+      "worst_included": "联星",
+      "one_swap_gain": -0.0401
+    },
+    "combo": {
+      "baseline_picked": [
+        "西塘",
+        "黄泥",
+        "河湾",
+        "石桥",
+        "联星"
+      ],
+      "optimal_picked": [
+        "西塘",
+        "联星",
+        "河湾",
+        "石桥",
+        "黄泥"
+      ],
+      "baseline_sum": 2.573,
+      "optimal_sum": 2.573,
+      "gap": 0.0,
+      "gap_pct": 0.0,
+      "only_in_baseline": [],
+      "only_in_optimal": [],
+      "best_excluded": "高岭",
+      "worst_included": "联星",
+      "one_swap_gain": -0.0017
+    }
+  },
+  "noise": {
+    "rel_sd": 0.05,
+    "draws": 20000,
+    "per_weight": {
+      "entropy": {
+        "p_award_under_noise": {
+          "西塘": 1.0,
+          "新坝": 0.0,
+          "联星": 1.0,
+          "高岭": 0.0263,
+          "桐子": 0.0006,
+          "河湾": 1.0,
+          "石桥": 0.9731,
+          "黄泥": 1.0
+        },
+        "det_score": 2.5567,
+        "noise_avg_true_score_of_noisy_pick": 2.5553,
+        "noise_minus_deterministic": -0.0014,
+        "expected_true_score_if_pick_5_at_random": 2.1277,
+        "noisy_pick_differs_from_det_frac": 0.0269
+      },
+      "subjective": {
+        "p_award_under_noise": {
+          "西塘": 1.0,
+          "新坝": 0.0,
+          "联星": 0.8727,
+          "高岭": 1.0,
+          "桐子": 0.0609,
+          "河湾": 0.1169,
+          "石桥": 0.9999,
+          "黄泥": 0.9496
+        },
+        "det_score": 2.795,
+        "noise_avg_true_score_of_noisy_pick": 2.7867,
+        "noise_minus_deterministic": -0.0083,
+        "expected_true_score_if_pick_5_at_random": 2.3465,
+        "noisy_pick_differs_from_det_frac": 0.177
+      },
+      "combo": {
+        "p_award_under_noise": {
+          "西塘": 1.0,
+          "新坝": 0.0,
+          "联星": 0.5967,
+          "高岭": 0.5486,
+          "桐子": 0.0001,
+          "河湾": 0.9796,
+          "石桥": 0.8852,
+          "黄泥": 0.9899
+        },
+        "det_score": 2.573,
+        "noise_avg_true_score_of_noisy_pick": 2.568,
+        "noise_minus_deterministic": -0.005,
+        "expected_true_score_if_pick_5_at_random": 2.2193,
+        "noisy_pick_differs_from_det_frac": 0.5487
+      }
+    }
+  },
+  "multi_award": {
+    "capacity_per_village": 2,
+    "total_objective": 2.7533,
+    "per_village_count": {
+      "西塘": 2,
+      "新坝": 0,
+      "联星": 0,
+      "高岭": 0,
+      "桐子": 0,
+      "河湾": 1,
+      "石桥": 0,
+      "黄泥": 2
+    },
+    "max_per_village_used": 2,
+    "one_each_objective": 2.573,
+    "gain_if_two_allowed": 0.1803,
+    "check_cap1_equals_main": 2.573
+  },
+  "counterexample": {
+    "tier_A_plain_only": 6,
+    "k_a": 2,
+    "k_b": 3,
+    "optimal_A": [
+      "西塘",
+      "石桥"
+    ],
+    "optimal_B": [
+      "联星",
+      "河湾",
+      "黄泥"
+    ],
+    "optimal_value": 2.573,
+    "rank_pick5": [
+      "河湾",
+      "石桥",
+      "联星",
+      "西塘",
+      "黄泥"
+    ],
+    "rank_pick_value": 2.573,
+    "greedy_pick": [
+      "河湾",
+      "石桥",
+      "联星",
+      "西塘",
+      "黄泥"
+    ],
+    "greedy_value": 2.573,
+    "gap_vs_rank": -0.0,
+    "gap_vs_greedy": -0.0,
+    "is_rank_pick_optimal": true,
+    "tier_pick_equals_rank_pick": true,
+    "A_tier_in_rank_pick": [
+      "石桥",
+      "西塘",
+      "黄泥"
+    ],
+    "A_tier_in_optimal": [
+      "西塘",
+      "石桥"
+    ],
+    "total_equal_but_structure_differs": true
+  },
+  "quota": {
+    "Q_per_region": {
+      "平原片": 3,
+      "非平原片": 2
+    },
+    "region_of": {
+      "西塘": "平原片",
+      "新坝": "非平原片",
+      "联星": "平原片",
+      "高岭": "平原片",
+      "桐子": "平原片",
+      "河湾": "非平原片",
+      "石桥": "平原片",
+      "黄泥": "平原片"
+    },
+    "by_weight": {
+      "entropy": {
+        "with_quota_optimal": [
+          "西塘",
+          "新坝",
+          "联星",
+          "河湾",
+          "黄泥"
+        ],
+        "with_quota_optimal_value": 2.3093,
+        "with_quota_rank_first": [
+          "西塘",
+          "新坝",
+          "联星",
+          "河湾",
+          "黄泥"
+        ],
+        "with_quota_rank_first_value": 2.3093,
+        "with_quota_greedy": [
+          "西塘",
+          "新坝",
+          "联星",
+          "河湾",
+          "黄泥"
+        ],
+        "with_quota_greedy_value": 2.3093,
+        "no_quota_best_value": 2.5567,
+        "no_quota_best_pick": [
+          "河湾",
+          "黄泥",
+          "西塘",
+          "联星",
+          "石桥"
+        ],
+        "rank_pick_value": 2.5567,
+        "rank_pick_counts": {
+          "平原片": 4,
+          "非平原片": 1
+        },
+        "quota_cost": 0.2474,
+        "greedy_shortfall_vs_optimal": 0.0,
+        "rank_pick_violates_quota": {
+          "平原片": [
+            "石桥",
+            "联星",
+            "西塘",
+            "黄泥"
+          ]
+        }
+      },
+      "subjective": {
+        "with_quota_optimal": [
+          "西塘",
+          "新坝",
+          "高岭",
+          "河湾",
+          "石桥"
+        ],
+        "with_quota_optimal_value": 2.4079,
+        "with_quota_rank_first": [
+          "西塘",
+          "新坝",
+          "高岭",
+          "河湾",
+          "石桥"
+        ],
+        "with_quota_rank_first_value": 2.4079,
+        "with_quota_greedy": [
+          "西塘",
+          "新坝",
+          "高岭",
+          "河湾",
+          "石桥"
+        ],
+        "with_quota_greedy_value": 2.4079,
+        "no_quota_best_value": 2.795,
+        "no_quota_best_pick": [
+          "西塘",
+          "高岭",
+          "石桥",
+          "黄泥",
+          "联星"
+        ],
+        "rank_pick_value": 2.795,
+        "rank_pick_counts": {
+          "平原片": 5,
+          "非平原片": 0
+        },
+        "quota_cost": 0.3871,
+        "greedy_shortfall_vs_optimal": 0.0,
+        "rank_pick_violates_quota": {
+          "平原片": [
+            "石桥",
+            "联星",
+            "西塘",
+            "高岭",
+            "黄泥"
+          ]
+        }
+      },
+      "combo": {
+        "with_quota_optimal": [
+          "西塘",
+          "新坝",
+          "河湾",
+          "石桥",
+          "黄泥"
+        ],
+        "with_quota_optimal_value": 2.2612,
+        "with_quota_rank_first": [
+          "西塘",
+          "新坝",
+          "河湾",
+          "石桥",
+          "黄泥"
+        ],
+        "with_quota_rank_first_value": 2.2612,
+        "with_quota_greedy": [
+          "西塘",
+          "新坝",
+          "河湾",
+          "石桥",
+          "黄泥"
+        ],
+        "with_quota_greedy_value": 2.2612,
+        "no_quota_best_value": 2.573,
+        "no_quota_best_pick": [
+          "西塘",
+          "黄泥",
+          "河湾",
+          "石桥",
+          "联星"
+        ],
+        "rank_pick_value": 2.573,
+        "rank_pick_counts": {
+          "平原片": 4,
+          "非平原片": 1
+        },
+        "quota_cost": 0.3118,
+        "greedy_shortfall_vs_optimal": 0.0,
+        "rank_pick_violates_quota": {
+          "平原片": [
+            "石桥",
+            "联星",
+            "西塘",
+            "黄泥"
+          ]
+        }
+      }
+    }
+  },
+  "meta": {
+    "n": 8,
+    "m": 6,
+    "K": 5,
+    "money_per_award_wan": 10.0,
+    "total_money_wan": 50.0,
+    "day91_dir": "2026-11-29"
+  },
+  "elapsed_s": 0.13
+}
