@@ -195,3 +195,13 @@
 - **Hennig, C. (2007). Cluster-wise assessment of cluster stability.** *Computational Statistics & Data Analysis* 52(1):258–271 — 进阶，英文，Day88 §九 bootstrap 稳定性 0.919/0.829/0.746 的方法学出处，且**正是「按结果筛样本」反模式的对照**（它要求每个簇各自评估，而非全局 ARI）（**仅在线**）状态：待读
 
 > ⚠️ 说明：2026-11-27 补登（本段对应 2026-11-26 的 Day88；当日 `Teaching_Plan.md` 已如实记录「文献本轮未下载 PDF」，本条为事后补做）。arXiv 两篇**下载成功并核对 `%%EOF`**；首次下载两份均为截断文件（有 `%PDF` 头但无 `%%EOF`），已丢弃重下 —— **教训：PDF 下载必须验 `%%EOF`，只看 HTTP=200 与文件大小会被骗**。Tibshirani/Elsevier 正文不可达，均**仅在线**。
+
+## DEA 数据包络 / 分式规划 / 交叉效率 / 超效率（Level 6 优化，Day106）
+
+- **Conventional and Fuzzy Data Envelopment Analysis with deaR** (arXiv:2506.03766) — 入门/进阶，英文，**已下载** PDF（2.46 MB，`%%EOF` 自检完整）。deaR（R 包）的模型清单 + 例子：CCR/BCC、**超效率**（super-efficiency）、**交叉效率**（cross-efficiency）、**Malmquist 指数**、bootstrapping、metafrontier、Kao-Liu/Guo-Tanaka/模糊模型。正好覆盖 Day106 的四个补丁与「下一步」清单（SBM/Malmquist/两阶段）的对照书 → `Resources/Downloads/Conventional-and-Fuzzy-DEA-with-deaR-arXiv2506.03766.pdf` 状态：待读
+- **Charnes, A., Cooper, W. W., & Rhodes, E. (1978). Measuring the efficiency of decision making units.** *European Journal of Operational Research* 2(6):429–444 — CCR 原始论文（分式规划 → Charnes-Cooper 线性化），Elsevier 付费（**仅在线**）状态：待读
+- **Andersen, P., & Petersen, N. C. (1993). A procedure for ranking efficient units in data envelopment analysis.** *Management Science* 39(10):1261–1264 — **超效率**原始论文（本讲用来给 θ=1 的 5 家排先后），INFORMS 付费（**仅在线**）状态：待读
+- **Tone, K. (2001). A slacks-based measure of efficiency in data envelopment analysis.** *European Journal of Operational Research* 130(3):498–509 — **SBM**（把松弛放进目标）原始论文，本讲「未做」清单第一条，Elsevier 付费（**仅在线**）状态：待读
+- **Cooper, W. W., Seiford, L. M., & Zhu, J. (2007). *Handbook on Data Envelopment Analysis*.** Springer — 手册，含交叉效率/超效率/网络 DEA 各章（**仅在线**）状态：待读
+
+> ⚠️ 说明：2026-12-14 备课时 arXiv 直链下载**多次被截断**（HTTP 200 但无 `%%EOF`：2506.03766 首次只到 226 KB / 2.46 MB）→ 用 `curl -C -` 续传 5 次才拿全（最终 2458931 bytes = 响应头 content-length），**已核 `%%EOF`**。这就是 README 早先那句话的现场复现：**只看 HTTP 200 与文件大小会被骗**。Elsevier/INFORMS 正文不可达，CCR/超效率/SBM 三篇**仅在线**。
