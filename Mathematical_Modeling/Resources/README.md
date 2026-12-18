@@ -205,3 +205,13 @@
 - **Cooper, W. W., Seiford, L. M., & Zhu, J. (2007). *Handbook on Data Envelopment Analysis*.** Springer — 手册，含交叉效率/超效率/网络 DEA 各章（**仅在线**）状态：待读
 
 > ⚠️ 说明：2026-12-14 备课时 arXiv 直链下载**多次被截断**（HTTP 200 但无 `%%EOF`：2506.03766 首次只到 226 KB / 2.46 MB）→ 用 `curl -C -` 续传 5 次才拿全（最终 2458931 bytes = 响应头 content-length），**已核 `%%EOF`**。这就是 README 早先那句话的现场复现：**只看 HTTP 200 与文件大小会被骗**。Elsevier/INFORMS 正文不可达，CCR/超效率/SBM 三篇**仅在线**。
+
+## LASSO / 坐标下降 / 正则路径 / 定 λ（Level 4 回归 · Level 6 优化，Day110）
+
+- **Tibshirani, R. (1996). Regression shrinkage and selection via the lasso.** *JRSS-B* 58(1):267–288 — **LASSO 原始出处**（把 L1 罚加进最小二乘、软阈值、解释「为什么能出 0」）， Wiley 付费（**仅在线**）状态：待读
+- **Wu, T. T., & Lange, K. (2008). Coordinate descent algorithms for lasso penalized regression.** *Annals of Applied Statistics* 2(1):224–244 — 进阶，英文，**已下载** PDF（304,741 bytes，`%%EOF` 自检完整）。循环坐标下降 + 贪心坐标下降两条路，含「L2 版收敛到目标最小」的附录证明 —— 正是本讲手写 `cd_lasso` 的出处；也讲 group lasso 的 majorization → `Resources/Downloads/Wu-Lange-Coordinate-Descent-Algorithms-for-Lasso-Penalized-Regression-arXiv0803.3876.pdf` 状态：待读
+- **Liu, J., Zhao, Z., & Zhang, R. (2015). Successive ray refinement and its application to coordinate descent for LASSO.** arXiv:1512.05808 — 进阶，英文，**已下载** PDF（2,149,272 bytes，`%%EOF` 自检完整）。坐标下降的几何解读（等值线折线 + 射线细化）与加速 —— 讲「为什么 CD 在高相关列上慢」的出处 → `Resources/Downloads/Liu-Zhao-Zhang-Successive-Ray-Refinement-Coordinate-Descent-LASSO-arXiv1512.05808.pdf` 状态：待读
+- **Friedman, J., Hastie, T., & Tibshirani, R. (2010). Regularization paths for generalized linear models via coordinate descent.** *Journal of Statistical Software* 33(1):1–22 — **glmnet 论文**，本讲「正则路径」`geomspace(λ_max, …, 100)` 与 pathwise 热启动的出处（JSS 开放获取，本轮**未下载**）状态：待读
+- **Hastie, T., Tibshirani, R., & Wainwright, M. (2015). *Statistical Learning with Sparsity: The Lasso and Generalizations*.** CRC — 教材（**仅在线**）状态：待读
+
+> ⚠️ 说明：2026-12-18 备课时 arXiv **直链多次截断**（HTTP 200 但无 `%%EOF`）：`0803.3876` 首次 180,224→304,741 bytes 续传 1 次；`1512.05808` 首次 278,528 → 需 **6 次续传 + `-r 2125824-` 单取尾段** 才凑到 2,149,272 bytes（= 响应头 content-length），**已核 `%%EOF`**。**本轮曾把 `1503.05735` 与 `0708.1819` 误当作 Tibshirani 1996 / Friedman 2010 下载并入库，后用 `arxiv.org/abs` 核对标题才发现是**两篇完全无关的数学物理论文**（`Monotonicity properties of exclusion sensitivity` / `Quasi-Nilpotent Operators …`），**已删除** —— 教训：arXiv 数字 ID 不能靠印象猜，**必须回 `abs` 页核标题**。
