@@ -215,3 +215,14 @@
 - **Hastie, T., Tibshirani, R., & Wainwright, M. (2015). *Statistical Learning with Sparsity: The Lasso and Generalizations*.** CRC — 教材（**仅在线**）状态：待读
 
 > ⚠️ 说明：2026-12-18 备课时 arXiv **直链多次截断**（HTTP 200 但无 `%%EOF`）：`0803.3876` 首次 180,224→304,741 bytes 续传 1 次；`1512.05808` 首次 278,528 → 需 **6 次续传 + `-r 2125824-` 单取尾段** 才凑到 2,149,272 bytes（= 响应头 content-length），**已核 `%%EOF`**。**本轮曾把 `1503.05735` 与 `0708.1819` 误当作 Tibshirani 1996 / Friedman 2010 下载并入库，后用 `arxiv.org/abs` 核对标题才发现是**两篇完全无关的数学物理论文**（`Monotonicity properties of exclusion sensitivity` / `Quasi-Nilpotent Operators …`），**已删除** —— 教训：arXiv 数字 ID 不能靠印象猜，**必须回 `abs` 页核标题**。
+
+## 多模式 RCPSP（MM-RCPSP）/ 项目调度（Level 4 · 组合优化，Day114）
+
+- **Bold, M., & Goerigk, M. (2022). A faster exact method for solving the robust multi-mode resource-constrained project scheduling problem.** arXiv:2203.06983 — 进阶，英文，**已下载** PDF（483,327 bytes，`%%EOF` 自检完整）。「稳健 MM-RCPSP」的精确算法（场景集 + 精确化），可作为「多模式 + 不确定性」的下一步入口 → `Resources/Downloads/Bold-Goerigk-A-faster-exact-method-robust-multi-mode-RCPSP-arXiv2203.06983.pdf` 状态：待读
+- **Sayah, D. (2023). Continuous-Time Formulations for Multi-Mode Project Scheduling.** arXiv:2301.04700 — 进阶，英文，**已下载** PDF（449,405 bytes，`%%EOF` 自检完整）。**连续时间**（事件时刻）建模 vs 本讲的**时间索引**建模，对照本讲「时间轴 H 要给宽」的坑 → `Resources/Downloads/Sayah-Continuous-Time-Formulations-for-Multi-Mode-Project-Scheduling-arXiv2301.04700.pdf` 状态：待读
+- **Kolisch, R., & Hartmann, S. (2006). Experimental investigation of heuristics for resource-constrained project scheduling: An update.** *EJOR* 174(1):23–37 — 进阶，英文，RCPSP 启发式（SGS + 优先级规则）的标准综述（Elsevier，付费）（**仅在线**）状态：待读
+- **Hartmann, S., & Kolisch, R. (2000). Experimental evaluation of state-of-the-art heuristics for the resource-constrained project scheduling problem.** *EJOR* 127(2):394–407 — 进阶，英文，GA 求 RCPSP 的经典评估（Elsevier，付费）（**仅在线**）状态：待读
+- **Drexl, A. 等 MM-RCPSP 综述 / PSPLIB 测试集** — 进阶，英文，MM-RCPSP 的多模式基线（**仅在线**）状态：待读
+
+> ⚠️ 说明：2026-12-23 备课时 `web_search` 不可用（provider disabled），改走 **arXiv API（`export.arxiv.org/api/query`）** 检索，
+> 并用 `arxiv.org/abs/<id>` 逐条核对标题/作者后才下载（教训沿用 Day110：**arXiv 数字 ID 不能靠印象猜**）。
