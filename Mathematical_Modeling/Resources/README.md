@@ -226,3 +226,16 @@
 
 > ⚠️ 说明：2026-12-23 备课时 `web_search` 不可用（provider disabled），改走 **arXiv API（`export.arxiv.org/api/query`）** 检索，
 > 并用 `arxiv.org/abs/<id>` 逐条核对标题/作者后才下载（教训沿用 Day110：**arXiv 数字 ID 不能靠印象猜**）。
+
+## 随机项目调度 / PERT 仿真 / 重排（Level 4 随机优化 · 排程，Day115）
+
+- **van den Houten, K., Planken, L., Freydell, E., Tax, D. M. J., & de Weerdt, M. (2024). Proactive and Reactive Constraint Programming for Stochastic Project Scheduling with Maximal Time-Lags.** arXiv:2409.09107 — 进阶，英文，**已下载** PDF（537,190 bytes，`%%EOF` 自检完整，续传 2 次才拿全）。「**主动（proactive：先排一张稳健表）vs 反应（reactive：出事再重排）**」两条路线 + 最大时滞（maximal time-lag）的约束规划建模 —— 正是本讲「静态计划 vs 动态重排」的同族，且给出「两个都做」的混合范式 → `Resources/Downloads/Proactive-and-Reactive-Constraint-Programming-Stochastic-Project-Scheduling-arXiv2409.09107.pdf` 状态：待读
+- **Kelley, J. E., & Walker, M. R. (1959). Critical-path planning and scheduling.** *Proceedings of the Eastern Joint Computer Conference*, 160–173 — CPM 原始论文（本讲「CPM 37 天」那张图的出处），ACM 付费（**仅在线**）状态：待读
+- **Malcolm, D. G., Roseboom, J. H., Clark, C. E., & Fazar, W. (1959). Application of a technique for research and development program evaluation.** *Operations Research* 7(5):646–669 — **PERT 三点估计**（a/b/c 与 (a+4b+c)/6）的原始论文，INFORMS 付费（**仅在线**）状态：待读
+- **Van Slyke, R. M. (1963). Monte Carlo methods and the PERT problem.** *Operations Research* 11(5):839–860 — PERT 网络的**蒙特卡洛**（本讲的做法：抽样工期 → 算总工期 → 报分位数），INFORMS 付费（**仅在线**）状态：待读
+- **Kolisch, R., & Hartmann, S. (1999). Heuristic algorithms for the resource-constrained project scheduling problem: Classification and computational analysis.** In *Project Scheduling* (We¸glarz ed.), Springer — SGS 解码器 / 优先级规则的分类学（Day113 的六条规则出处），Springer（**仅在线**）状态：待读
+- **Aytug, H., Lawley, M. A., McKay, K., Mohan, S., & Uzsoy, R. (2005). Executing production schedules in the face of uncertainties: A review and some future directions.** *EJOR* 161(1):86–110 — 「**静态表 / 重排阈值 / 重排周期**」三条执策的综述（本讲「不重排要付什么价」的理论框架），Elsevier 付费（**仅在线**）状态：待读
+
+> ⚠️ 说明：2026-12-23 备课时 `web_search` 不可用，改走 **arXiv API 检索 + `id_list=` 核对标题/作者**后下载；
+> `2409.09107` 直链被截断三次（HTTP 000 / 262144 字节无 `%%EOF`），用 `curl -C -` 续传 2 次拿到 537,190 bytes 并核 `%%EOF` 才入库 ——
+> 与 Day110 的「arXiv 不能信文件名、要核 abs 页与 EOF」同一条教训。其余 4 篇 **仅在线**（Elsevier/INFORMS/Springer 付费）。
