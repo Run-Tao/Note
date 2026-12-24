@@ -239,3 +239,14 @@
 > ⚠️ 说明：2026-12-23 备课时 `web_search` 不可用，改走 **arXiv API 检索 + `id_list=` 核对标题/作者**后下载；
 > `2409.09107` 直链被截断三次（HTTP 000 / 262144 字节无 `%%EOF`），用 `curl -C -` 续传 2 次拿到 537,190 bytes 并核 `%%EOF` 才入库 ——
 > 与 Day110 的「arXiv 不能信文件名、要核 abs 页与 EOF」同一条教训。其余 4 篇 **仅在线**（Elsevier/INFORMS/Springer 付费）。
+
+## 场景缩减 / 分层抽样（Level 4 随机优化 · 场景法，Day116）
+
+- **Bertsimas, D., Shtern, S., & Sturt, B. (2017). Scenario Reduction Revisited: Fundamental Limits and Guarantees.** arXiv:1701.04072 — 进阶，英文，**已下载** PDF（1,604,258 bytes，`%%EOF` 自检完整，分 3 次 `curl -C -` 续传才拿全）。「场景缩减能达到什么、不能达到什么」的理论极限 —— 本讲 k-medoids 缩 12→8 的代价理论出处 → `Resources/Downloads/Scenario-Reduction-Revisited-Fundamental-Limits-and-Guarantees-arXiv1701.04072.pdf` 状态：待读
+- **Dupačová, J., Gröwe-Kuska, N., & Römisch, W. (2003). Scenario reduction in stochastic programming: An approach using probability metrics.** *Mathematical Programming* 95(3):493–511 — 场景缩减的 k-medoids 型经典（按概率距离删场景），Springer 付费（**仅在线**）状态：待读
+- **Heitsch, H., & Römisch, W. (2003). Scenario reduction algorithms in stochastic programming.** *Computational Optimization and Applications* 24(2–3):187–206 — 同族的「删 + 概率抹平」算法，Springer（**仅在线**）状态：待读
+- **McKay, M. D., Beckman, R. J., & Conover, W. J. (1979). A comparison of three methods for selecting values of input variables in the analysis of output from a computer code.** *Technometrics* 21(2):239–245 — 拉丁超立方（LHS）原始论文，Taylor & Francis（**仅在线**）状态：待读
+- **Sobol, I. M. (1967). On the distribution of points in a cube and the approximate evaluation of integrals.** *USSR Computational Mathematics and Mathematical Physics* 7(4):86–112 — Sobol 序列原始论文，Elsevier（**仅在线**）状态：待读
+
+> ⚠️ 说明：2026-12-24 备课时仍走 arXiv API（`https://export.arxiv.org/api/query`，注意 `http://` 给 301、要 `https://` 且跟 `-L`）；
+> 只下了 1 篇（1701.04072），直链 3 次断流（206 续传）后才核到 `%%EOF`，1,604,258 bytes。其余 4 篇 **仅在线**（Springer/T&F/Elsevier 付费）。
