@@ -215,3 +215,38 @@
 - **Hastie, T., Tibshirani, R., & Wainwright, M. (2015). *Statistical Learning with Sparsity: The Lasso and Generalizations*.** CRC — 教材（**仅在线**）状态：待读
 
 > ⚠️ 说明：2026-12-18 备课时 arXiv **直链多次截断**（HTTP 200 但无 `%%EOF`）：`0803.3876` 首次 180,224→304,741 bytes 续传 1 次；`1512.05808` 首次 278,528 → 需 **6 次续传 + `-r 2125824-` 单取尾段** 才凑到 2,149,272 bytes（= 响应头 content-length），**已核 `%%EOF`**。**本轮曾把 `1503.05735` 与 `0708.1819` 误当作 Tibshirani 1996 / Friedman 2010 下载并入库，后用 `arxiv.org/abs` 核对标题才发现是**两篇完全无关的数学物理论文**（`Monotonicity properties of exclusion sensitivity` / `Quasi-Nilpotent Operators …`），**已删除** —— 教训：arXiv 数字 ID 不能靠印象猜，**必须回 `abs` 页核标题**。
+
+## 多模式 RCPSP（MM-RCPSP）/ 项目调度（Level 4 · 组合优化，Day114）
+
+- **Bold, M., & Goerigk, M. (2022). A faster exact method for solving the robust multi-mode resource-constrained project scheduling problem.** arXiv:2203.06983 — 进阶，英文，**已下载** PDF（483,327 bytes，`%%EOF` 自检完整）。「稳健 MM-RCPSP」的精确算法（场景集 + 精确化），可作为「多模式 + 不确定性」的下一步入口 → `Resources/Downloads/Bold-Goerigk-A-faster-exact-method-robust-multi-mode-RCPSP-arXiv2203.06983.pdf` 状态：待读
+- **Sayah, D. (2023). Continuous-Time Formulations for Multi-Mode Project Scheduling.** arXiv:2301.04700 — 进阶，英文，**已下载** PDF（449,405 bytes，`%%EOF` 自检完整）。**连续时间**（事件时刻）建模 vs 本讲的**时间索引**建模，对照本讲「时间轴 H 要给宽」的坑 → `Resources/Downloads/Sayah-Continuous-Time-Formulations-for-Multi-Mode-Project-Scheduling-arXiv2301.04700.pdf` 状态：待读
+- **Kolisch, R., & Hartmann, S. (2006). Experimental investigation of heuristics for resource-constrained project scheduling: An update.** *EJOR* 174(1):23–37 — 进阶，英文，RCPSP 启发式（SGS + 优先级规则）的标准综述（Elsevier，付费）（**仅在线**）状态：待读
+- **Hartmann, S., & Kolisch, R. (2000). Experimental evaluation of state-of-the-art heuristics for the resource-constrained project scheduling problem.** *EJOR* 127(2):394–407 — 进阶，英文，GA 求 RCPSP 的经典评估（Elsevier，付费）（**仅在线**）状态：待读
+- **Drexl, A. 等 MM-RCPSP 综述 / PSPLIB 测试集** — 进阶，英文，MM-RCPSP 的多模式基线（**仅在线**）状态：待读
+
+> ⚠️ 说明：2026-12-23 备课时 `web_search` 不可用（provider disabled），改走 **arXiv API（`export.arxiv.org/api/query`）** 检索，
+> 并用 `arxiv.org/abs/<id>` 逐条核对标题/作者后才下载（教训沿用 Day110：**arXiv 数字 ID 不能靠印象猜**）。
+
+## 随机项目调度 / PERT 仿真 / 重排（Level 4 随机优化 · 排程，Day115）
+
+- **van den Houten, K., Planken, L., Freydell, E., Tax, D. M. J., & de Weerdt, M. (2024). Proactive and Reactive Constraint Programming for Stochastic Project Scheduling with Maximal Time-Lags.** arXiv:2409.09107 — 进阶，英文，**已下载** PDF（537,190 bytes，`%%EOF` 自检完整，续传 2 次才拿全）。「**主动（proactive：先排一张稳健表）vs 反应（reactive：出事再重排）**」两条路线 + 最大时滞（maximal time-lag）的约束规划建模 —— 正是本讲「静态计划 vs 动态重排」的同族，且给出「两个都做」的混合范式 → `Resources/Downloads/Proactive-and-Reactive-Constraint-Programming-Stochastic-Project-Scheduling-arXiv2409.09107.pdf` 状态：待读
+- **Kelley, J. E., & Walker, M. R. (1959). Critical-path planning and scheduling.** *Proceedings of the Eastern Joint Computer Conference*, 160–173 — CPM 原始论文（本讲「CPM 37 天」那张图的出处），ACM 付费（**仅在线**）状态：待读
+- **Malcolm, D. G., Roseboom, J. H., Clark, C. E., & Fazar, W. (1959). Application of a technique for research and development program evaluation.** *Operations Research* 7(5):646–669 — **PERT 三点估计**（a/b/c 与 (a+4b+c)/6）的原始论文，INFORMS 付费（**仅在线**）状态：待读
+- **Van Slyke, R. M. (1963). Monte Carlo methods and the PERT problem.** *Operations Research* 11(5):839–860 — PERT 网络的**蒙特卡洛**（本讲的做法：抽样工期 → 算总工期 → 报分位数），INFORMS 付费（**仅在线**）状态：待读
+- **Kolisch, R., & Hartmann, S. (1999). Heuristic algorithms for the resource-constrained project scheduling problem: Classification and computational analysis.** In *Project Scheduling* (We¸glarz ed.), Springer — SGS 解码器 / 优先级规则的分类学（Day113 的六条规则出处），Springer（**仅在线**）状态：待读
+- **Aytug, H., Lawley, M. A., McKay, K., Mohan, S., & Uzsoy, R. (2005). Executing production schedules in the face of uncertainties: A review and some future directions.** *EJOR* 161(1):86–110 — 「**静态表 / 重排阈值 / 重排周期**」三条执策的综述（本讲「不重排要付什么价」的理论框架），Elsevier 付费（**仅在线**）状态：待读
+
+> ⚠️ 说明：2026-12-23 备课时 `web_search` 不可用，改走 **arXiv API 检索 + `id_list=` 核对标题/作者**后下载；
+> `2409.09107` 直链被截断三次（HTTP 000 / 262144 字节无 `%%EOF`），用 `curl -C -` 续传 2 次拿到 537,190 bytes 并核 `%%EOF` 才入库 ——
+> 与 Day110 的「arXiv 不能信文件名、要核 abs 页与 EOF」同一条教训。其余 4 篇 **仅在线**（Elsevier/INFORMS/Springer 付费）。
+
+## 场景缩减 / 分层抽样（Level 4 随机优化 · 场景法，Day116）
+
+- **Bertsimas, D., Shtern, S., & Sturt, B. (2017). Scenario Reduction Revisited: Fundamental Limits and Guarantees.** arXiv:1701.04072 — 进阶，英文，**已下载** PDF（1,604,258 bytes，`%%EOF` 自检完整，分 3 次 `curl -C -` 续传才拿全）。「场景缩减能达到什么、不能达到什么」的理论极限 —— 本讲 k-medoids 缩 12→8 的代价理论出处 → `Resources/Downloads/Scenario-Reduction-Revisited-Fundamental-Limits-and-Guarantees-arXiv1701.04072.pdf` 状态：待读
+- **Dupačová, J., Gröwe-Kuska, N., & Römisch, W. (2003). Scenario reduction in stochastic programming: An approach using probability metrics.** *Mathematical Programming* 95(3):493–511 — 场景缩减的 k-medoids 型经典（按概率距离删场景），Springer 付费（**仅在线**）状态：待读
+- **Heitsch, H., & Römisch, W. (2003). Scenario reduction algorithms in stochastic programming.** *Computational Optimization and Applications* 24(2–3):187–206 — 同族的「删 + 概率抹平」算法，Springer（**仅在线**）状态：待读
+- **McKay, M. D., Beckman, R. J., & Conover, W. J. (1979). A comparison of three methods for selecting values of input variables in the analysis of output from a computer code.** *Technometrics* 21(2):239–245 — 拉丁超立方（LHS）原始论文，Taylor & Francis（**仅在线**）状态：待读
+- **Sobol, I. M. (1967). On the distribution of points in a cube and the approximate evaluation of integrals.** *USSR Computational Mathematics and Mathematical Physics* 7(4):86–112 — Sobol 序列原始论文，Elsevier（**仅在线**）状态：待读
+
+> ⚠️ 说明：2026-12-24 备课时仍走 arXiv API（`https://export.arxiv.org/api/query`，注意 `http://` 给 301、要 `https://` 且跟 `-L`）；
+> 只下了 1 篇（1701.04072），直链 3 次断流（206 续传）后才核到 `%%EOF`，1,604,258 bytes。其余 4 篇 **仅在线**（Springer/T&F/Elsevier 付费）。
