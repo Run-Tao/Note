@@ -1,0 +1,614 @@
+% !TeX program = xelatex
+% 自动生成（_build_ode_workbook.py），修改题目请改 _ode_wb_modules.py / _ode_wb_mocks.py 后重跑
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[color]{tlnote}
+\usepackage{needspace}
+
+\title{微分方程真题与分级题库 · 空白卷}
+\author{陶理}
+\noteheader{高等数学 I · 微分方程真题与分级题库（空白卷）}
+\docdate{2026-12-25}
+
+\makeatletter
+\newcommand{\showtitle}{\@title}
+\newcommand{\showauthor}{\@author}
+\newcommand{\showdate}{\@date}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{tlblue}\showtitle\par}
+  \vspace{0.3em}
+  {\small\color{tlquiet}18 套交大期末真题全量（08--26）+ 梯度补题 + 2 套盲判混合限时卷 · 共 78 题\par}
+  \vspace{0.2em}
+  {\small\showauthor\quad\showdate\par}
+\end{center}
+\vspace{-0.2em}
+\noindent{\color{tlrule}\rule{\textwidth}{0.5pt}}
+
+\begin{notebox}[这本「纯题本」怎么用（答案与详解在独立答案册）]
+\small
+\begin{itemize}[itemsep=0.8pt,topsep=1pt]
+  \item \textbf{纯题本、零剧透}：本册只放题目与统计导航，\textbf{不含讲解与答案}。请先闭卷独立动笔，做完一整块再翻《答案册》对答案与回炉。
+  \item \textbf{题源与统计}：完整收录上海交大 2008--2026 共 18 套高数 A 期末卷全部 \textbf{54 道}核心微分方程原题（累计 313 分，卷均 17.4 分，每卷 2--4 题、11--26 分），另配 8 道梯度补题与 16 道原创混合限时题，共 \textbf{78 题}。
+  \item \textbf{去重标记}：标有「同 12-20 讲义」的 10 题为近三年原题，若已刷熟可跳过或限时二刷；其余 \textbf{68 题全部零重复}。标 $\star$ 为进阶/压轴题。
+  \item \textbf{口径与边界}：官方考纲未公布，下表仅反映这 18 套真题分布，不作「必考」推断；22--23 学年为全五选一单选卷；另有 2 道边缘证明题（20--21 Q18 积分因子证单调、24--25 Q18 微分不等式，且后者扫描件倒置残缺）归入证明专题，未计入本册 54 题主池。
+\end{itemize}
+\end{notebox}
+
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\textwidth}{@{}l X c c c c c@{}}
+\toprule
+\textbf{编号} & \textbf{题型模块（对齐 12-20 重构版）} & \textbf{真题数} & \textbf{真题分} & \textbf{覆盖卷} & \textbf{补题} & \textbf{合计} \\
+\midrule
+  M1 & 一阶可分离、线性代换与齐次 & 4 题（7.4\%） & 16 分 & 4/18 & 3 题 & \textbf{7 题} \\
+  M2 & 一阶线性（含反视 $x(y)$）与伯努利 & 10 题（18.5\%） & 42 分 & 10/18 & 1 题 & \textbf{11 题} \\
+  M3 & 二阶可降阶（缺 $y$ 与缺 $x$） & 3 题（5.6\%） & 24 分 & 3/18 & 2 题 & \textbf{5 题} \\
+  M4 & 二阶常系数线性方程 & 12 题（22.2\%） & 78 分 & 12/18 & 1 题 & \textbf{13 题} \\
+  M5 & 解的结构、概念与定性性质 & 10 题（18.5\%） & 42 分 & 10/18 & 0 题 & \textbf{10 题} \\
+  M6 & 变系数（欧拉/降阶）与分段光滑 & 6 题（11.1\%） & 45 分 & 6/18 & 1 题 & \textbf{7 题} \\
+  M7 & 积分方程、泛函与几何/极限建模 & 9 题（16.7\%） & 66 分 & 7/18 & 0 题 & \textbf{9 题} \\
+\midrule
+  合计 & 18 套期末真题（08--26）+ 补题 & 54 题（100\%） & 313 分 & 18/18 & 8 题 & \textbf{62 题} \\
+  卷 A/B & 末尾 2 套不标类型混合限时卷 & --- & 各 40 分 & 盲判训练 & 16 题 & \textbf{16 题} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{-0.5em}
+{\small\linespread{1.02}\selectfont\setlength{\parskip}{0pt}\tableofcontents}
+
+\clearpage
+\phantomsection
+\section{\texorpdfstring{模块一 · 一阶可分离变量、线性代换与一阶齐次方程}{模块一 · 一阶可分离变量、线性代换与一阶齐次方程}}
+\noindent{\small\color{tlquiet}对应讲义：12-20 重构版 \S 2.1--\S 2.2 \quad｜\quad 题数：7 题}
+\vspace{0.5em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{1.1}\,{\footnotesize\color{tlquiet}[补题 · 基础热身（可分离变量）]}\quad 求微分方程 $y'=\ee^{x-y}(1+x)$ 满足初始条件 $y(0)=0$ 的特解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{1.2}\,{\footnotesize\color{tlquiet}[12--13 Q9 · 填空 3 分]}\quad 微分方程 $yy'-\ee^{y^2-2x}=0$ 满足初始条件 $y(2)=2$ 的特解为 \blank[2.6cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{1.3}\,{\footnotesize\color{tlquiet}[22--23 Q7 · 单选 2 分（五选一）]}\quad 已知函数 $y=y(t)$ 满足微分方程 $y'=y\!\left(\dfrac12 y-1\right)$，且 $y(0)=\dfrac25$，则 $y(t)=$（\quad）
+\par\nopagebreak\vspace{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{0.3cm}}X@{\hspace{0.3cm}}X@{}}
+  \textbf{(A)} $\dfrac{4}{6\ee^t+4}$ & \textbf{(B)} $\dfrac{4}{7\ee^t+3}$ & \textbf{(C)} $\dfrac{2\ee^{-t}}{5}$ \\[5pt]
+  \textbf{(D)} $\dfrac{4}{8\ee^t+2}$ & \textbf{(E)} $\dfrac{4}{9\ee^t+1}$ &  \\
+\end{tabularx}\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{1.4}\,{\footnotesize\color{tlquiet}[补题 · 线性代换化可分离]}\quad 求微分方程 $y'=\dfrac{x+y-1}{x+y+1}$ 满足初始条件 $y(0)=1$ 的特解（隐式表示即可）。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{1.5}\,{\footnotesize\color{tlquiet}[14--15 Q10 · 填空 3 分]}\quad 微分方程 $x\,\D y+[(y+x)^2+x]\,\D x=0$ 的通解为 \blank[3.0cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{1.6}\,{\footnotesize\color{tlquiet}[补题 · 基础热身（一阶齐次）]}\quad 求微分方程 $x^2y'=y^2+xy+x^2$（$x>0$）满足初始条件 $y(1)=1$ 的特解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{1.7}\,{\footnotesize\color{tlquiet}[25--26 Q16 · 解答 8 分（同 12-20 讲义）]}~$\star$\quad 求微分方程 $\dfrac{\D y}{\D x}=\dfrac{x^2+2y^2}{xy}$ 满足初值条件 $y(1)=1$ 的解。
+\par
+\vspace{0.52em}
+
+
+\clearpage
+\phantomsection
+\section{\texorpdfstring{模块二 · 一阶线性微分方程（含反视 $x(y)$）与伯努利方程}{模块二 · 一阶线性微分方程（含反视 x(y)）与伯努利方程}}
+\noindent{\small\color{tlquiet}对应讲义：12-20 重构版 \S 2.3--\S 2.4 \quad｜\quad 题数：11 题}
+\vspace{0.5em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{2.1}\,{\footnotesize\color{tlquiet}[补题 · 基础热身（一阶线性先化首一）]}\quad 求微分方程 $xy'+2y=\cos x$（$x>0$）满足初始条件 $y(\pi)=0$ 的特解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{2.2}\,{\footnotesize\color{tlquiet}[11--12 Q9 · 填空 3 分]}\quad 微分方程 $y'+y=\ee^{-x}\cos x$ 满足条件 $y(0)=1$ 的特解为 \blank[2.8cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{2.3}\,{\footnotesize\color{tlquiet}[25--26 Q8 · 填空 3 分（同 12-20 讲义）]}\quad 微分方程 $y'+y\tan x=\cos x$ 的通解为 \blank[2.8cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{2.4}\,{\footnotesize\color{tlquiet}[13--14 Q8 · 填空 3 分]}\quad 微分方程 $x\,\D y-y\,\D x=2y^2\ee^y\,\D y$ 的通解为 \blank[2.8cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{2.5}\,{\footnotesize\color{tlquiet}[15--16 Q9 · 填空 3 分]}\quad 微分方程 $y'=\dfrac{y}{2y\ln y+x}$ 的通解为 \blank[2.8cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{2.6}\,{\footnotesize\color{tlquiet}[18--19 Q9 · 填空 3 分]}\quad 微分方程 $(x+3y^2)y'=y$ 的通解为 \blank[2.8cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{2.7}\,{\footnotesize\color{tlquiet}[19--20 Q10 · 填空 3 分]}\quad 一阶常微分方程 $y'(x)=\dfrac{y}{x+y^2}$ 的通解为 \blank[2.8cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{2.8}\,{\footnotesize\color{tlquiet}[20--21 Q9 · 填空 3 分]}\quad 微分方程 $\dfrac{\D y}{\D x}=\dfrac{y}{3y^2-x}$ 的通解为 \blank[2.8cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{2.9}\,{\footnotesize\color{tlquiet}[08--09 Q9 · 填空 3 分]}\quad 微分方程 $yy'+xy^2=5x$ 的通解为 \blank[2.8cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{2.10}\,{\footnotesize\color{tlquiet}[16--17 Q16 · 解答 8 分]}~$\star$\quad 求微分方程 $\dfrac{\D y}{\D x}+\dfrac13 y+\dfrac13(x-3)y^4=0$ 的通解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{2.11}\,{\footnotesize\color{tlquiet}[23--24 Q17 · 解答 10 分（同 12-20 讲义）]}~$\star$\quad 求解微分方程定解问题 $\begin{cases} y'-\left(x+\dfrac2x\right)y+\dfrac{x}{2}y^2=0,\\[4pt] y(\sqrt{2})=\ee.\end{cases}$
+\par
+\vspace{0.52em}
+
+
+\clearpage
+\phantomsection
+\section{\texorpdfstring{模块三 · 二阶可降阶微分方程（缺 $y$ 型与缺 $x$ 型）}{模块三 · 二阶可降阶微分方程（缺 y 型与缺 x 型）}}
+\noindent{\small\color{tlquiet}对应讲义：12-20 重构版 \S 3 \quad｜\quad 题数：5 题}
+\vspace{0.5em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{3.1}\,{\footnotesize\color{tlquiet}[11--12 Q15 · 解答 8 分]}\quad 求微分方程 $xy''-3y'=x^2$ 满足初始条件 $y(1)=-\dfrac{1}{12},\ y'(1)=0$ 的特解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{3.2}\,{\footnotesize\color{tlquiet}[12--13 Q15 · 解答 8 分]}\quad 求二阶微分方程 $xy''-y'=2\ln x$ 的通解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{3.3}\,{\footnotesize\color{tlquiet}[24--25 Q16 · 解答 8 分（同 12-20 讲义）]}\quad 求可降阶的微分方程 $y''-\dfrac1x y'-x\sin x=0$ 的通解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{3.4}\,{\footnotesize\color{tlquiet}[补题 · 缺 $x$ 型可降阶（补齐课内常考形态）]}\quad 求微分方程 $2yy''=1+(y')^2$ 满足初始条件 $y(0)=1,\ y'(0)=0$ 的特解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{3.5}\,{\footnotesize\color{tlquiet}[补题 · 缺 $x$ 型可降阶进阶]}\quad 求微分方程 $y''=2yy'$ 满足初始条件 $y(0)=1,\ y'(0)=1$ 的特解。
+\par
+\vspace{0.52em}
+
+
+\clearpage
+\phantomsection
+\section{\texorpdfstring{模块四 · 二阶常系数线性方程（特解设定 · 叠加 · 降幂 · 方程组）}{模块四 · 二阶常系数线性方程}}
+\noindent{\small\color{tlquiet}对应讲义：12-20 重构版 \S 4 \quad｜\quad 题数：13 题}
+\vspace{0.5em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{4.1}\,{\footnotesize\color{tlquiet}[24--25 Q4 · 单选 3 分（同 12-20 讲义）]}\quad 微分方程 $y''-2y'+2y=\ee^x(1+\cos x)$ 的特解可以设为（\quad）
+\par\nopagebreak\vspace{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{0.5cm}}X@{}}
+  \textbf{(A)} $A\ee^x+\ee^x(B\cos x+C\sin x)$ & \textbf{(B)} $A\ee^x+x\ee^x(B\cos x+C\sin x)$ \\[3.5pt]
+  \textbf{(C)} $Ax\ee^x+\ee^x(B\cos x+C\sin x)$ & \textbf{(D)} $Ax\ee^x+x\ee^x(B\cos x+C\sin x)$ \\
+\end{tabularx}\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{4.2}\,{\footnotesize\color{tlquiet}[25--26 Q4 · 单选 3 分（同 12-20 讲义）]}\quad 二阶常系数微分方程 $y''+y=x^2+1+\sin x$ 的特解可以表示为（\quad）
+\begin{enumerate}[label=\textbf{(\Alph*)},itemsep=1.5pt,topsep=2pt,leftmargin=2.4em]
+  \item $y=Ax^2+Bx+C+D\sin x$
+  \item $y=Ax^2+Bx+C+Dx\sin x$
+  \item $y=x(Ax^2+Bx+C+D\sin x+E\cos x)$
+  \item $y=Ax^2+Bx+C+x(D\sin x+E\cos x)$
+\end{enumerate}
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{4.3}\,{\footnotesize\color{tlquiet}[23--24 Q10 · 填空 3 分（同 12-20 讲义）]}\quad 设 $y=y(x)$ 满足 $y''+4y'+4y=0$，且 $y(0)=0,\ y'(0)=1$，则 $\displaystyle\int_0^{+\infty}\frac{y(x)}{x}\,\D x=$ \blank[2.0cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{4.4}\,{\footnotesize\color{tlquiet}[17--18 Q8 · 填空 3 分]}\quad 微分方程 $y''-2y'+y=2x$ 的通解为 \blank[3.2cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{4.5}\,{\footnotesize\color{tlquiet}[19--20 Q14 · 解答 8 分]}\quad 求微分方程 $y''+6y'+8y=\ee^{-2x}$ 的通解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{4.6}\,{\footnotesize\color{tlquiet}[补题 · 二重特征根共振（乘 $x^2$，补齐真题缺口）]}\quad 求微分方程 $y''+4y'+4y=6x\ee^{-2x}$ 的通解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{4.7}\,{\footnotesize\color{tlquiet}[09--10 Q18 · 解答 9 分]}~$\star$\quad 设 $y=\ee^{\alpha x}\cos\sqrt{2}\,x$ 是二阶微分方程 $y''+4y'+\beta y=0$ 的一个特解，求：(1) 实常数 $\alpha,\beta$；(2) 方程 $y''+4y'+\beta y=x\ee^{-2x}$ 的通解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{4.8}\,{\footnotesize\color{tlquiet}[18--19 Q16 · 解答 10 分]}~$\star$\quad 求二阶非齐次线性微分方程 $y''-2y'-3y=5\ee^{-x}+\cos x$ 的通解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{4.9}\,{\footnotesize\color{tlquiet}[21--22 Q17 · 解答 10 分]}~$\star$\quad 求微分方程 $y''+y=1+\cos 2x$ 的一个特解 $y=y(x)$，使得该特解所表示的曲线在原点处与直线 $y=x$ 相切。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{4.10}\,{\footnotesize\color{tlquiet}[22--23 Q27 · 单选 4 分（五选一）]}~$\star$\quad 已知函数 $y=y(x)$ 是微分方程 $2y''-2y'-4y=(-12x+4)\ee^{-x}$ 满足 $y(0)=5,\ y'(0)=2\sqrt{2}$ 的解，则 $\displaystyle\lim_{x\to+\infty}\ee^{-2x}y(x)=$（\quad）
+\par\nopagebreak\vspace{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{0.3cm}}X@{\hspace{0.3cm}}X@{}}
+  \textbf{(A)} $\dfrac16(10+2\sqrt{2})$ & \textbf{(B)} $\dfrac16(5+2\sqrt{2})$ & \textbf{(C)} $\dfrac16(5+4\sqrt{2})$ \\[5pt]
+  \textbf{(D)} $\dfrac16(10+4\sqrt{2})$ & \textbf{(E)} $\dfrac16(10+6\sqrt{2})$ &  \\
+\end{tabularx}\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{4.11}\,{\footnotesize\color{tlquiet}[12--13 Q16 · 解答 8 分]}~$\star$\quad 求微分方程 $y''-2y'-3y=\ee^x\sin^2 x$ 的通解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{4.12}\,{\footnotesize\color{tlquiet}[15--16 Q14 · 解答 9 分]}~$\star$\quad 求微分方程 $y''+2y'-3y=2\ee^x\cos^2 x$ 的通解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{4.13}\,{\footnotesize\color{tlquiet}[08--09 Q16 · 解答 8 分]}~$\star$\quad 将微分方程组 $\begin{cases} x'(t)=x(t)+y(t),\\ y'(t)=3x(t)-y(t)+\ee^{2t}\end{cases}$ 化为 $y(t)$ 关于 $t$ 的一个二阶常系数线性方程，然后求出该二阶方程的通解。
+\par
+\vspace{0.52em}
+
+
+\clearpage
+\phantomsection
+\section{\texorpdfstring{模块五 · 解的结构、概念辨析与定性性质（有界性 · 周期性）}{模块五 · 解的结构、概念辨析与定性性质}}
+\noindent{\small\color{tlquiet}对应讲义：12-20 重构版 \S 1 与 \S 4.1 \quad｜\quad 题数：10 题}
+\vspace{0.5em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{5.1}\,{\footnotesize\color{tlquiet}[13--14 Q4 · 单选 3 分]}\quad 以下可以看作是某个二阶微分方程通解的是（\quad）
+\par\nopagebreak\vspace{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{0.5cm}}X@{}}
+  \textbf{(A)} $y=C_1x^2+C_2x+C_3$ & \textbf{(B)} $x^2+2y^2=C$ \\[3.5pt]
+  \textbf{(C)} $y=C_1\sin^2 x+C_2\cos^2 x$ & \textbf{(D)} $y=\ln(C_1x)+\ln(C_2x)$ \\
+\end{tabularx}\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{5.2}\,{\footnotesize\color{tlquiet}[09--10 Q3 · 单选 3 分]}\quad 已知一阶微分方程 $y'=f(x,y)$ 的通解为 $y=g(x,C)$，若 $a\ne 0$，则一阶微分方程 $y'=f(ax,ay)$ 的通解是（\quad）
+\par\nopagebreak\vspace{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{0.5cm}}X@{}}
+  \textbf{(A)} $y=ag(ax,C)$ & \textbf{(B)} $y=ag\!\left(\dfrac{x}{a},C\right)$ \\[3.5pt]
+  \textbf{(C)} $y=\dfrac1a g(ax,C)$ & \textbf{(D)} $y=\dfrac1a g\!\left(\dfrac{x}{a},C\right)$ \\
+\end{tabularx}\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{5.3}\,{\footnotesize\color{tlquiet}[20--21 Q10 · 填空 3 分]}\quad 设 $y_1=\ee^{2x}(\sin x-1)$，$y_2=\ee^{2x}(\sin x+2)$ 为一阶线性方程 $y'+P(x)y=Q(x)$ 的两个特解，则一阶线性齐次方程 $y'+P(x)y=0$ 的通解为 \blank[2.4cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{5.4}\,{\footnotesize\color{tlquiet}[16--17 Q8 · 填空 3 分]}\quad 已知 $y_1=\ee^{3x}-x\ee^{2x}$，$y_2=\ee^x-x\ee^{2x}$，$y_3=-x\ee^{2x}$ 是某二阶常系数非齐次线性微分方程的 3 个解，则该方程的通解是 $y=$ \blank[3.2cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{5.5}\,{\footnotesize\color{tlquiet}[18--19 Q10 · 填空 3 分]}\quad 设 $p,q$ 是常数，函数 $y_1(x)=\ee^{-3x}$ 和 $y_2(x)=(2x+1)\ee^{-3x}$ 是微分方程 $y''+py'+qy=0$ 的两个解，则 $p\cdot q=$ \blank[2.0cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{5.6}\,{\footnotesize\color{tlquiet}[17--18 Q4 · 单选 3 分]}~$\star$\quad 下列选项中，肯定不是某个二阶常系数线性微分方程的一组解的是（\quad）
+\begin{enumerate}[label=\textbf{(\Alph*)},itemsep=1.5pt,topsep=2pt,leftmargin=2.4em]
+  \item $\ee^x+x,\; x-2\ee^{-2x},\; \ee^{-2x}+x$
+  \item $\ee^x+x\ee^{-x},\; 2x\ee^x+x\ee^{-x},\; x\ee^x+x\ee^{-x}$
+  \item $\ee^x-x+1,\; 2-x,\; \ee^x-x$
+  \item $x(\ee^x+1),\; x\ee^x-2\ee^{-x},\; x\ee^x+2x+2\ee^{-x}$
+\end{enumerate}
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{5.7}\,{\footnotesize\color{tlquiet}[11--12 Q16 · 解答 8 分]}~$\star$\quad 已知 $y_1=x\ee^x+\ee^{2x},\ y_2=x\ee^x+\ee^{-x},\ y_3=x\ee^x+\ee^{2x}-\ee^{-x}$ 是某二阶常系数线性非齐次微分方程的三个解。求此微分方程，并求此微分方程的通解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{5.8}\,{\footnotesize\color{tlquiet}[08--09 Q5 · 单选 3 分]}\quad 微分方程 $y''+2y'+ay=0$ 通解中所有解 $y(x)$ 都具有性质 $\displaystyle\lim_{x\to+\infty}y(x)=0$，则常数 $a$ 必须满足（\quad）
+\par\nopagebreak\vspace{2pt}
+\noindent\begin{tabularx}{\linewidth}{@{}X X X X@{}}
+  \textbf{(A)} $a>0$ & \textbf{(B)} $a<0$ & \textbf{(C)} $a\ge 0$ & \textbf{(D)} $a\le 0$ \\
+\end{tabularx}\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{5.9}\,{\footnotesize\color{tlquiet}[23--24 Q5 · 单选 3 分（同 12-20 讲义）]}~$\star$\quad 设二阶常系数线性微分方程 $y''+2ay'+y=x^3\ee^{\lambda x}\sin x$ 的每一个解 $y(x)$ 在区间 $(0,+\infty)$ 上有界，则实数 $a,\lambda$ 的取值范围是（\quad）
+\par\nopagebreak\vspace{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{0.5cm}}X@{}}
+  \textbf{(A)} $a\ge 0,\ \lambda<0$ & \textbf{(B)} $a\le 0,\ \lambda<0$ \\[3.5pt]
+  \textbf{(C)} $\abs{a}<1,\ \lambda<-3$ & \textbf{(D)} $\abs{a}\ge 1,\ \abs{\lambda}<3$ \\
+\end{tabularx}\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{5.10}\,{\footnotesize\color{tlquiet}[14--15 Q17 · 解答 10 分]}~$\star$\quad 设二阶常系数线性微分方程 $y''(x)+py'(x)+qy(x)=\varphi(x)$ 的解均满足 $y(x)=y(x+2\pi)$，且 $\varphi(x)$ 也是该方程的解。若 $\varphi(0)=6$，求 $\varphi(x)$ 及该微分方程的通解。
+\par
+\vspace{0.52em}
+
+
+\clearpage
+\phantomsection
+\section{\texorpdfstring{模块六 · 变系数二阶方程（欧拉 · 已知特解降阶）与分段光滑衔接}{模块六 · 变系数二阶方程与分段光滑衔接}}
+\noindent{\small\color{tlquiet}对应讲义：12-20 重构版 \S 5 \quad｜\quad 题数：7 题}
+\vspace{0.5em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{6.1}\,{\footnotesize\color{tlquiet}[21--22 Q9 · 填空 3 分]}\quad 微分方程 $x^2y''+2xy'-2y=0$ 的通解为 \blank[3.0cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{6.2}\,{\footnotesize\color{tlquiet}[补题 · 非齐次欧拉方程（含重根共振，补齐课内作业覆盖型）]}~$\star$\quad 求欧拉方程 $x^2y''-3xy'+4y=x^2$（$x>0$）的通解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{6.3}\,{\footnotesize\color{tlquiet}[10--11 Q9 · 填空 3 分]}\quad 已知 $y_1=x$ 是微分方程 $(x^2+4)y''-2xy'+2y=0$ 的一个解，则方程的通解为 \blank[3.0cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{6.4}\,{\footnotesize\color{tlquiet}[13--14 Q15 · 解答 10 分]}~$\star$\quad 找出常数 $a$ 的取值，使得 $\ee^{ax}$ 是微分方程 $(1-x)y''+2xy'-4y=0$ 的解，并求上述微分方程的通解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{6.5}\,{\footnotesize\color{tlquiet}[15--16 Q15 · 解答 9 分]}~$\star$\quad 设 $y=x$ 是方程 $(1-x^2)y''+p(x)y'+y=0$ 的解，其中 $x\in(-1,1)$。(1) 求函数 $p(x)$ 的表达式；(2) 求原方程满足初始条件 $y(0)=1,\ y'(0)=2$ 的特解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{6.6}\,{\footnotesize\color{tlquiet}[25--26 Q17 · 解答 10 分（同 12-20 讲义）]}~$\star$\quad 设 $y=\dfrac1x$ 是微分方程 $x^2(x+2)y''+p(x)y'-(x^2+4x+2)y=0$ 的解，求该微分方程的通解。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{6.7}\,{\footnotesize\color{tlquiet}[24--25 Q17 · 解答 10 分（同 12-20 讲义）]}~$\star$\quad 已知当 $x\le 2$ 时，$y(x)$ 满足方程 $y'=x^3(1+y)$，当 $x\ge 2$ 时满足方程 $y''-4y'+4y+4=0$，若 $y=y(x)$ 为光滑曲线且经过原点，求 $x=4$ 时 $y$ 的值。
+\par
+\vspace{0.52em}
+
+
+\clearpage
+\phantomsection
+\section{\texorpdfstring{模块七 · 积分方程、泛函方程与几何/极限建模化微分方程}{模块七 · 积分方程、泛函方程与建模化微分方程}}
+\noindent{\small\color{tlquiet}对应讲义：12-20 重构版 \S 2--\S 4 综合应用 \quad｜\quad 题数：9 题}
+\vspace{0.5em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{7.1}\,{\footnotesize\color{tlquiet}[11--12 Q2 · 单选 3 分]}\quad 已知在 $(-\infty,+\infty)$ 上连续的函数 $f(x)$ 满足 $f(x)=x+1+\displaystyle\int_0^x f(t)\,\D t$，则当 $n\ge 2$ 时，$f^{(n)}(0)=$（\quad）
+\par\nopagebreak\vspace{2pt}
+\noindent\begin{tabularx}{\linewidth}{@{}X X X X@{}}
+  \textbf{(A)} $3$ & \textbf{(B)} $2$ & \textbf{(C)} $1$ & \textbf{(D)} $0$ \\
+\end{tabularx}\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{7.2}\,{\footnotesize\color{tlquiet}[09--10 Q8 · 填空 3 分]}\quad 若连续函数 $f(x)$ 满足关系式 $f(x)=\displaystyle\int_0^{2x}f\!\left(\frac{t}{2}\right)\D t+3\ee^x$，则 $f(x)=$ \blank[2.0cm]。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{7.3}\,{\footnotesize\color{tlquiet}[10--11 Q16 · 解答 10 分]}~$\star$\quad 求可积函数 $f(x)$，使得 $f(x)=\ee^{\pi(x-1)}+\pi^2\displaystyle\int_1^x(t-x)f(t)\,\D t$。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{7.4}\,{\footnotesize\color{tlquiet}[22--23 Q31 · 单选 4 分（五选一）]}~$\star$\quad 若连续函数 $y=y(x)$ 满足 $\displaystyle\int_0^x t\,y(x-t)\,\D t=3\sin(2x)-5-y(x)$，则 $y\!\left(\dfrac{\pi}{4}\right)=$（\quad）
+\par\nopagebreak\vspace{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{0.3cm}}X@{\hspace{0.3cm}}X@{}}
+  \textbf{(A)} $2-3\sqrt{2}$ & \textbf{(B)} $2-\dfrac{7}{\sqrt{2}}$ & \textbf{(C)} $4-3\sqrt{2}$ \\[5pt]
+  \textbf{(D)} $4-\dfrac{7}{\sqrt{2}}$ & \textbf{(E)} $4-6\sqrt{2}$ &  \\
+\end{tabularx}\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{7.5}\,{\footnotesize\color{tlquiet}[20--21 Q17 · 解答 10 分]}~$\star$\quad 已知常数 $a<0$，二阶可导函数 $f(x)$ 满足 $f(x)=1+x+\displaystyle\int_0^x(a-x+t)f(t)\,\D t$。(1) 求 $f(x)$ 所满足的二阶微分方程；(2) 求 $\displaystyle\lim_{x\to+\infty}f(x)$ 和 $\displaystyle\lim_{x\to+\infty}f'(x)$；(3) 计算广义积分 $\displaystyle\int_0^{+\infty}f(x)\,\D x$。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{7.6}\,{\footnotesize\color{tlquiet}[22--23 Q30 · 单选 4 分（五选一）]}~$\star$\quad 设函数 $y=y(x)$ 二阶可导，$y(0)=\sqrt[6]{\ee}$，且满足 $yy'=\displaystyle\int_0^x[y(t)]^3\,\D t+2$，则 $(y')^2$ 满足（\quad）
+\begin{enumerate}[label=\textbf{(\Alph*)},itemsep=1.5pt,topsep=2pt,leftmargin=2.4em]
+  \item $(y')^2=-\dfrac{y^3}{5}+\left(4+\dfrac{\ee^{5/6}}{5}\right)y^{-2}$
+  \item $(y')^2=-\dfrac{2y^3}{5}+\left(4+\dfrac{2\ee^{5/6}}{5}\right)y^{-2}$
+  \item $(y')^2=\dfrac{y^3}{5}+\left(4-\dfrac{\ee^{5/6}}{5}\right)y^{-2}$
+  \item $(y')^2=\dfrac{3y^3}{5}+\left(4-\dfrac{3\ee^{5/6}}{5}\right)y^{-2}$
+  \item $(y')^2=\dfrac{2y^3}{5}+\left(4-\dfrac{2\ee^{5/6}}{5}\right)y^{-2}$
+\end{enumerate}
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{7.7}\,{\footnotesize\color{tlquiet}[16--17 Q17 · 解答 12 分]}~$\star$\quad 设 $f(x)$ 具有二阶导数，且 $f(x)+f'(\pi-x)=\sin x$，$f\!\left(\dfrac{\pi}{2}\right)=0$。(1) 证明：$f''(x)-f'(\pi-x)=\cos x$；(2) 求 $f(x)$ 的表达式。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{7.8}\,{\footnotesize\color{tlquiet}[17--18 Q16 · 解答 10 分]}~$\star$\quad 设函数 $y(x)$ 具有连续的导函数，曲线段 $y=y(x)$（$x\in[0,1]$）过原点 $O$，且曲线上任意点 $P$ 处的切线的斜率恒等于曲线段 $OP$ 的弧长，求 $y(x)$。
+\par
+\vspace{0.52em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{7.9}\,{\footnotesize\color{tlquiet}[17--18 Q17 · 解答 10 分]}~$\star$\quad 已知函数 $f(x)$ 在 $[0,+\infty)$ 上连续且最小值为 $\ee$，又对于任意的正数 $x$ 成立 $\displaystyle\lim_{h\to 0}\frac{[f(x+h+hx)]^{\frac1h}}{[f(x)]^{\frac1h+1}}=1$，试求出所有满足前述条件的函数 $f(x)$。
+\par
+\vspace{0.52em}
+
+
+\clearpage
+\phantomsection
+\section{\texorpdfstring{混合限时卷 A · 标准保底盲判卷（35 分钟 · 8 题 · 40 分）}{混合限时卷 A · 标准保底盲判卷（35 分钟 · 40 分）}}
+\begin{warnbox}[闭卷限时规则（不标类型，专练 5 秒判型）]
+\textbf{本卷刻意不标任何题型}，专门训练考场「拿到题 5 秒内判型」的能力。结构：2 道选择（各 3 分）+ 2 道填空（各 3 分）+ 4 道解答（6+7+7+8 分）= 40 分。请掐表 \textbf{35 分钟} 闭卷完成，做完再翻答案册核对「判型揭晓 + 分步给分 + 验收线（$\ge 32/40$）」。
+\end{warnbox}
+\vspace{0.4em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{A1.}（单选，3 分）\quad 微分方程 $y''+4y'+5y=x+\ee^{-2x}\sin x$ 的特解形式可以设为（\quad）
+\par\nopagebreak\vspace{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{0.5cm}}X@{}}
+  \textbf{(A)} $Ax+B+\ee^{-2x}(C\cos x+D\sin x)$ & \textbf{(B)} $Ax+B+x\ee^{-2x}(C\cos x+D\sin x)$ \\[3.5pt]
+  \textbf{(C)} $Ax+x\ee^{-2x}(C\cos x+D\sin x)$ & \textbf{(D)} $x(Ax+B)+x\ee^{-2x}(C\cos x+D\sin x)$ \\
+\end{tabularx}\par
+\vspace{0.85em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{A2.}（单选，3 分）\quad 已知 $y_1=x^2+\ee^x,\ y_2=x^2+\ee^{-2x},\ y_3=x^2+\ee^x+2\ee^{-2x}$ 是某二阶常系数线性非齐次微分方程 $y''+py'+qy=f(x)$ 的三个解，则自由项 $f(x)=$（\quad）
+\par\nopagebreak\vspace{2pt}
+\noindent\begin{tabularx}{\linewidth}{@{}X X X X@{}}
+  \textbf{(A)} $2+2x-2x^2$ & \textbf{(B)} $2-2x-2x^2$ & \textbf{(C)} $2+2x+2x^2$ & \textbf{(D)} $2-2x+2x^2$ \\
+\end{tabularx}\par
+\vspace{0.85em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{A3.}（填空，3 分）\quad 微分方程 $(2x-y^3)y'=y$ 的通解为 \blank[3.0cm]。
+\par
+\vspace{0.85em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{A4.}（填空，3 分）\quad 微分方程 $y'=x\ee^{x^2-y}$ 满足初始条件 $y(0)=0$ 的特解为 \blank[3.0cm]。
+\par
+\vspace{0.85em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{A5.}（解答，6 分）\quad 求微分方程 $xy'=y+\sqrt{x^2+y^2}$（$x>0$）满足初始条件 $y(1)=0$ 的特解。
+\par
+\vspace{0.85em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{A6.}（解答，7 分）\quad 求微分方程 $(1+x^2)y''+2xy'=4x^3$ 满足初始条件 $y(0)=1,\ y'(0)=0$ 的特解。
+\par
+\vspace{0.85em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{A7.}（解答，7 分）\quad 求微分方程 $y''-3y'+2y=2\ee^x+4x$ 满足初值 $y(0)=3,\ y'(0)=4$ 的特解。
+\par
+\vspace{0.85em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{A8.}（解答，8 分）\quad 求微分方程 $xy'+y=y^2\ln x$（$x>0$）满足初始条件 $y(1)=1$ 的特解。
+\par
+\vspace{0.85em}
+
+
+\clearpage
+\phantomsection
+\section{\texorpdfstring{混合限时卷 B · 真题压轴冲高盲判卷（45 分钟 · 8 题 · 40 分）}{混合限时卷 B · 真题压轴冲高盲判卷（45 分钟 · 40 分）}}
+\begin{warnbox}[闭卷限时规则（不标类型，专练 5 秒判型）]
+\textbf{本卷同样不标任何题型}，难度对标交大期末压轴与区分度题（有界性、欧拉复根、缺 $x$ 型、降幂共振、卷积积分方程、分段光滑衔接、变系数已知特解降阶）。请掐表 \textbf{45 分钟} 闭卷完成，验收线 \textbf{$\ge 30/40$}。
+\end{warnbox}
+\vspace{0.4em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{B1.}（单选，3 分）\quad 设实常数 $a,b$ 使得二阶常系数线性微分方程 $y''-2ay'+(a^2+1)y=x^2\ee^{bx}\cos x$ 的每一个解都在 $(0,+\infty)$ 上有界，则 $a,b$ 满足（\quad）
+\par\nopagebreak\vspace{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}X@{\hspace{0.5cm}}X@{}}
+  \textbf{(A)} $a<0,\ b<0$ & \textbf{(B)} $a\le 0,\ b<0$ \\[3.5pt]
+  \textbf{(C)} $a\le 0,\ b\le 0$ & \textbf{(D)} $a\ge 0,\ b<0$ \\
+\end{tabularx}\par
+\vspace{0.85em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{B2.}（单选，3 分）\quad 设连续函数 $f(x)$ 满足 $f(x)=\ee^{2x}-1-\displaystyle\int_0^x f(t)\,\D t$，则 $f'''(0)=$（\quad）
+\par\nopagebreak\vspace{2pt}
+\noindent\begin{tabularx}{\linewidth}{@{}X X X X@{}}
+  \textbf{(A)} $2$ & \textbf{(B)} $4$ & \textbf{(C)} $6$ & \textbf{(D)} $8$ \\
+\end{tabularx}\par
+\vspace{0.85em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{B3.}（填空，3 分）\quad 微分方程 $x^2y''-xy'+2y=0$（$x>0$）的通解为 \blank[3.4cm]。
+\par
+\vspace{0.85em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{B4.}（填空，3 分）\quad 微分方程 $y''=\ee^{2y}$ 满足初始条件 $y(0)=0,\ y'(0)=1$ 的特解为 \blank[2.8cm]。
+\par
+\vspace{0.85em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{B5.}（解答，6 分）\quad 求微分方程 $y''-y'-2y=4\ee^{-x}\sin^2 x$ 的通解。
+\par
+\vspace{0.85em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{B6.}（解答，7 分）\quad 求连续函数 $y(x)$，使其满足积分方程 $y(x)=2x+\displaystyle\int_0^x(x-t)y(t)\,\D t$。
+\par
+\vspace{0.85em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{B7.}（解答，7 分）\quad 已知光滑曲线 $y=y(x)$ 经过点 $(0,2)$，当 $x\le 1$ 时满足 $y'+2xy=2x$，当 $x\ge 1$ 时满足 $y''-2y'+y=1$，求 $y(2)$ 的值。
+\par
+\vspace{0.85em}
+
+\needspace{4\baselineskip}
+\noindent\textbf{B8.}（解答，8 分）\quad 已知 $y_1=x^2$ 是二阶变系数微分方程 $x(x-1)y''+p(x)y'+2y=0$（$x>1$）的一个解，求 $p(x)$ 及该方程的通解。
+\par
+\vspace{0.85em}
+
+
+\clearpage
+\phantomsection
+\section{做题回执与卡壳记录表}
+
+\begin{notebox}[记录纪律]
+每刷完一个模块或一套混合卷当场填一行。\textbf{「卡壳点」比「错题」更有价值}——算对了但一开始卡住没认出题型的，一样记下来，对答案册回炉 12-20 重构版对应小节。当前初始做题回执为 0。
+\end{notebox}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}l c c c X p{3.0cm}@{}}
+\toprule
+\textbf{板块} & \textbf{日期} & \textbf{用时} & \textbf{得分/题数} & \textbf{错题号与错因（第几步卡壳）} & \textbf{回炉完成} \\
+\midrule
+  M1（7 题） & & & /7 & & $\square$ \\
+  M2（11 题） & & & /11 & & $\square$ \\
+  M3（5 题） & & & /5 & & $\square$ \\
+  M4（13 题） & & & /13 & & $\square$ \\
+  M5（10 题） & & & /10 & & $\square$ \\
+  M6（7 题） & & & /7 & & $\square$ \\
+  M7（9 题） & & & /9 & & $\square$ \\
+  混合卷 A（35 分钟） & & & /40 分 & & $\square$ \\
+  混合卷 B（45 分钟） & & & /40 分 & & $\square$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\ver{18 套真题题面逐页高分辨率核实（档案见 \_ode\_exam\_archive\_08-26.md）；全部 78 题答案与统计由 \_verify\_ode\_workbook.py（180/180 PASS）锁定。}
+\tagline{先闭卷动笔，再翻答案册；卡住超 5 分钟标星跳过，对答案时把「为什么没认出这一型」写进回执表。}
+
+\end{document}

@@ -1,6 +1,6 @@
 # 高数 I 复习项目进度（独立于工作区根 PROGRESS）
 
-最后更新：2026-12-20（重构微分方程专题讲义：从零搭通底座到近三年全部 10 道期末真题；18 页 / 25 书签 / 126/126 PASS；详见文末状态条）
+最后更新：2026-12-25（完成《微分方程真题与分级题库》空白卷 12 页 + 独立答案册 29 页：18 套期末真题 54 题全量视觉抄录与脚本统计 + 8 补题 + 2 套盲判混合卷共 78 题，180/180 PASS，双册 0 错误/0 Overfull/0 缺字；详见文末状态条）
 
 ## 一句话状态
 期中体系（17 套真题 + A–F 模拟卷 + 讲义合订本）已封存保温；期末新增内容从 ch4 不定积分开始跟课整理。课内进度以作业为准：作业 1–19 覆盖到中值定理/泰勒，作业 20（11-15）起为不定积分。
@@ -242,3 +242,22 @@ cd "/d/Run_Tao/Note/Advanced_Mathematics/Resources/Source"
 - **验证命令**：
   - `D:\anaconda3\python.exe d:\Run_Tao\Note\Advanced_Mathematics\Resources\Source\_verify_ode_refactor.py`（126/126 PASS）
   - `D:\anaconda3\python.exe C:\Users\Taoli\.gemini\config\skills\exam-prep\scripts\check_pdf.py check "d:\Run_Tao\Note\Advanced_Mathematics\Resources\Downloads\讲义_微分方程专题_重构版_12-20.pdf" --log "d:\Run_Tao\Note\Advanced_Mathematics\Resources\Source\_tmpODE_refactor\讲义_微分方程专题_重构版_12-20.log" --pages 18`
+
+## 2026-12-25 11:30 · 微分方程纯题库双册交付（18 套真题全量 54 题 + 8 补题 + 2 套盲判混合卷 = 78 题）
+
+- **起因**：用户要求「整理一份全是题目的讲义」，选定「空白卷 + 独立答案详解册（两份 PDF）」「18 套期末真题全量（08–26）+ 少量梯度补题」「按题型分模块（对齐 12-20 重构版顺序）+ 末尾配 2 套不标类型的混合限时卷」。
+- **一手视觉排查补齐 15 套旧卷缺口**：4 路并行高分辨率视觉排查 18 套期末原卷 PNG（`高数积分合集_LaTeX/_exam_pages/` 与 `22-23答案.pdf`），确认 **54 道核心微分方程真题**（覆盖 18/18 套卷，累计 313 分、卷均 17.4 分，单卷 2–4 题 / 11–26 分），归档于 `Source/_ode_exam_archive_08-26.md` 并回填 `真题考点索引_期末_2008-2026.md` §5c。另识别出 2 道边缘证明题（`20-21 Q18`、`24-25 Q18`）单列不入主池。
+- **成品（均在 `Resources/Downloads/`）**：
+  - `讲义_微分方程真题与分级题库_空白卷_12-25.pdf`：**12 页 / 10 书签 / 175.8 KB**（MD5 `B030D9985B`）——封面 + 18 套真题统计导航 + 目录全压在 p1；模块 1–7（62 题，10 道近三年题标「同 12-20 讲义」，其余零重复）+ 混合限时卷 A（35 min / 8 题 / 40 分，不标类型）+ 混合限时卷 B（45 min / 8 题 / 40 分，不标类型）+ 末页做题回执与卡壳记录表。
+  - `讲义_微分方程真题与分级题库_答案册_12-25.pdf`：**29 页 / 10 书签 / 349.1 KB**（MD5 `53E8AE6C19`）——78 题一一对应，含判型标签（混合卷揭晓判型 + 给分点 + 回炉路由）、最终答案、零跳步详解、卡点与民间答案勘误，末两页附 78 题速查答案索引总表。
+- **可复现工程（`Resources/Source/`）**：`_ode_exam_archive_08-26.md`、`_verify_ode_workbook.py`（**180/180 PASS**，输出 `_ode_workbook_stats.json`）、`_ode_wb_modules.py`、`_ode_wb_mocks.py`、`_build_ode_workbook.py`、两份 `.tex`（`ctexart + \usepackage[color]{tlnote}` + `needspace`，`\docdate{2026-12-25}`），编译临时文件与预览图在 `_tmpODE_wb/`。
+- **重要真题洞察与民间答案勘误**：
+  1. 18 套真题中「反视 $x(y)$ 化一阶线性」连考 5 次（13-14 Q8 / 15-16 Q9 / 18-19 Q9 / 19-20 Q10 / 20-21 Q9，全在填空）；「积分/泛函/建模化微分方程」考了 9 题（66 分）。
+  2. 实证查出并订正历史民间/自编答案册多处错误：`12-13 Q9` 把 $\ee^{-2x}$ 误抄成 $\ee^{2x}$ 致特解全错（订正解 $y=\sqrt{2x}$）；`24-25 Q4` 解析写对但选项字母误标 D（正确选 B）；`08-09 Q16` 附带 $x(t)$ 常数项错；`22-23 Q30` 解法一末行误贴 A 项公式；另有 5 处中间推导/复抄题干笔误。
+- **质量门**：双册 XeLaTeX 三遍收敛（需沙箱外执行 `xelatex`），`check_pdf.py` 终检均为 **错误 0 / Overfull 0 / Underfull 0 / 缺字 0**，书签 10/10 与目录精确一致；空白卷与答案册关键页全部渲染目视通过。
+- **踩坑（已修）**：① Python 题库含导数撇号 `$y'=...$` 必须用双引号 `r"..."`；② 数学模式 `$...$` 内放裸中文分号 `；` 会触发 lmroman 缺字（U+FF1B），须写 `\text{；}` 并加入生成器闸门拦截；③ `22-23答案_p*.png` 多数像素超 100MP，需直接从 `22-23答案.pdf` 按页高分辨率读取；④ `lam` 申明 `real=True` 会导致 SymPy `solve` 滤掉复特征根。
+- **边界**：官方考纲仍无；做题回执仍为 0；本轮文件未 commit。
+- **验证命令**：
+  - `D:\anaconda3\python.exe d:\Run_Tao\Note\Advanced_Mathematics\Resources\Source\_verify_ode_workbook.py`（180/180 PASS）
+  - `D:\anaconda3\python.exe C:\Users\Taoli\.gemini\config\skills\exam-prep\scripts\check_pdf.py check "d:\Run_Tao\Note\Advanced_Mathematics\Resources\Downloads\讲义_微分方程真题与分级题库_空白卷_12-25.pdf" --log "d:\Run_Tao\Note\Advanced_Mathematics\Resources\Source\_tmpODE_wb\讲义_微分方程真题与分级题库_空白卷_12-25.log" --pages 12`
+  - `D:\anaconda3\python.exe C:\Users\Taoli\.gemini\config\skills\exam-prep\scripts\check_pdf.py check "d:\Run_Tao\Note\Advanced_Mathematics\Resources\Downloads\讲义_微分方程真题与分级题库_答案册_12-25.pdf" --log "d:\Run_Tao\Note\Advanced_Mathematics\Resources\Source\_tmpODE_wb\讲义_微分方程真题与分级题库_答案册_12-25.log" --pages 29`
