@@ -250,3 +250,16 @@
 
 > ⚠️ 说明：2026-12-24 备课时仍走 arXiv API（`https://export.arxiv.org/api/query`，注意 `http://` 给 301、要 `https://` 且跟 `-L`）；
 > 只下了 1 篇（1701.04072），直链 3 次断流（206 续传）后才核到 `%%EOF`，1,604,258 bytes。其余 4 篇 **仅在线**（Springer/T&F/Elsevier 付费）。
+
+## Copula 尾部相关 / 高维相关（Level 4 随机优化 · 相关结构，Day117）
+
+- **Siburg, K. F., Strothmann, C., & Weiß, G. (2022). Comparing and quantifying tail dependence.** arXiv:2208.10319 — 进阶，英文，**已下载** PDF（917,968 bytes，`%%EOF` 自检完整，4 次 `curl -C -` 续传才拿全）。「尾部相关 λ 怎么比、怎么量」的方法论文 —— 本讲「同一 ρ 下 Gaussian λ=0、t λ>0、Clayton 下尾 vs Gumbel 上尾」的出处 → `Resources/Downloads/Comparing-and-quantifying-tail-dependence-arXiv2208.10319.pdf` 状态：待读
+- **Chatsanga, N., & Parkes, A. J. (2017). Two-Stage Stochastic International Portfolio Optimisation under Regular-Vine-Copula-Based Scenarios.** arXiv:1704.01174 — 进阶，英文，**已下载** PDF（1,948,783 bytes，`%%EOF` 自检完整，5 次 `curl -C -` 续传才拿全）。**vine copula 造场景** + 两阶段随机优化的完整案例 —— 本讲「下一步：vine copula（非交换性高维）」的直接入口 → `Resources/Downloads/Two-Stage-Stochastic-International-Portfolio-Optimisation-Under-Regular-Vine-Copula-Based-Scenarios-arXiv1704.01174.pdf` 状态：待读
+- **Joe, H. (1997). *Multivariate Models and Dependence Concepts*.** Chapman & Hall — 交换性阿基米德 copula（Clayton/Gumbel）的 d 维理论（本讲「d 维 τ(θ) 不是 2 维公式」的出处）（**仅在线**）状态：待读
+- **Nelsen, R. B. (2006). *An Introduction to Copulas* (2nd ed.).** Springer — copula 标准教材（τ、ρ_S、λ 的定义）（**仅在线**）状态：待读
+- **Embrechts, P., Lindskog, F., & McNeil, A. (2003). Modelling dependence with copulas and applications to risk management.** In *Handbook of Heavy Tailed Distributions in Finance* — t copula 的尾部相关解析式 λ=2·t_{ν+1}(−√((ν+1)(1−ρ)/(1+ρ))) 的出处（**仅在线**）状态：待读
+- **McNeil, A. J., Frey, R., & Embrechts, P. (2015). *Quantitative Risk Management: Concepts, Techniques and Tools*.** Princeton — 风险管理的 copula + CVaR 教材（**仅在线**）状态：待读
+
+> ⚠️ 说明：2026-12-25 备课走 arXiv API（`https://export.arxiv.org/api/query`，`id_list=` 逐条核对标题/作者后才改名）；
+> 两篇直链都被截断（2208.10319 4 次、1704.01174 5 次 `curl -C -` 续传），才拿到 `%%EOF`。
+> 其余 4 篇 **仅在线**（Wiley/Springer/Elsevier 付费）。教训沿用 Day110：**arXiv 数字 ID 不能靠印象猜**。
