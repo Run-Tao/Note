@@ -263,3 +263,17 @@
 > ⚠️ 说明：2026-12-25 备课走 arXiv API（`https://export.arxiv.org/api/query`，`id_list=` 逐条核对标题/作者后才改名）；
 > 两篇直链都被截断（2208.10319 4 次、1704.01174 5 次 `curl -C -` 续传），才拿到 `%%EOF`。
 > 其余 4 篇 **仅在线**（Wiley/Springer/Elsevier 付费）。教训沿用 Day110：**arXiv 数字 ID 不能靠印象猜**。
+
+## 阈值选择 / 代价矩阵 / 概率校准（Level 4 评价与判别 · 判别阈值，Day118）
+
+- **Lane, R. O. (2025). A comprehensive review of classifier probability calibration metrics.** arXiv:2504.18278 — 进阶，英文，**已下载** PDF（2,497,933 bytes，`%%EOF` 自检完整，多次 `curl -C -` 续传才拿全）。**校准度量（ECE / Brier / MCE / 可靠性图）的综述** —— 本讲「ECE 0.41 → 0.013 但 Isotonic 按构造为 0」的口径出处 → `Resources/Downloads/A-comprehensive-review-of-classifier-probability-calibration-metrics-arXiv2504.18278.pdf` 状态：待读
+- **Berta, E., Bach, F., & Jordan, M. (2023). Classifier Calibration with ROC-Regularized Isotonic Regression.** arXiv:2311.12436 — 进阶，英文，**已下载** PDF（1,640,478 bytes，`%%EOF` 自检完整）。**保序回归（Isotonic）做校准的 ROC 正则化改进** —— 本讲 Isotonic 的 ECE「按构造为 0」这一缺陷的直接解法 → `Resources/Downloads/Classifier-Calibration-with-ROC-Regularized-Isotonic-Regression-arXiv2311.12436.pdf` 状态：待读
+- **Platt, J. C. (1999). Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods.** In *Advances in Large Margin Classifiers* — **Platt scaling**（本讲 `sigmoid(a·s+b)` 最大似然）原始论文（**仅在线**）状态：待读
+- **Zadrozny, B., & Elkan, C. (2002). Transforming classifier scores into accurate multiclass probability estimates.** *KDD '02* — **Isotonic（保序回归）** 做分数→概率变换的原始论文，ACM 付费（**仅在线**）状态：待读
+- **Elkan, C. (2001). The foundations of cost-sensitive learning.** *IJCAI 2001* — **代价敏感**的 Bayes 最优判据（本讲 $p^\star=C_{FP}/(C_{FN}+C_{FP})$ 的出处），**仅在线**状态：待读
+- **Hand, D. J. (2009). Measuring classifier performance: a coherent alternative to the area under the ROC curve.** *Machine Learning* 77:103–123 — **H-measure**：AUC 的代价无关性缺陷 + 代价加权评价（本讲「KS 门槛对代价是瞎的」的理论出处），Springer 付费（**仅在线**）状态：待读
+- **Brier, G. W. (1950). Verification of forecasts expressed in terms of probability.** *Monthly Weather Review* 78(1):1–3 — **Brier 分数**原始论文（本讲 Brier 0.23→0.03 的度量出处），**仅在线**状态：待读
+
+> ⚠️ 说明：2026-12-26 备课走 arXiv API（`https://export.arxiv.org/api/query`，`id_list=` 逐条核对标题/作者后才下载）；
+> 两篇直链均被截断（2504.18278 多次、2311.12436 5 次 `curl -C -` 续传），才拿到 `%%EOF`。
+> 其余 5 篇 **仅在线**（ACM/Springer/ICAI 付费）。教训沿用 Day110：**arXiv 数字 ID 不能靠印象猜**。
