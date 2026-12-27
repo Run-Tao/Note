@@ -277,3 +277,15 @@
 > ⚠️ 说明：2026-12-26 备课走 arXiv API（`https://export.arxiv.org/api/query`，`id_list=` 逐条核对标题/作者后才下载）；
 > 两篇直链均被截断（2504.18278 多次、2311.12436 5 次 `curl -C -` 续传），才拿到 `%%EOF`。
 > 其余 5 篇 **仅在线**（ACM/Springer/ICAI 付费）。教训沿用 Day110：**arXiv 数字 ID 不能靠印象猜**。
+
+## 收益管理 / 预订控制 / 超售（Level 4 优化模型 · 容量控制，Day119）
+
+- **Elmachtoub, A. N., & Judge, C. (2022). Single-Leg Revenue Management with Advice.** arXiv:2202.10939 — 进阶，英文，**已下载** PDF（966,262 bytes，`%PDF-1.5` 头 + `%%EOF` 尾自检完整；首次抓取 653,694 bytes 被截断，1 次 `curl -C -` 续传补齐）。**单航段收益管理的「算法 + 建议」框架**：给出 $n$ 个座位、按票价分段的到达流，问最优在线分配策略 —— 与 Day119 的「保护水平 / 保护座怎么留」同一问题格（本讲只做「已知分布 + 稳态保护水平」，这篇做「预测 + 在线算法」）→ `Resources/Downloads/Single-Leg-Revenue-Management-with-Advice-arXiv2202.10939.pdf` 状态：待读
+- **Freund, D., & Zhao, J. K. (2022). Overbooking with bounded loss.** arXiv:2204.11148 — 进阶，英文，**已下载** PDF（766,414 bytes，`%%EOF` 自检完整，4 次 `curl -C -` 续传才拿全）。**超售 + 有界损失（改签补偿有上限）的决策模型** —— Day119「超售峰在 31 张、120 元补偿 > 62 元票价就回吐」这一句的理论化版本（本讲用扫描，它用最坏情形界）→ `Resources/Downloads/Overbooking-with-bounded-loss-arXiv2204.11148.pdf` 状态：待读
+- **Littlewood, K. (1972). Forecasting and control of passenger bookings.** *AGIFORS Symposium Proc.* 12:95–117 — 进阶，英文，**Littlewood 两段式（保护水平）原始文献**，Day119 §2.1 的 $1-f_{low}/f_{high}$ 法则出处（**仅在线**，会议论文集，无公开 PDF）状态：待读
+- **Belobaba, P. P. (1989). Application of a probabilistic decision model to airline seat inventory control.** *Operations Research* 37(2):183–197 — 进阶，英文，**EMSR-b（Expected Marginal Seat Revenue）原始论文**，Day119 §2.2 的 $y_b(i)=F^{-1}_{i..end}(1-f_i/\bar f_{i..end})$ 出处（INFORMS 付费）（**仅在线**）状态：待读
+- **Talluri, K. T., & van Ryzin, G. J. (2004). *The Theory and Practice of Revenue Management*.** Springer — 进阶，英文，**收益管理的标准教科书**（保护水平、DPL、超售、动态定价四章正好对应本讲 §2.1/§2.2/§2.3/§八）。（**仅在线**，书籍）状态：待读
+
+> ⚠️ 说明：2026-12-27 `web_search` 不可用（provider 已禁用），改走 arXiv API + `arxiv.org/abs` 逐条核标题/作者后下载；
+> 两篇均曾**被截断**（2202.10939 653,694 → 966,262 bytes 补 1 次；2204.11148 247,211 → 766,414 bytes 补 4 次），
+> 最终 `%%EOF` 自检通过。⚠ 教训沿用 Day110：**arXiv 数字 ID 不能靠印象猜**（本次先 `abs` 页核过标题才下）。
