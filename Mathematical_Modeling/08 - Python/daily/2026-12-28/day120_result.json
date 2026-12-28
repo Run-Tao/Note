@@ -1,0 +1,632 @@
+{
+  "seed": 20261228,
+  "static": {
+    "total": 1587.12,
+    "km": 84.2,
+    "nveh": 3,
+    "routes": [
+      [
+        1,
+        10,
+        2,
+        3
+      ],
+      [
+        4,
+        11,
+        12,
+        9
+      ],
+      [
+        5,
+        6,
+        7,
+        8
+      ]
+    ]
+  },
+  "offline": {
+    "total": 2128.92,
+    "km": 115.0,
+    "nveh": 4,
+    "routes": [
+      [
+        1,
+        2,
+        4,
+        11
+      ],
+      [
+        19,
+        3,
+        15,
+        12,
+        18
+      ],
+      [
+        20,
+        5,
+        14,
+        6,
+        7
+      ],
+      [
+        10,
+        13,
+        17,
+        9,
+        8
+      ]
+    ]
+  },
+  "slack": {
+    "slacks": [
+      4.0,
+      4.0,
+      6.0
+    ],
+    "dyn_qty": [
+      5.0,
+      4.0,
+      6.0,
+      6.0,
+      4.0,
+      5.0,
+      6.0
+    ],
+    "n_fit_first": 7,
+    "n_dyn": 7,
+    "slack_total": 14.0,
+    "dyn_total": 36.0
+  },
+  "policies": {
+    "动态-只加派": {
+      "total": 4237.48,
+      "km": 179.8,
+      "late": 282.0,
+      "nveh": 5,
+      "n_added": 2,
+      "n_replan": 0,
+      "n_stuck": 0,
+      "n_guard": 0,
+      "n_late_cancel": 0,
+      "seconds": 0.03,
+      "routes": [
+        [
+          1,
+          10,
+          2,
+          3
+        ],
+        [
+          4,
+          11,
+          12,
+          9
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          13,
+          14,
+          15,
+          17,
+          18,
+          19
+        ],
+        [
+          20
+        ]
+      ],
+      "log": [
+        {
+          "t": 25.0,
+          "kind": "add",
+          "node": 13,
+          "total": 2089.83,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 0
+        },
+        {
+          "t": 48.0,
+          "kind": "add",
+          "node": 14,
+          "total": 2165.5,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 0
+        },
+        {
+          "t": 70.0,
+          "kind": "add",
+          "node": 15,
+          "total": 2630.98,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 0
+        },
+        {
+          "t": 95.0,
+          "kind": "add",
+          "node": 16,
+          "total": 2720.21,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 0
+        },
+        {
+          "t": 118.0,
+          "kind": "add",
+          "node": 17,
+          "total": 2747.2,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 0
+        },
+        {
+          "t": 140.0,
+          "kind": "add",
+          "node": 18,
+          "total": 2933.07,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 0
+        },
+        {
+          "t": 162.0,
+          "kind": "add",
+          "node": 19,
+          "total": 3788.62,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 0
+        },
+        {
+          "t": 186.0,
+          "kind": "add",
+          "node": 20,
+          "total": 4237.48,
+          "nveh": 5,
+          "n_added": 2,
+          "n_replan": 0
+        }
+      ]
+    },
+    "动态-接尾": {
+      "total": 3143.72,
+      "km": 174.1,
+      "late": 148.6,
+      "nveh": 4,
+      "n_added": 1,
+      "n_replan": 0,
+      "n_stuck": 0,
+      "n_guard": 0,
+      "n_late_cancel": 0,
+      "seconds": 0.03,
+      "routes": [
+        [
+          1,
+          10,
+          2,
+          3,
+          14
+        ],
+        [
+          4,
+          11,
+          12,
+          9
+        ],
+        [
+          5,
+          6,
+          7,
+          8,
+          13
+        ],
+        [
+          15,
+          17,
+          18,
+          19,
+          20
+        ]
+      ],
+      "log": [
+        {
+          "t": 25.0,
+          "kind": "add",
+          "node": 13,
+          "total": 1673.19,
+          "nveh": 3,
+          "n_added": 0,
+          "n_replan": 0
+        },
+        {
+          "t": 48.0,
+          "kind": "add",
+          "node": 14,
+          "total": 1740.44,
+          "nveh": 3,
+          "n_added": 0,
+          "n_replan": 0
+        },
+        {
+          "t": 70.0,
+          "kind": "add",
+          "node": 15,
+          "total": 2227.87,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 0
+        },
+        {
+          "t": 95.0,
+          "kind": "add",
+          "node": 16,
+          "total": 2317.1,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 0
+        },
+        {
+          "t": 118.0,
+          "kind": "add",
+          "node": 17,
+          "total": 2276.52,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 0
+        },
+        {
+          "t": 140.0,
+          "kind": "add",
+          "node": 18,
+          "total": 2358.23,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 0
+        },
+        {
+          "t": 162.0,
+          "kind": "add",
+          "node": 19,
+          "total": 2809.64,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 0
+        },
+        {
+          "t": 186.0,
+          "kind": "add",
+          "node": 20,
+          "total": 3143.72,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 0
+        }
+      ]
+    },
+    "动态-重排": {
+      "total": 2327.73,
+      "km": 151.1,
+      "late": 6.5,
+      "nveh": 4,
+      "n_added": 1,
+      "n_replan": 7,
+      "n_stuck": 1,
+      "n_guard": 0,
+      "n_late_cancel": 0,
+      "seconds": 0.05,
+      "routes": [
+        [
+          1,
+          10,
+          2,
+          3,
+          18
+        ],
+        [
+          4,
+          11,
+          12,
+          13,
+          17
+        ],
+        [
+          5,
+          6,
+          14,
+          7,
+          8
+        ],
+        [
+          15,
+          9,
+          19,
+          20
+        ]
+      ],
+      "log": [
+        {
+          "t": 25.0,
+          "kind": "add",
+          "node": 13,
+          "total": 1673.19,
+          "nveh": 3,
+          "n_added": 0,
+          "n_replan": 1
+        },
+        {
+          "t": 48.0,
+          "kind": "add",
+          "node": 14,
+          "total": 1740.44,
+          "nveh": 3,
+          "n_added": 0,
+          "n_replan": 2
+        },
+        {
+          "t": 70.0,
+          "kind": "add",
+          "node": 15,
+          "total": 2227.87,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 2
+        },
+        {
+          "t": 95.0,
+          "kind": "add",
+          "node": 16,
+          "total": 2219.75,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 3
+        },
+        {
+          "t": 118.0,
+          "kind": "add",
+          "node": 17,
+          "total": 2185.07,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 4
+        },
+        {
+          "t": 140.0,
+          "kind": "add",
+          "node": 18,
+          "total": 2237.35,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 5
+        },
+        {
+          "t": 162.0,
+          "kind": "add",
+          "node": 19,
+          "total": 2290.96,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 6
+        },
+        {
+          "t": 186.0,
+          "kind": "add",
+          "node": 20,
+          "total": 2327.73,
+          "nveh": 4,
+          "n_added": 1,
+          "n_replan": 7
+        }
+      ]
+    },
+    "动态-ALNS": {
+      "total": 2520.54,
+      "km": 179.2,
+      "late": 19.2,
+      "nveh": 4,
+      "n_added": 0,
+      "n_replan": 8,
+      "n_stuck": 0,
+      "n_guard": 0,
+      "n_late_cancel": 0,
+      "seconds": 0.72,
+      "routes": [
+        [
+          1,
+          3,
+          15,
+          14
+        ],
+        [
+          2,
+          10,
+          6,
+          19,
+          20
+        ],
+        [
+          4,
+          11,
+          12,
+          13,
+          17
+        ],
+        [
+          5,
+          9,
+          8,
+          7,
+          18
+        ]
+      ],
+      "log": [
+        {
+          "t": 25.0,
+          "kind": "add",
+          "node": 13,
+          "total": 1586.34,
+          "nveh": 3,
+          "n_added": 0,
+          "n_replan": 1
+        },
+        {
+          "t": 48.0,
+          "kind": "add",
+          "node": 14,
+          "total": 2121.59,
+          "nveh": 4,
+          "n_added": 0,
+          "n_replan": 2
+        },
+        {
+          "t": 70.0,
+          "kind": "add",
+          "node": 15,
+          "total": 2146.67,
+          "nveh": 4,
+          "n_added": 0,
+          "n_replan": 3
+        },
+        {
+          "t": 95.0,
+          "kind": "add",
+          "node": 16,
+          "total": 2217.66,
+          "nveh": 4,
+          "n_added": 0,
+          "n_replan": 4
+        },
+        {
+          "t": 118.0,
+          "kind": "add",
+          "node": 17,
+          "total": 2232.37,
+          "nveh": 4,
+          "n_added": 0,
+          "n_replan": 5
+        },
+        {
+          "t": 140.0,
+          "kind": "add",
+          "node": 18,
+          "total": 2323.9,
+          "nveh": 4,
+          "n_added": 0,
+          "n_replan": 6
+        },
+        {
+          "t": 162.0,
+          "kind": "add",
+          "node": 19,
+          "total": 2483.77,
+          "nveh": 4,
+          "n_added": 0,
+          "n_replan": 7
+        },
+        {
+          "t": 186.0,
+          "kind": "add",
+          "node": 20,
+          "total": 2520.54,
+          "nveh": 4,
+          "n_added": 0,
+          "n_replan": 8
+        }
+      ]
+    }
+  },
+  "slack_scan": [
+    {
+      "extra": 0,
+      "total": 2327.73,
+      "km": 151.1,
+      "late": 6.5,
+      "nveh": 4,
+      "n_added": 1,
+      "n_stuck": 1
+    },
+    {
+      "extra": 2,
+      "total": 2817.62,
+      "km": 162.6,
+      "late": 13.9,
+      "nveh": 5,
+      "n_added": 2,
+      "n_stuck": 2
+    },
+    {
+      "extra": 4,
+      "total": 2839.01,
+      "km": 182.4,
+      "late": 0.0,
+      "nveh": 5,
+      "n_added": 2,
+      "n_stuck": 2
+    },
+    {
+      "extra": 6,
+      "total": 3239.51,
+      "km": 175.4,
+      "late": 6.5,
+      "nveh": 6,
+      "n_added": 2,
+      "n_stuck": 2
+    }
+  ],
+  "shift_scan": [
+    {
+      "shift": -30,
+      "total": 2415.17,
+      "km": 166.5,
+      "late": 9.9,
+      "nveh": 4,
+      "n_added": 1,
+      "n_stuck": 1
+    },
+    {
+      "shift": -15,
+      "total": 2297.77,
+      "km": 144.6,
+      "late": 6.5,
+      "nveh": 4,
+      "n_added": 1,
+      "n_stuck": 1
+    },
+    {
+      "shift": 0,
+      "total": 2327.73,
+      "km": 151.1,
+      "late": 6.5,
+      "nveh": 4,
+      "n_added": 1,
+      "n_stuck": 1
+    },
+    {
+      "shift": 15,
+      "total": 2858.28,
+      "km": 171.4,
+      "late": 13.9,
+      "nveh": 5,
+      "n_added": 2,
+      "n_stuck": 2
+    },
+    {
+      "shift": 30,
+      "total": 2467.16,
+      "km": 167.8,
+      "late": 19.0,
+      "nveh": 4,
+      "n_added": 1,
+      "n_stuck": 1
+    }
+  ],
+  "elapsed_s": 8.95
+}
