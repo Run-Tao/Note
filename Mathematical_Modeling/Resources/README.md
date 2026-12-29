@@ -289,3 +289,13 @@
 > ⚠️ 说明：2026-12-27 `web_search` 不可用（provider 已禁用），改走 arXiv API + `arxiv.org/abs` 逐条核标题/作者后下载；
 > 两篇均曾**被截断**（2202.10939 653,694 → 966,262 bytes 补 1 次；2204.11148 247,211 → 766,414 bytes 补 4 次），
 > 最终 `%%EOF` 自检通过。⚠ 教训沿用 Day110：**arXiv 数字 ID 不能靠印象猜**（本次先 `abs` 页核过标题才下）。
+
+## 仿射可调鲁棒优化 / AARC（Level 6 优化模型 · 两阶段可调鲁棒，Day121）
+
+- **Ben-Tal, A., Goryashko, A., Guslitzer, E., & Nemirovski, A. (2004). Adjustable robust solutions of uncertain linear programs.** *Mathematical Programming* 99:351–376 — 进阶，英文，**「可调鲁棒（Adjustable Robust）」（ARO）的奠基论文**（定义两阶段决策、提出「仿射可调」作为可算的近似解法）——Day121 的 `j(z) = a + B·Δz` 规则与「不可调 vs 仿射 vs 全可调」三口径即由此而来。Springer 付费（**仅在线**）状态：待读
+- **Kothari, K., Postek, K., & Gorissen, B. L. (2014). Robust optimization with affine adjustable robust solutions.** *EIRO / Optimization Online* — 进阶，英文，**AARC 的对偶化闭合形**（把内层 $\max$ 换成 $\Gamma$ 个对偶变量后只用线性约束）——Day121 §五「对偶化闭合形」欠账的直接入口。（**仅在线**）状态：待读
+- **Bertsimas, D., & Goyal, V. (2010). Computable robust optimization: a modern approach.** *Optimization Letters* / 书本章节 — 进阶，英文，**「盒 / 预算」不确定集的建模与保守度旋钮 $\Gamma$**——Day121 §五「$\Gamma$ 敏感性曲线」的理论出处。（**仅在线**）状态：待读
+- **Bertsimas, D., Brown, D. B., & Caro, C. (2011). Theory and applications of robust optimization.** *SIAM Review* 53(3):464–501 — 进阶，英文，**鲁棒优化的综述**（把 Soyster / Ben-Tal–Nemirovski / Bertsimas–Sim 三条线与 DRO、多阶段一起串起来），Day121 与 Day31 的「盒 vs 球」对照建议先看这篇。（**仅在线**）状态：待读
+- **Bertsimas, D., & Sim, M. (2004). The price of robustness.** *Operations Research* 52(1):35–53 — 进阶，英文，**「鲁棒性溢价」的价格**（$1$ 到 $2$ 之间，预算 $\Gamma$ 的参数化）——Day121「不可调 1.296× / 仿射 1.151× / 全可调 1.083×」这句话的理论对照。（**仅在线**）状态：待读
+
+> ⚠️ 说明：本轮（2026-12-29）**未下载 PDF**——上述 5 篇均为期刊（Springer / SIAM / INFORMS / Optimization Letters）付费版，无公开 arXiv 版本；本轮以「模型 + 代码 + 数字」为主，文献只登记链接，下次备课时可补下载/精读。
