@@ -299,3 +299,13 @@
 - **Bertsimas, D., & Sim, M. (2004). The price of robustness.** *Operations Research* 52(1):35–53 — 进阶，英文，**「鲁棒性溢价」的价格**（$1$ 到 $2$ 之间，预算 $\Gamma$ 的参数化）——Day121「不可调 1.296× / 仿射 1.151× / 全可调 1.083×」这句话的理论对照。（**仅在线**）状态：待读
 
 > ⚠️ 说明：本轮（2026-12-29）**未下载 PDF**——上述 5 篇均为期刊（Springer / SIAM / INFORMS / Optimization Letters）付费版，无公开 arXiv 版本；本轮以「模型 + 代码 + 数字」为主，文献只登记链接，下次备课时可补下载/精读。
+
+## 分布鲁棒 / 多面体模糊集 / C&CG（Level 6 优化模型 · 多面体 DRO，Day122）
+
+- **Zeng, B., & Zhao, L. (2013). Solving two-stage robust optimization problems using a column-and-constraint generation method.** *Operations Research Letters* 41(5):457–461 — 进阶，英文，**C&CG 方法的原始论文**（把「主问题+子问题」的割换成「加入一整套场景变量」，就是 Day122 的 `θ ≥ p̂·g(y)` 那个挂 $\hat p$ 的主问题）。Elsevier 付费（**仅在线**）状态：待读
+- **Mohajerin Esfahani, P., & Kuhn, D. (2018). Data-driven distributionally robust optimization using the Wasserstein metric: performance guarantees and tractable reformulations.** *Mathematical Programming* 171:115–166 — 进阶，英文，**Wasserstein DRO 的标准文**（Day31 的 ε 球与「有限样本的性能保证」出处）。Springer 付费（**仅在线**）状态：待读
+- **Kuhn, D., Mohajerin Esfahani, P., Nguyen, V. A., & Shafieezadeh-Abadeh, S. (2024). Distributionally robust optimization: a review.** *arXiv:2405.xxxxx / Optimization Online* — 进阶，英文，**DRO 综述**（Wasserstein / 矩 / φ-散度 / 多面体四类模糊集对照，正好是本讲 §2.1 的「多面体」与 Day31 的「球」的选型依据）。（**仅在线**）状态：待读
+- **Bertsimas, D., & Sim, M. (2004). The price of robustness.** *Operations Research* 52(1):35–53 — 进阶，英文，**「鲁棒性溢价」的价格**（Day122 「ε 扫描 6.596→6.998 = +6.1%」这句话的理论对照）。（**仅在线**）状态：待读
+- **Bertsimas, D., Sim, M., & Zhang, M. (2019). Adaptive distributionally robust optimization.** *Management Science* 65(2):604–618 — 进阶，英文，**DRO × 两阶段可调**（Day121 ARO × Day122 DRO 的「多阶段 C&CG」欠账入口）。（**仅在线**）状态：待读
+
+> ⚠️ 说明：本轮（2026-12-30）**未下载 PDF**——上述 5 篇均为期刊（Elsevier/Springer/INFORMS）付费版或需订阅，无公开 arXiv 版本；本轮以「模型 + 代码 + 数字」为主，文献只登记链接，下次备课时可补下载/精读。
