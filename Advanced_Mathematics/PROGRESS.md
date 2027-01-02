@@ -1,6 +1,6 @@
 # 高数 I 复习项目进度（独立于工作区根 PROGRESS）
 
-最后更新：2026-12-25（完成《微分方程真题与分级题库》空白卷 12 页 + 独立答案册 29 页：18 套期末真题 54 题全量视觉抄录与脚本统计 + 8 补题 + 2 套盲判混合卷共 78 题，180/180 PASS，双册 0 错误/0 Overfull/0 缺字；详见文末状态条）
+最后更新：2026-12-29（新增 18 套高数期末真题分类汇编三件套：全解 214 页 + 刷题本 66 页 + Markdown 514.5 KB，四大板块 13 章共 346 题 / 1800 分，五联全 0 缺陷；详见文末状态条）
 
 ## 一句话状态
 期中体系（17 套真题 + A–F 模拟卷 + 讲义合订本）已封存保温；期末新增内容从 ch4 不定积分开始跟课整理。课内进度以作业为准：作业 1–19 覆盖到中值定理/泰勒，作业 20（11-15）起为不定积分。
@@ -261,3 +261,25 @@ cd "/d/Run_Tao/Note/Advanced_Mathematics/Resources/Source"
   - `D:\anaconda3\python.exe d:\Run_Tao\Note\Advanced_Mathematics\Resources\Source\_verify_ode_workbook.py`（180/180 PASS）
   - `D:\anaconda3\python.exe C:\Users\Taoli\.gemini\config\skills\exam-prep\scripts\check_pdf.py check "d:\Run_Tao\Note\Advanced_Mathematics\Resources\Downloads\讲义_微分方程真题与分级题库_空白卷_12-25.pdf" --log "d:\Run_Tao\Note\Advanced_Mathematics\Resources\Source\_tmpODE_wb\讲义_微分方程真题与分级题库_空白卷_12-25.log" --pages 12`
   - `D:\anaconda3\python.exe C:\Users\Taoli\.gemini\config\skills\exam-prep\scripts\check_pdf.py check "d:\Run_Tao\Note\Advanced_Mathematics\Resources\Downloads\讲义_微分方程真题与分级题库_答案册_12-25.pdf" --log "d:\Run_Tao\Note\Advanced_Mathematics\Resources\Source\_tmpODE_wb\讲义_微分方程真题与分级题库_答案册_12-25.log" --pages 29`
+
+## 2026-12-28 08:59 · 18 套高数期末真题全集（全解讲义 + 纯刷题本 + Markdown 双载体）交付
+
+- **起因**：前期高数期末资料均为按专题拆分（积分 7 讲/37 题练习册、微分方程重构版/78 题双册、外校题库 5 份 PDF），缺少按学年整卷编排的历年真题全解与无解析纯刷题本；用户确认按线代/C++ 同款标准补齐。
+- **独立工程目录**：`D:/Run_Tao/高数期末真题讲义_LaTeX/`（含独立 `README.md` 与 `PROGRESS.md`）。
+- **核心成品**：
+  - 全解讲义 PDF：`D:/Run_Tao/高数期末真题讲义_LaTeX/交大高数历年期末真题全解_2008-2026.pdf`（**239 页 / 22 书签 / 1472.0 KB**，0 错误 / 0 缺字 / 0 Overfull / 0 引用警告）
+  - 纯刷题空白本 PDF：`D:/Run_Tao/高数期末真题讲义_LaTeX/交大高数历年期末真题刷题本_2008-2026.pdf`（**74 页 / 19 书签 / 367.3 KB**，无考点与解析剧透，末页附简明答案；全 0 缺陷）
+  - 知识库 Markdown 双载体：`Notes/交大高数历年期末真题全解讲义_2008-2026.md`（428 KB，已登记至 MOC 与 `Resources/README.md`）
+- **全量规模与首次整卷表 B 统计（脚本实时重算）**：连续 18 学年（`25-26` 至 `08-09` 由近及远倒序）共 **346 题 / 1800 分**（17 套常规纸笔卷 311 题 / 1700 分；`22-23` 全五选一单选卷 35 题 / 100 分）。四大板块严格并集均覆盖 18/18 套：积分主干（AM-04–AM-09）167 题 / 953 分（52.9%）、微分方程（AM-10–AM-12）54 题 / 313 分（17.4%，与 12-25 专项统计完全一致）、微分与极限回顾（AM-01–AM-03）74 题 / 282 分（15.7%）、空间解析几何（AM-13）51 题 / 252 分（14.0%）。
+- **验证与实证勘误**：`validate_papers.py` 18/18 PASS（0 errs/0 warns）；18 套独立 `SymPy/mpmath` 脚本 `run_all_verify.py` **18/18 PASS（358 项检验全过）**；累计记录原卷/民间参考答案勘误与注记 **103 条**（覆盖 18/18 套，涉及 54 题实质纠错或补全，重点含 `24-25 Q4/Q15(2)`、`21-22 Q16`、`20-21 Q11`、`19-20 Q15`、`16-17 Q2/Q11`、`15-16 Q17`、`14-15 Q12`、`13-14 Q16/Q17`、`12-13 Q9`、`11-12 Q17/Q19(2)`、`10-11 Q18(1)` 等）。
+- **边界**：官方期末考纲仍未公布，不标「必考」、不出模拟卷；做题回执仍为 0；本轮未执行 `git commit`。
+
+## 2026-12-29 · 18 套高数期末真题分类汇编三件套交付
+
+- **起因**：用户要求在按学年整卷全解之外「给出一份分类汇编」。
+- **成品**：
+  - 分类汇编全解 PDF：`D:/Run_Tao/高数期末真题讲义_LaTeX/交大高数历年期末真题分类汇编_全解_2008-2026.pdf`（**214 页 / 16 书签 / 1324.0 KB**，0 错误 / 0 缺字 / 0 Overfull / 0 引用警告）
+  - 分类汇编刷题本 PDF：`D:/Run_Tao/高数期末真题讲义_LaTeX/交大高数历年期末真题分类汇编_刷题本_2008-2026.pdf`（**66 页 / 14 书签 / 363.9 KB**，严格防剧透，末页附按章简明答案；全 0 缺陷）
+  - 知识库 Markdown 双载体：`Notes/交大高数历年期末真题分类汇编_2008-2026.md`（**514.5 KB / 382,970 字符**，已登记至 MOC 与 `Resources/README.md`）
+- **结构与数据来源**：直接复用 `高数期末真题讲义_LaTeX/papers/*.json`（已过 18/18 `validate_papers.py` 与 358 项 SymPy/mpmath 全检），硬断言校验 **346 题 / 1800 分**无遗漏无重复；分为四大板块 13 章（积分篇 6 章 / 微分方程篇 3 章 / 空间解析几何篇 1 章 / 微分与极限回顾篇 3 章，无空章 `AM-14`），章内按客观题 / 解答计算证明题分层，节内按难度升序、同难度由近及远排列，含按学年反查表与全部 103 条随题勘误说明。
+- **边界**：官方期末考纲仍未公布，不标「必考」；未修改 `papers/*.json` 与 `config.md`；未执行 `git commit`。
